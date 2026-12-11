@@ -1,4 +1,26 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.hubnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(0,0,0,.05)}
+.hn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;cursor:pointer;color:var(--muted);border-radius:10px;text-align:center;line-height:1.2}
+.hn i{font-style:normal;font-size:20px;line-height:1.1}.hn span{font-size:12.5px;font-weight:600}.hn b{font-weight:700;color:var(--acc)}
+.hn[aria-current=page]{color:var(--acc);background:var(--accsoft)}
+#vahiBtn.hn{color:var(--ink)}
+.hub .wrap{padding-top:max(26px,env(safe-area-inset-top,0px));padding-bottom:10px}
+.kicker{font-size:12.5px;letter-spacing:.06em;color:var(--muted);margin:0;text-transform:uppercase}
+.hh{font-size:clamp(46px,14vw,78px);line-height:1.02;color:var(--acc);margin:4px 0 8px;font-weight:700;letter-spacing:-.01em}
+.hl{font-size:18px;line-height:1.5;color:var(--leadink);margin:0 0 18px;max-width:36em}
+.hq{display:flex;gap:8px;margin:0 0 20px}.hq .inp{flex:1;font-size:18px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--ink)}.hq .btn{border-radius:12px;padding:0 16px;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-height:104px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--lead);cursor:pointer;color:var(--ink)}
+.tile b{font-size:21px;line-height:1.2}.tile span{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.tile.big{grid-column:1/-1;background:var(--acc);color:#fff;border-color:var(--acc);min-height:120px}.tile.big b{font-size:28px}.tile.big span{color:rgba(255,255,255,.88);font-size:15px}
+.tile:active{transform:scale(.98)}
+.startz{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:150px;margin:0 0 14px;border-radius:20px;background:var(--acc);color:#fff;font-size:30px;font-weight:700;cursor:pointer}
+.startz span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);font-size:24px}
+.kh .wrap{padding-bottom:0}
+body:not([data-hub=kosh]) :is(.band.head,.band.case,.band.tools,.band.mode,.band.pair,.band.famhead,.band.list,.foot,footer){display:none!important}
+body[data-hub=kosh] .band.head :is(h1,.lead){display:none}body[data-hub=kosh] .band.head .wrap{padding-top:0}
+
 .bulk{margin:10px 0}.bulk summary{cursor:pointer;color:#c4301a;font-weight:600;padding:6px 0}.bulk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:8px;border:1px solid #bbb;border-radius:8px}
 .btn.solid2{background:var(--accsoft);border-color:var(--acc);color:var(--acc);font-weight:700}
 .lensbar{margin:10px 0 4px;flex-wrap:wrap}
@@ -204,10 +226,62 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
 
+<nav class="hubnav" aria-label="विभाग">
+  <button class="hn" data-hub="bimb"><i>◉</i><span>बिंब</span></button>
+  <button class="hn" data-hub="zhara"><i>≋</i><span>शब्दझरा</span></button>
+  <button class="hn" data-hub="kaf"><i>॥</i><span>काफिया-गझल</span></button>
+  <button class="hn" data-hub="kosh"><i>▦</i><span>कोश</span></button>
+  <button class="hn" id="vahiBtn" data-open="vahi"><i>✎</i><span>वही <b id="vahiN">0</b></span></button>
+</nav>
+
+<section class="hub" id="hub-bimb" hidden>
+  <div class="wrap">
+    <p class="kicker">बिंबकोश · पहिला विभाग</p>
+    <h1 class="hh">बिंब</h1>
+    <p class="hl">एका शब्दातून जग उघडा, दूरच्या जगांना एकमेकांवर आदळा, नजरेला कॅमेरा बनवा.</p>
+    <form class="hq" data-go="assoc"><input class="inp" placeholder="एक शब्द, उदा. उंबरा" autocomplete="off"><button class="btn solid">विश्व उघडा</button></form>
+    <div class="tiles">
+      <button class="tile big" data-open="assoc"><b>शब्दविश्व</b><span>नऊ भिंगांतून एक शब्द: नाद, अर्थ, इंद्रियं, क्रिया, दूरचं जग, यंत्र</span></button>
+      <button class="tile" data-open="takkar"><b>टक्कर</b><span>दोन-तीन-पाच जगं एकत्र</span></button>
+      <button class="tile" data-open="dola"><b>कोलटकरी डोळा</b><span>जागा द्या, शॉट-लिस्ट घ्या</span></button>
+      <button class="tile" data-pair><b>दोन दूरचे शब्द</b><span>अनपेक्षित जोडी</span></button>
+      <button class="tile" data-open="boli"><b>बोली</b><span>प्रदेशानुसार शब्द</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="hub" id="hub-zhara" hidden>
+  <div class="wrap">
+    <p class="kicker">बिंबकोश · दुसरा विभाग</p>
+    <h1 class="hh">शब्दझरा</h1>
+    <p class="hl">दर काही सेकंदांनी एक कामाचा शब्द. आवडला तर ठेवा, अडला तर थांबा.</p>
+    <button class="startz" data-open="zhara"><span>▶</span> झरा सुरू करा</button>
+    <div class="tiles">
+      <button class="tile" data-open="shika"><b>शब्दसराव</b><span>रोज थोडे शब्द, लक्षात राहतील असे</span></button>
+      <button class="tile" data-open="lex"><b>शब्दसंग्रह</b><span>तुमचे शब्द, कुठे सापडले, टिपा</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="hub" id="hub-kaf" hidden>
+  <div class="wrap">
+    <p class="kicker">बिंबकोश · तिसरा विभाग</p>
+    <h1 class="hh">काफिया व गझल</h1>
+    <p class="hl">शेवट, मात्रा, लय: यमक शोधा आणि ओळींचं वजन मोजा.</p>
+    <form class="hq" data-go="kaf"><input class="inp" placeholder="शेवट, उदा. वा, ळ, ण्या" autocomplete="off"><button class="btn solid">काफिये शोधा</button></form>
+    <div class="tiles">
+      <button class="tile big" data-open="kaf"><b>शेवट व मात्रा</b><span>शेवट, सुरुवात, अक्षरं, मात्रा; बाराखडीनुसार गट</span></button>
+      <button class="tile" data-open="lay"><b>लय</b><span>प्रत्येक अक्षराखाली 1 / 2</span></button>
+      <button class="tile" data-open="mukta"><b>मुक्तछंद</b><span>मसुदा तपासा</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="hub kh" id="hub-kosh-h" hidden><div class="wrap"><p class="kicker">बिंबकोश · चौथा विभाग</p><h1 class="hh">कोश</h1><p class="hl">सगळे 38,780 शब्द, कप्प्यांत आणि खणांत. शोध खाली.</p><button class="chip" data-jump="q">थेट शोधाकडे ↓</button></div></div>
 <header class="band head">
   <div class="wrap">
     <div>
-      <h1>संपूर्ण बिंबकोश</h1>
+      <h1>संपूर्ण कोश</h1>
       <p class="lead">तुम्ही दिलेल्या मराठी WordNet मधला प्रत्येक शब्द, कप्प्यांत आणि खणांत लावलेला. आधी हालचाली आणि संवेदना, मग पदार्थ आणि जग, शेवटी नावे आणि संज्ञा. सोबत यमक, अनुप्रास, अक्षर-मात्रा, जुळणारे शब्द, शब्दसराव, मुक्तछंदासाठी साधने आणि तुमची वही.</p>
     </div>
     <div class="figs" id="figs">
@@ -242,10 +316,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
       <button class="chip" id="nadOnly" aria-pressed="false">फक्त नादरूप</button>
       <button class="chip" id="shuf" aria-pressed="false">उलटसुलट</button>
       <button class="btn" id="pairBtn">दोन दूरचे शब्द</button>
-      <button class="btn solid2" data-open="assoc">शब्दविश्व</button><button class="btn solid2" data-open="zhara">शब्दझरा</button><button class="btn" data-open="takkar">टक्कर</button><button class="btn" data-open="dola">कोलटकरी डोळा</button><button class="btn" data-open="kaf">शेवट व मात्रा</button><button class="btn" data-open="lay">लय</button><button class="btn" data-open="boli">बोली</button><button class="btn" data-open="lex">शब्दसंग्रह</button>
-      <button class="btn" data-open="shika">शब्दसराव</button>
-      <button class="btn" data-open="mukta">मुक्तछंद</button>
-      <button class="btn solid" id="vahiBtn" data-open="vahi">वही <b id="vahiN">0</b></button>
+      
     </div>
     <span id="count"></span>
     <span class="hint">शेवट शोधायला आधी रेघ: <b>-ळणे</b>. सुरुवात शोधायला नंतर रेघ: <b>खण-</b>. प्रत्येक शब्दावर यमक, अनुप्रास आणि वहीत ठेवा.</span>
@@ -318,10 +389,10 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <div class="vrow"><input class="inp" id="syTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="syOn">जोडा</button></div></div>
     <div class="vrow" id="syOnRow" hidden><button class="btn" id="syNow">आत्ता एकसारखं करा</button><button class="chip" id="syOff">जोडणी बंद करा</button></div>
     <p class="vs" id="syState"></p>
-    <h3 class="vh3">यंत्र (ऐच्छिक)</h3>
-    <p class="vs">‘यंत्राकडून’ भिंग तुमच्या स्वतःच्या Anthropic API किल्लीवर चालतं. किल्ली फक्त या फोनवर राहते आणि फक्त api.anthropic.com कडे जाते; खर्च तुमच्या API खात्यावर. बाकी सगळं किल्लीशिवाय चालतं.</p>
+    <h3 class="vh3">यंत्र (मोफत, ऐच्छिक)</h3>
+    <p class="vs">Google ची Gemini किल्ली मोफत मिळते: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Google खात्याने आत या → <b>Create API key</b> → किल्ली (AIza…) इथे द्या. बिल/कार्ड जोडू नका, म्हणजे खर्च कधीच होणार नाही; रोजची मर्यादा संपली तर उद्या पुन्हा चालेल. किल्ली फक्त या उपकरणावर राहते.</p>
     <p class="vs" id="kState"></p>
-    <div class="vrow"><input class="inp" id="kKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" style="flex:1 1 200px;width:auto"><select class="sel" id="kModel"><option value="claude-sonnet-5-5">Sonnet 5.5</option><option value="claude-opus-5-5">Opus 5.5</option><option value="claude-haiku-5-5">Haiku 5.5</option></select><button class="btn solid" id="kSave">जतन करा</button><button class="chip" id="kDel">किल्ली काढा</button></div>
+    <div class="vrow"><input class="inp" id="kKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="kSave">जतन करा</button><button class="chip" id="kDel">किल्ली काढा</button></div>
     <p class="vs" id="kMsg"></p>
   </div>
 </aside>
@@ -1327,9 +1398,18 @@ function rankIdx(list, cap){
 }
 
 /* ---------- the machine, on your own key (the key stays on this phone, goes only to api.anthropic.com) ---------- */
-const KEYK = 'bk.apikey', MODK = 'bk.model';
+const KEYK = 'bk.apikey', MODK = 'bk.model', GEMK = 'bk.gemkey';
 const codeErr = (code, m) => Object.assign(new Error(m || code), {code});
+async function gemAsk(prompt, key){
+  let r;
+  try { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': key}, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {maxOutputTokens: 8000}})}); }
+  catch(e){ throw codeErr(navigator.onLine === false ? 'offline' : 'network'); }
+  if (!r.ok){ let m = ''; try { const j = await r.json(); m = (j.error && j.error.message) || ''; } catch(e){} throw codeErr(r.status === 400 && /key/i.test(m) || r.status === 401 || r.status === 403 ? 'bad_key' : r.status === 429 || r.status === 503 ? 'busy' : 'api', m); }
+  const j = await r.json();
+  return ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || '').join('');
+}
 async function apiAsk(prompt){
+  const g = LS.get(GEMK); if (g) return gemAsk(prompt, g);
   const key = LS.get(KEYK); if (!key) throw codeErr('no_key');
   let r;
   try { r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'}, body: JSON.stringify({model: LS.get(MODK) || 'claude-sonnet-5-5', max_tokens: 6000, messages: [{role: 'user', content: prompt}]})}); }
@@ -1349,7 +1429,7 @@ function firstJSON(t){
   throw codeErr('json');
 }
 function keyedSample(){ const f = p => apiAsk(p); f.json = async p => firstJSON(await apiAsk(p)); return f; }
-const ERRS = {no_key: 'आधी वहीत (खाली ‘यंत्र’) तुमची API किल्ली द्या.', bad_key: 'API किल्ली स्वीकारली गेली नाही.', offline: 'इंटरनेट नाही.', network: 'यंत्रापर्यंत पोहोचता आलं नाही.', busy: 'यंत्र व्यस्त आहे; थोड्या वेळाने.', no_credit: 'API खात्यात शिल्लक नाही.', json: 'उत्तर नीट आलं नाही; पुन्हा विचारा.', api: 'यंत्राने उत्तर दिलं नाही.'};
+const ERRS = {no_key: 'आधी वहीत (खाली ‘यंत्र’) मोफत Gemini किल्ली द्या — किंवा खालचे Claude / ChatGPT दुवे वापरा.', bad_key: 'API किल्ली स्वीकारली गेली नाही.', offline: 'इंटरनेट नाही.', network: 'यंत्रापर्यंत पोहोचता आलं नाही.', busy: 'आजची/या मिनिटाची मोफत मर्यादा संपली किंवा यंत्र व्यस्त; थोड्या वेळाने.', no_credit: 'API खात्यात शिल्लक नाही.', json: 'उत्तर नीट आलं नाही; पुन्हा विचारा.', api: 'यंत्राने उत्तर दिलं नाही.'};
 const errText = e => ERRS[e && e.code] || ERRS.api;
 async function askCached(kind, word, prompt){
   const k = 'bk.ai.' + kind + ':' + word, c = LS.get(k);
@@ -1358,7 +1438,7 @@ async function askCached(kind, word, prompt){
   const d = await SAMPLE.json(prompt, {modelTier: 'default'});
   LS.set(k, JSON.stringify(d)); return d;
 }
-if (!window.claude && LS.get(KEYK)) SAMPLE = keyedSample();
+if (!window.claude && (LS.get(KEYK) || LS.get(GEMK))) SAMPLE = keyedSample();
 
 /* ---------- the world of a word ---------- */
 const LENSES = [['bimb', 'बिंब'], ['nad', 'नाद'], ['arth', 'अर्थ'], ['indriya', 'इंद्रियं'], ['kriya', 'क्रिया'], ['door', 'दूरचं जग'], ['jhij', 'झिजलेलं'], ['vahi', 'तुमच्या वहीत'], ['yantra', 'यंत्राकडून']];
@@ -1469,9 +1549,12 @@ const LENS_FN = {
   },
   yantra(q){
     const has = !!SAMPLE;
-    return `<p class="vs">यंत्र WordNet पलीकडचं सुचवतं. ही उत्तरं ताडून घ्या; जे पटेल तेच वहीत ठेवा.</p>
-    <div class="vrow"><button class="btn" data-ask="rhyme"${has ? '' : ' disabled'}>हिंदी-उर्दू यमकं</button><button class="btn" data-ask="dial"${has ? '' : ' disabled'}>प्रदेशानुसार बोलीतले शब्द</button><button class="btn" data-ask="bridge"${has ? '' : ' disabled'}>दूरच्या जगांशी पूल</button><button class="btn" data-ask="other"${has ? '' : ' disabled'}>दुसऱ्या क्षेत्रांचे शब्द</button></div>
-    ${has ? '' : `<p class="note">${esc(ERRS.no_key)}</p>`}<div id="yOut"></div>`;
+    return `<p class="vs">यंत्र WordNet पलीकडचं सुचवतं. ही उत्तरं ताडून घ्या; जे पटेल तेच वहीत ठेवा.${has ? '' : ' Gemini किल्ली नसेल तर बटण दाबल्यावर प्रश्न कॉपी होतो आणि Claude / ChatGPT उघडता येतं.'}</p>
+    <div class="vrow"><button class="btn" data-ask="rhyme">हिंदी-उर्दू यमकं</button><button class="btn" data-ask="dial">प्रदेशानुसार बोलीतले शब्द</button><button class="btn" data-ask="bridge">दूरच्या जगांशी पूल</button><button class="btn" data-ask="other">दुसऱ्या क्षेत्रांचे शब्द</button></div>
+    <h3 class="vh3">यंत्राला सांगा</h3>
+    <textarea class="inp" id="yFree" rows="3" style="width:100%;box-sizing:border-box" placeholder="उदा. मासेमारीच्या जगातून या शब्दाशेजारी ठेवता येतील असे २० शब्द">${esc(LS.get('bk.yfree') || '')}</textarea>
+    <div class="vrow"><button class="btn solid" data-ask="free"${has ? '' : ' disabled'}>Gemini ला विचारा (इथेच)</button><button class="chip" data-ext="claude">Claude मध्ये उघडा</button><button class="chip" data-ext="chatgpt">ChatGPT मध्ये उघडा</button></div>
+    <div id="yOut"></div>`;
   }
 };
 function famWords(f, hand){ const fi = FK[f]; const out = []; for (const si of FAMS[fi][5]) for (const i of SUBW[si]) if (!hand || isHand(i)) out.push(i); return out; }
@@ -1485,8 +1568,22 @@ const ASK = {
   bridge: q => [`For a Marathi poet working in the line of Arun Kolatkar: take the Marathi word «${q}» and give 12 surprising but connectable bridges to distant worlds (science, law, money, medicine, machines, sport, astronomy, bureaucracy, cooking, religion, the city). For each give the distant Marathi word or short phrase and, in one short Marathi line, the hidden link a poet could use. Never write lines of poetry. Reply only JSON: {"bridges":[{"world":"","w":"","link":""}]}`, d => `<div class="bridges">${(d.bridges || []).filter(x => x && x.w).map(x => `<div class="card2"><span class="tag">${esc(x.world || '')}</span><div class="w">${esc(x.w)}</div><p class="g">${esc(x.link || '')}</p><div class="vrow"><button class="chip" data-add="${esc(x.w)}">वहीत</button><button class="chip" data-w="${esc(x.w)}">याचं विश्व</button></div></div>`).join('')}</div>`],
   other: q => [`Marathi word: «${q}». List Marathi words from unrelated technical and professional vocabularies (geology, typography, banking, railways, surgery, weaving, carpentry, law courts, cricket, astronomy, printing, electricity) that a poet could set beside it for friction. Concrete nouns and verbs only, real words used in Marathi. Reply only JSON: {"fields":[{"f":"field name in Marathi","words":[""]}]} with 6-10 fields, 4-6 words each.`, d => (d.fields || []).filter(x => x && (x.words || []).length).map(x => grp(x.f, x.words.filter(w => typeof w === 'string'))).join('')]
 };
+const freeP = q => `I am a Marathi poet. Current word: «${q}». My request (answer in Marathi, Devanagari): ${($('yFree') || {}).value || ''}\nNever write lines of poetry for me. Reply only JSON: {"text":"a short Marathi answer, may be empty","words":[{"w":"word or short phrase","m":"2-5 word Marathi gloss"}]}`;
+ASK.free = q => [freeP(q), d => (d.text ? `<p>${esc(d.text).replace(/\n/g, '<br>')}</p>` : '') + `<div class="vwords">${(d.words || []).filter(x => x && x.w).map(x => `<span class="vchip"><button class="ww" data-w="${esc(x.w)}">${esc(x.w)}</button><small class="gl">${esc(x.m || '')}</small><button class="x" data-add="${esc(x.w)}">+</button></span>`).join('')}</div>` + ((d.words || []).length ? `<div class="vrow"><button class="chip" data-addall="${esc((d.words || []).map(x => x && x.w).filter(Boolean).join('|'))}">सगळे वहीत</button></div>` : '')];
+const plainP = q => `मी मराठी कवी आहे. शब्द: «${q}».\n${($('yFree') || {}).value || ''}\nउत्तर मराठीत द्या; शब्दांची यादी द्या, प्रत्येकासोबत २-५ शब्दांचा अर्थ. माझ्यासाठी कविता लिहू नका.`;
+function extOpen(where, text){
+  copyText(text, {textContent: ''});
+  const u = where === 'claude' ? 'https://claude.ai/new?q=' : 'https://chatgpt.com/?q=';
+  window.open(u + encodeURIComponent(text), '_blank', 'noopener');
+}
+function extOffer(text){
+  $('yOut').innerHTML = `<p class="vs">प्रश्न कॉपी केला. तो मोफत Claude किंवा ChatGPT मध्ये उघडा; उत्तरातले आवडलेले शब्द कॉपी करून वहीतल्या ‘एकदम अनेक शब्द जोडा’ मध्ये चिकटवा.</p><div class="vrow"><button class="chip" data-extp="claude">Claude मध्ये उघडा</button><button class="chip" data-extp="chatgpt">ChatGPT मध्ये उघडा</button></div>`;
+  W.extText = text; copyText(text, {textContent: ''});
+}
 async function yantra(kind){
   const q = W.q, [p, view] = ASK[kind](q);
+  if (kind === 'free'){ const v = ($('yFree').value || '').trim(); if (!v){ $('yOut').innerHTML = '<p class="note">आधी काय हवं ते लिहा.</p>'; return; } LS.set('bk.yfree', v); }
+  if (!SAMPLE){ extOffer(p.replace(/ Reply only JSON:[\s\S]*$/, ' Answer in Marathi, as a plain list.')); return; }
   $('yOut').innerHTML = '<p class="vs">यंत्राला विचारत आहे…</p>';
   try { const d = await askCached(kind, q, p); $('yOut').innerHTML = view(d || {}) || '<p class="note">उत्तर आलं नाही.</p>'; }
   catch(e){ $('yOut').innerHTML = `<p class="note">${esc(errText(e))}</p>`; }
@@ -1620,16 +1717,19 @@ document.addEventListener('click', e => {
   const lz = t.closest('[data-lens]'); if (lz){ openWorld($('aq').value || W.q, lz.dataset.lens); return; }
   const ww = t.closest('.ww, [data-w]'); if (ww && !t.closest('[data-add]')){ openPanel('assoc'); openWorld(ww.dataset.w, W.lens === 'yantra' ? 'bimb' : W.lens); return; }
   const ak = t.closest('[data-ask]'); if (ak){ yantra(ak.dataset.ask); return; }
+  const ex = t.closest('[data-ext]'); if (ex){ const v = ($('yFree').value || '').trim(); if (!v){ $('yOut').innerHTML = '<p class="note">आधी काय हवं ते लिहा.</p>'; return; } LS.set('bk.yfree', v); extOpen(ex.dataset.ext, plainP(W.q)); return; }
+  const ep = t.closest('[data-extp]'); if (ep){ extOpen(ep.dataset.extp, W.extText || ''); return; }
+  const aa = t.closest('[data-addall]'); if (aa){ for (const w of aa.dataset.addall.split('|').reverse()) addWord(w); aa.textContent = 'वहीत ठेवले'; return; }
   if (t.id === 'tGo2') takkar(2); if (t.id === 'tGo3') takkar(3); if (t.id === 'tGo5') takkar(5);
   if (t.id === 'tDraft' && T_LAST.length) addToDraft(T_LAST.join(' + '));
   if (t.id === 'dGo') dola('look'); if (t.id === 'dBus') dola('bus');
   if (t.id === 'dDraft' && D_LAST) addToDraft(`${D_LAST.place}\n` + D_LAST.shots.map(([k, w]) => '· ' + w).join('\n') + '\n(' + D_LAST.rules.join(' ') + ')');
-  if (t.id === 'kGo') kafiya(); if (t.id === 'kCopy' && K_LAST.length) copyText(K_LAST.join('\n'));
+  if (t.id === 'kGo') kafiya(); if (t.id === 'kCopy' && K_LAST.length) copyText(K_LAST.join('\n'), t);
   if (t.id === 'lGo') layView(); if (t.id === 'lFrom') { $('lText').value = VAHI.draft; layView(); }
   if (t.id === 'bAdd') boliAdd(); if (t.id === 'bFind') boliView();
   if (t.id === 'xAdd') lexAdd();
-  if (t.id === 'kSave'){ const k = ($('kKey').value || '').trim(); if (k && !/^sk-ant-[\w-]{20,}$/.test(k)){ $('kMsg').textContent = 'ही Anthropic API किल्ली दिसत नाही.'; return; } if (k) LS.set(KEYK, k); LS.set(MODK, $('kModel').value); $('kKey').value = ''; SAMPLE = LS.get(KEYK) ? keyedSample() : SAMPLE; keyView(); $('kMsg').textContent = 'जतन केलं.'; }
-  if (t.id === 'kDel'){ LS.set(KEYK, ''); if (!window.claude) SAMPLE = null; keyView(); $('kMsg').textContent = 'किल्ली काढली.'; }
+  if (t.id === 'kSave'){ const k = ($('kKey').value || '').trim(); if (!/^AIza[\w-]{30,}$/.test(k)){ $('kMsg').textContent = 'ही Gemini किल्ली दिसत नाही (ती AIza ने सुरू होते).'; return; } LS.set(GEMK, k); $('kKey').value = ''; SAMPLE = keyedSample(); keyView(); $('kMsg').textContent = 'जतन केलं. आता ‘यंत्राकडून’ भिंग इथेच उत्तर देईल.'; }
+  if (t.id === 'kDel'){ LS.set(GEMK, ''); LS.set(KEYK, ''); if (!window.claude) SAMPLE = null; keyView(); $('kMsg').textContent = 'किल्ली काढली.'; }
   if (t.id === 'bkShare') shareBackup();
 }, true);
 document.addEventListener('input', e => {
@@ -1641,7 +1741,7 @@ $('aGo').addEventListener('click', e => { e.stopImmediatePropagation(); openWorl
 $('aq').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopImmediatePropagation(); openWorld($('aq').value, W.lens); } }, true);
 $('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}"${(k === 0 && v === 'dev') || (k === 1 && v === 'vastu') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('');
 $('bR').innerHTML = REGIONS.map(r => `<option>${r}</option>`).join('');
-function keyView(){ const k = LS.get(KEYK); $('kState').textContent = k ? `किल्ली जतन आहे (…${k.slice(-4)}).` : (window.claude ? 'Claude मध्ये उघडलं आहे; किल्ली लागत नाही.' : 'किल्ली नाही.'); $('kModel').value = LS.get(MODK) || 'claude-sonnet-5-5'; }
+function keyView(){ const k = LS.get(GEMK); $('kState').textContent = k ? `मोफत Gemini किल्ली जतन आहे (…${k.slice(-4)}).` : 'किल्ली नाही — तरीही Claude / ChatGPT दुवे चालतात.'; }
 keyView(); lensBar();
 const _open0 = openPanel;
 openPanel = function(name){ _open0(name); if (name === 'lex') lexView(); if (name === 'boli') boliView(); if (name === 'lay' && !$('lText').value) { $('lText').value = VAHI.draft; layView(); } };
@@ -1806,6 +1906,30 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && LS
     if (n) ta.value = '';
   });
 }
+
+// sections: बिंब · शब्दझरा · काफिया-गझल · कोश
+function setHub(h){
+  if (!['bimb', 'zhara', 'kaf', 'kosh'].includes(h)) h = 'bimb';
+  document.body.dataset.hub = h; LS.set('bk.hub', h);
+  document.querySelectorAll('.hub').forEach(x => x.hidden = !(x.id === 'hub-' + h || (h === 'kosh' && x.id === 'hub-kosh-h')));
+  document.querySelectorAll('.hn[data-hub]').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.hub === h && b.setAttribute('aria-current', 'page')));
+  window.scrollTo(0, 0);
+}
+window.bkHub = setHub;
+document.addEventListener('click', e => {
+  const t = e.target;
+  const hb = t.closest('.hn[data-hub]'); if (hb){ openPanel(null); setHub(hb.dataset.hub); return; }
+  if (t.closest('[data-pair]')){ setHub('kosh'); $('pairBtn').click(); return; }
+  if (t.closest('[data-jump]')){ $('q').scrollIntoView({block: 'center'}); $('q').focus(); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('.hq'); if (!f) return; e.preventDefault();
+  const v = f.querySelector('input').value.trim(); if (!v) return;
+  if (f.dataset.go === 'assoc'){ openPanel('assoc'); $('aq').value = v; openWorld(v, W.lens || 'bimb'); }
+  if (f.dataset.go === 'kaf'){ openPanel('kaf'); $('kEnd').value = v; kafiya(); }
+  f.querySelector('input').blur();
+});
+setHub(LS.get('bk.hub') || 'bimb');
 
 }
 </script>
