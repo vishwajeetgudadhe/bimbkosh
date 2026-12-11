@@ -1,4 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#kxOut{margin-top:18px}.xhd{font-size:22px;margin:8px 0 10px;color:var(--acc)}.xhd small{font-size:14px;color:var(--muted);font-weight:400}
+.xcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.xcard{border:1px dashed var(--leadink);border-radius:10px;padding:10px 12px}.xh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.xw{all:unset;cursor:pointer;font-size:22px;font-weight:600}.xt{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
+.xg{margin:4px 0 6px;font-size:14px;color:var(--leadink);line-height:1.45}.xg:empty{display:none}
+
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .hubnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(0,0,0,.05)}
 .hn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;cursor:pointer;color:var(--muted);border-radius:10px;text-align:center;line-height:1.2}
@@ -412,7 +418,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <div class="vh"><h2>शेवट, अक्षरं आणि मात्रा</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">काफिया आणि यमकासाठी: एखाद्या शेवटाने (उदा. वा, ळ, ण्या) संपणारे शब्द. हवं तर सुरुवात, अक्षरांची संख्या आणि मात्रा देऊन गाळा. ‘बाराखडीनुसार’ निवडलं की शेवटाआधीच्या अक्षराप्रमाणे गट (कवा, खवा, गवा…).</p>
   <div class="vrow"><input class="inp" id="kEnd" placeholder="शेवट: उदा. वा" style="flex:1 1 110px;width:auto"><input class="inp" id="kBeg" placeholder="सुरुवात (ऐच्छिक)" style="flex:1 1 110px;width:auto"></div>
-  <div class="vrow"><input class="inp" id="kAk" type="number" min="1" max="12" inputmode="numeric" placeholder="अक्षरं" style="width:96px"><input class="inp" id="kMa" type="number" min="1" max="24" inputmode="numeric" placeholder="मात्रा" style="width:96px"><label class="vs"><input type="checkbox" id="kBatch" checked> बाराखडीनुसार गट</label><label class="vs"><input type="checkbox" id="kMole"> मोल्सवर्थ कोशही</label></div>
+  <div class="vrow"><input class="inp" id="kAk" type="number" min="1" max="12" inputmode="numeric" placeholder="अक्षरं" style="width:96px"><input class="inp" id="kMa" type="number" min="1" max="24" inputmode="numeric" placeholder="मात्रा" style="width:96px"><label class="vs"><input type="checkbox" id="kBatch" checked> बाराखडीनुसार गट</label><label class="vs"><input type="checkbox" id="kMole" checked> मोठे कोशही</label></div>
   <div class="vrow"><button class="btn solid" id="kGo">शोधा</button><button class="chip" id="kCopy">यादी कॉपी करा</button></div>
   <div id="kOut"></div>
 </aside>
@@ -1657,7 +1663,7 @@ function layView(){
 const BKH = ['क','ख','ग','घ','च','छ','ज','झ','ट','ठ','ड','ढ','ण','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','ळ','क्ष','ज्ञ'];
 let MOLE = null;
 function mInfo(w){ const g = w.split(' ').map(aks).map(guruList).flat(); return {n: g.length, m: g.reduce((a, x) => a + (x ? 2 : 1), 0)}; }
-async function loadMole(){ if (MOLE !== null) return MOLE; try { const r = await fetch('dsal.json'); MOLE = r.ok ? (await r.json()).words || [] : []; } catch(e){ MOLE = []; } return MOLE; }
+async function loadMole(){ const X = await loadExtra(); MOLE = [...X.keys()].filter(w => !w.includes(' ')); return MOLE; }
 async function kafiya(){
   const end = ($('kEnd').value || '').trim(), beg = ($('kBeg').value || '').trim(), nA = +$('kAk').value || 0, nM = +$('kMa').value || 0, batch = $('kBatch').checked, useM = $('kMole').checked;
   if (!end && !beg && !nA && !nM){ $('kOut').innerHTML = '<p class="note">शेवट, सुरुवात, अक्षरं किंवा मात्रा यांपैकी काहीतरी द्या.</p>'; return; }
@@ -1673,7 +1679,7 @@ async function kafiya(){
   hit.sort((a, b) => (b[1] - a[1]) || a[0].length - b[0].length || a[0].localeCompare(b[0], 'mr'));
   K_LAST = hit.map(x => x[0]);
   const chip = ([w, q], k) => `<span class="vchip kc c${k % 8}${q === 0 ? ' mole' : ''}"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="वहीत ठेवा">+</button></span>`;
-  let html = `<p class="vs"><b>${hit.length}</b> शब्द${useM && MOLE && MOLE.length ? ` (मोल्सवर्थ कोशातले ${hit.filter(x => x[1] === 0).length}, फिकट)` : ''}.</p>`;
+  let html = `<p class="vs"><b>${hit.length}</b> शब्द${useM && MOLE && MOLE.length ? ` (मोठ्या कोशांतले ${hit.filter(x => x[1] === 0).length}, फिकट)` : ''}.</p>`;
   if (batch && end){
     const g = new Map();
     for (const h of hit){ const a = aks(h[0]), ea = aks(end).length, pre = a[a.length - ea - 1]; const key = pre ? firstSound(pre) : '—'; if (!g.has(key)) g.set(key, []); g.get(key).push(h); }
@@ -1931,6 +1937,76 @@ document.addEventListener('submit', e => {
   f.querySelector('input').blur();
 });
 setHub(LS.get('bk.hub') || 'bimb');
+
+
+/* ---------- the bigger dictionaries: Molesworth (after the one-time GitHub job) and the Marathi–English Shabdakosh ---------- */
+let EXTRA = null, EXTRA_P = null, KNOWN = null;
+const MSH = {};
+function loadExtra(){
+  if (EXTRA) return Promise.resolve(EXTRA);
+  if (EXTRA_P) return EXTRA_P;
+  EXTRA_P = (async () => {
+    const X = new Map();
+    KNOWN = KNOWN || new Set(WORDS.map(x => x[0]));
+    try { const r = await fetch('dsal.json'); if (r.ok){ const j = await r.json(); for (const w of (j.words || [])) if (!KNOWN.has(w)) X.set(w, {s: 'm'}); } } catch(e){}
+    try { const r = await fetch('shabdakosh.json'); if (r.ok){ const j = await r.json(); for (const [w, g] of Object.entries(j.words || {})){ if (KNOWN.has(w)) continue; const o = X.get(w); if (o) o.g = g; else X.set(w, {s: 's', g}); } } } catch(e){}
+    EXTRA = X; return X;
+  })();
+  return EXTRA_P;
+}
+async function molDef(w){
+  const n = String(w.codePointAt(0));
+  if (!(n in MSH)){ try { const r = await fetch('dsal-m/' + n + '.json'); MSH[n] = r.ok ? await r.json() : {}; } catch(e){ MSH[n] = {}; } }
+  return MSH[n][w] || '';
+}
+function extraHits(q){
+  if (!EXTRA || !q) return [];
+  const out = [], ql = q.toLowerCase();
+  const end = q.length > 1 && q.startsWith('-') ? q.slice(1) : null, beg = q.length > 1 && q.endsWith('-') ? q.slice(0, -1) : null;
+  for (const [w, o] of EXTRA){
+    if (end ? w.endsWith(end) : beg ? w.startsWith(beg) : (w.includes(q) || (o.g && /[a-z]/i.test(q) && o.g.toLowerCase().includes(ql)))) out.push([w, o]);
+    if (out.length >= 300) break;
+  }
+  out.sort((a, b) => (a[0] === q ? -1 : b[0] === q ? 1 : 0) || a[0].length - b[0].length);
+  return out;
+}
+function extraCard([w, o]){
+  const tag = o.s === 'm' ? 'मोल्सवर्थ' : 'शब्दकोश';
+  return `<article class="xcard"><div class="xh"><button class="ww xw" data-w="${esc(w)}">${esc(w)}</button><span class="xt">${tag}</span></div>${o.g ? `<p class="xg">${esc(o.g)}</p>` : ''}${o.s === 'm' ? `<p class="xg xm" data-mol="${esc(w)}">${o.g ? '' : 'मोल्सवर्थचा अर्थ आणत आहे…'}</p>` : ''}<div class="vrow"><button class="chip" data-add="${esc(w)}">${VSET.has(w) ? 'वहीत आहे' : 'वहीत ठेवा'}</button><button class="chip" data-w="${esc(w)}">याचं विश्व</button></div></article>`;
+}
+async function fillMol(box){
+  for (const el of box.querySelectorAll('[data-mol]')){ const d = await molDef(el.dataset.mol); el.textContent = d || (el.textContent ? '' : 'मोल्सवर्थचा अर्थ अजून आणलेला नाही.'); }
+}
+{
+  const base = render;
+  render = function(){
+    base.apply(this, arguments);
+    const q = (st.q || '').trim();
+    let box = $('kxOut');
+    if (!box){ box = document.createElement('section'); box.id = 'kxOut'; $('cards').after(box); }
+    if (!q || st.mode || st.only){ box.innerHTML = ''; return; }
+    if (!EXTRA){ box.innerHTML = '<p class="vs">मोठ्या कोशांत शोधत आहे…</p>'; loadExtra().then(() => render()); return; }
+    const h = extraHits(q);
+    const none = !$('cards').querySelector('.card');
+    box.innerHTML = h.length ? `<h3 class="xhd">मोठ्या कोशांतून <small>${h.length >= 300 ? '300+' : h.length}</small></h3><div class="xcards">${h.slice(0, 60).map(extraCard).join('')}</div>` : (none ? '<p class="vs">मोठ्या कोशांतही हा शब्द नाही. तुम्ही तो वहीत किंवा शब्दसंग्रहात स्वतः जोडू शकता.</p>' : '');
+    fillMol(box);
+  };
+}
+// rhymes from the bigger dictionaries, inside the नाद lens
+{
+  const baseNad = LENS_FN.nad;
+  LENS_FN.nad = function(q){
+    let html = baseNad.call(this, q);
+    if (!EXTRA){ loadExtra().then(() => { if (W.lens === 'nad' && W.q === q) openWorld(q, 'nad'); }); return html; }
+    const A = aks(lastTok(q)); if (A.length < 2) return html;
+    const l2 = A.slice(-2).join(''), l1 = A[A.length - 1], self = lastTok(q);
+    const two = [], one = [];
+    for (const w of EXTRA.keys()){ if (w === self || w.includes(' ')) continue; if (w.endsWith(l2)) two.push(w); else if (w.endsWith(l1) && one.length < 60) one.push(w); }
+    if (two.length || one.length) html += grp('मोठ्या कोशांतली यमकं (शेवटची दोन अक्षरं)', two.slice(0, 80)) + grp('मोठ्या कोशांतली यमकं (शेवटचं अक्षर)', one.slice(0, 40));
+    return html;
+  };
+}
+setTimeout(() => loadExtra(), 1500);
 
 }
 </script>
