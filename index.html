@@ -13,13 +13,15 @@
 .tsel select{max-width:48%}
 .shots{margin:8px 0;padding-left:20px}.shots li{margin:4px 0;font-size:18px}.shots small{color:var(--muted);font-size:12px;margin-right:6px}
 .rules{padding-left:18px}.rules li{margin:3px 0}
-.lyr{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
-.lyr.gap{border:0;padding:4px}.lyr .ln{color:var(--muted);font-size:12px}.lyr .lm{grid-column:2;font-size:12px;color:var(--muted)}.lyr .lm i{font-style:normal;color:var(--acc);margin-left:8px;font-weight:700}
-.lbody{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 0;font-family:'Tiro Devanagari Marathi',serif;font-size:21px;line-height:1}
-.ak{display:inline-flex;flex-direction:column;align-items:center;padding:0 1px}.ak b{font-weight:400}.ak i{display:block;height:4px;margin-top:5px;border-radius:2px}.ak.gu i{width:16px;background:var(--ink)}.ak.la i{width:6px;background:var(--muted);opacity:.6}
-.wd{display:inline-flex}.wd.al b{color:var(--blue)}
-.lbody .sp{width:.45em}.ps{color:var(--acc);font-weight:700;padding:0 4px}.br{color:var(--muted);padding-left:6px}
-.legend .ak{font-size:14px}
+.lr2{padding:10px 0;border-bottom:1px solid var(--line)}.lr2.blank{border:0;padding:4px}
+.lw2{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:'Tiro Devanagari Marathi',serif}
+.w2{display:inline-flex;align-items:flex-start}.a2{display:inline-flex;flex-direction:column;align-items:center;min-width:1.3em}
+.a2 b{font-weight:400;font-size:22px;line-height:1.5}.a2 i{font-style:normal;font-family:Mukta,sans-serif;font-size:14px;font-weight:700;line-height:1}
+.a2 i.l{color:var(--muted)}.a2 i.g{color:var(--acc)}.p2{color:var(--muted);padding:0 2px;font-size:20px}
+.lt2{font-size:13px;color:var(--muted);margin-top:6px}.lt2 b{color:var(--ink)}
+.kc.c0 .ww{color:#c0392b}.kc.c1 .ww{color:#2a6fb0}.kc.c2 .ww{color:#23824a}.kc.c3 .ww{color:#8a44a8}.kc.c4 .ww{color:#b8730a}.kc.c5 .ww{color:#16806e}.kc.c6 .ww{color:#c0560e}.kc.c7 .ww{color:var(--ink)}
+.kc.mole{opacity:.6}
+#vahiBtn.synced::after{content:' ⇅';color:var(--ok)}
 .lex{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lex .big2{font-family:'Tiro Devanagari Marathi',serif;font-size:22px;text-align:left;background:none;border:0;color:var(--ink);padding:0;cursor:pointer}
 .lex textarea,#p-lex textarea{width:100%;min-height:0}
@@ -239,7 +241,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
       <button class="chip" id="nadOnly" aria-pressed="false">फक्त नादरूप</button>
       <button class="chip" id="shuf" aria-pressed="false">उलटसुलट</button>
       <button class="btn" id="pairBtn">दोन दूरचे शब्द</button>
-      <button class="btn solid2" data-open="assoc">शब्दविश्व</button><button class="btn solid2" data-open="zhara">शब्दझरा</button><button class="btn" data-open="takkar">टक्कर</button><button class="btn" data-open="dola">कोलटकरी डोळा</button><button class="btn" data-open="lay">लय</button><button class="btn" data-open="boli">बोली</button><button class="btn" data-open="lex">शब्दसंग्रह</button>
+      <button class="btn solid2" data-open="assoc">शब्दविश्व</button><button class="btn solid2" data-open="zhara">शब्दझरा</button><button class="btn" data-open="takkar">टक्कर</button><button class="btn" data-open="dola">कोलटकरी डोळा</button><button class="btn" data-open="kaf">शेवट व मात्रा</button><button class="btn" data-open="lay">लय</button><button class="btn" data-open="boli">बोली</button><button class="btn" data-open="lex">शब्दसंग्रह</button>
       <button class="btn" data-open="shika">शब्दसराव</button>
       <button class="btn" data-open="mukta">मुक्तछंद</button>
       <button class="btn solid" id="vahiBtn" data-open="vahi">वही <b id="vahiN">0</b></button>
@@ -309,6 +311,12 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <p class="vs">ही प्रत तुमच्या ब्राउझरमध्ये राहते. ब्राउझरचा डेटा पुसला तर ती जाईल, म्हणून अधूनमधून फाइल उतरवून ठेवा.</p>
     <div class="vrow"><button class="chip" id="bkSave">वहीची फाइल उतरवा</button><label class="chip" for="bkLoad">फाइलमधून परत आणा</label><input type="file" id="bkLoad" accept=".json,application/json" hidden></div>
     <p class="vs" id="bkMsg"></p><div class="vrow"><button class="chip" id="bkShare">प्रत Files मध्ये पाठवा</button></div>
+    <h3 class="vh3">लॅपटॉप आणि फोनवर एकच वही</h3>
+    <p class="vs">तुमच्या GitHub खात्यातल्या एका खासगी gist मध्ये वहीची प्रत राहते; लॅपटॉप आणि फोन दोघंही तीच वापरतात. प्रत्येक उपकरणावर एकदा token द्या.</p>
+    <div id="syOnBox"><p class="vs">github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic) → फक्त <b>gist</b> निवडा → Expiration: No expiration → तयार झालेली token इथे द्या.</p>
+    <div class="vrow"><input class="inp" id="syTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="syOn">जोडा</button></div></div>
+    <div class="vrow" id="syOnRow" hidden><button class="btn" id="syNow">आत्ता एकसारखं करा</button><button class="chip" id="syOff">जोडणी बंद करा</button></div>
+    <p class="vs" id="syState"></p>
     <h3 class="vh3">यंत्र (ऐच्छिक)</h3>
     <p class="vs">‘यंत्राकडून’ भिंग तुमच्या स्वतःच्या Anthropic API किल्लीवर चालतं. किल्ली फक्त या फोनवर राहते आणि फक्त api.anthropic.com कडे जाते; खर्च तुमच्या API खात्यावर. बाकी सगळं किल्लीशिवाय चालतं.</p>
     <p class="vs" id="kState"></p>
@@ -328,6 +336,14 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
 </aside>
 
 
+<aside class="panel wide" id="p-kaf" hidden aria-label="शेवट व मात्रा">
+  <div class="vh"><h2>शेवट, अक्षरं आणि मात्रा</h2><button class="btn" data-close>बंद करा</button></div>
+  <p class="vs">काफिया आणि यमकासाठी: एखाद्या शेवटाने (उदा. वा, ळ, ण्या) संपणारे शब्द. हवं तर सुरुवात, अक्षरांची संख्या आणि मात्रा देऊन गाळा. ‘बाराखडीनुसार’ निवडलं की शेवटाआधीच्या अक्षराप्रमाणे गट (कवा, खवा, गवा…).</p>
+  <div class="vrow"><input class="inp" id="kEnd" placeholder="शेवट: उदा. वा" style="flex:1 1 110px;width:auto"><input class="inp" id="kBeg" placeholder="सुरुवात (ऐच्छिक)" style="flex:1 1 110px;width:auto"></div>
+  <div class="vrow"><input class="inp" id="kAk" type="number" min="1" max="12" inputmode="numeric" placeholder="अक्षरं" style="width:96px"><input class="inp" id="kMa" type="number" min="1" max="24" inputmode="numeric" placeholder="मात्रा" style="width:96px"><label class="vs"><input type="checkbox" id="kBatch" checked> बाराखडीनुसार गट</label><label class="vs"><input type="checkbox" id="kMole"> मोल्सवर्थ कोशही</label></div>
+  <div class="vrow"><button class="btn solid" id="kGo">शोधा</button><button class="chip" id="kCopy">यादी कॉपी करा</button></div>
+  <div id="kOut"></div>
+</aside>
 <aside class="panel wide" id="p-zhara" hidden aria-label="शब्दझरा">
   <div class="vh"><h2>शब्दझरा</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">हाताने निवडलेले उपयोगी शब्द, एकामागून एक. आवडला की ठेवा; थांबवा, मागे जा, किंवा त्याच कप्प्यातले आणखी. डावीकडे सरकवलं की पुढचा.</p>
@@ -354,7 +370,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
 </aside>
 <aside class="panel wide" id="p-lay" hidden aria-label="लय">
   <div class="vh"><h2>लय</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">ओळ मोठ्याने वाचताना ती कशी चालते ते दिसतं: गुरु अक्षरं उंच, लघु खाली; थांबे, श्वास, अनुप्रास आणि ओळींच्या शेवटची यमकजुळणी.</p>
+  <p class="vs">प्रत्येक अक्षराखाली 1 (लघु) किंवा 2 (गुरु), आणि प्रत्येक ओळीची एकूण मात्रा.</p>
   <textarea id="lText" rows="6" placeholder="ओळी इथे लिहा, किंवा वहीतला मसुदा घ्या" spellcheck="false"></textarea>
   <div class="vrow"><button class="btn solid" id="lGo">लय दाखवा</button><button class="chip" id="lFrom">वहीतला मसुदा घ्या</button></div>
   <div id="lOut"></div>
@@ -1513,31 +1529,61 @@ function dola(mode){
 }
 let D_LAST = null;
 
-/* ---------- rhythm view ---------- */
+/* ---------- rhythm view: each letter with 1 (laghu) or 2 (guru) under it ---------- */
 function layView(){
   const text = ($('lText').value || VAHI.draft || '').trim();
   if (!text){ $('lOut').innerHTML = '<p class="note">इथे किंवा वहीत ओळी लिहा.</p>'; return; }
-  const lines = text.split('\n'), ends = lines.map(l => { const a = aks(lastTok(l.replace(/[।॥,.;:!?…"'”’)]+$/, ''))); return a.slice(-2).join(''); });
-  const label = {}; let nx = 0; const sch = ends.map((e, k) => { if (!lines[k].trim()) return ''; const same = ends.filter((x, j) => x && x === e && lines[j].trim()).length > 1; if (!same) return '·'; if (!label[e]) label[e] = 'कखगघङचछजझटठडढ'[nx++ % 15]; return label[e]; });
+  const lines = text.split('\n');
+  const ends = lines.map(l => aks(lastTok(l.replace(/[^\u0900-\u097F\s]+$/g, '').trim())).slice(-2).join(''));
+  const label = {}; let nx = 0;
+  const sch = ends.map((e, k) => { if (!lines[k].trim() || !e) return ''; if (ends.filter((x, j) => x === e && lines[j].trim()).length < 2) return ''; if (!label[e]) label[e] = 'कखगघचजटडतदपब'[nx++ % 12]; return label[e]; });
   const ms = [];
-  const html = lines.map((l, k) => {
-    if (!l.trim()) return '<div class="lyr gap"></div>';
-    const words = l.split(/(\s+|[,.;:!?।॥…—–-]+)/).filter(Boolean); let m = 0, n = 0;
-    const fsCount = {}; l.split(/\s+/).forEach(w => { const a = aks(w); if (a.length){ const f = firstSound(a[0]); fsCount[f] = (fsCount[f] || 0) + 1; } });
-    const body = words.map(w => {
-      if (/^\s+$/.test(w)) return '<span class="sp"></span>';
-      if (/^[,.;:!?।॥…—–-]+$/.test(w)) return `<span class="ps" title="थांबा">${/[।॥.!?]/.test(w) ? '‖' : '|'}</span>`;
-      const a = aks(w); if (!a.length) return esc(w);
+  const rows = lines.map((l, k) => {
+    if (!l.trim()) return '<div class="lr2 blank"></div>';
+    let m = 0, n = 0;
+    const words = l.split(/\s+/).filter(Boolean).map(w => {
+      const clean = w.replace(/[^\u0900-\u097F]/g, ''), pause = /[,.;:!?।॥—–-]$/.test(w);
+      const a = aks(clean); if (!a.length) return '';
       const g = guruList(a); g.forEach(x => { m += x ? 2 : 1; n++; });
-      const al = fsCount[firstSound(a[0])] > 1 ? ' al' : '';
-      return `<span class="wd${al}">${a.map((x, j) => `<span class="ak ${g[j] ? 'gu' : 'la'}"><b>${esc(x)}</b><i></i></span>`).join('')}</span>`;
+      return `<span class="w2">${a.map((x, j) => `<span class="a2"><b>${esc(x)}</b><i class="${g[j] ? 'g' : 'l'}">${g[j] ? 2 : 1}</i></span>`).join('')}${pause ? '<span class="p2">|</span>' : ''}</span>`;
     }).join('');
     ms.push(m);
-    return `<div class="lyr"><span class="ln">${k + 1}</span><span class="lbody">${body}<span class="br" title="श्वास">⁄</span></span><span class="lm"><b>${n}</b> अ · <b>${m}</b> मा <i>${esc(sch[k])}</i></span></div>`;
+    return `<div class="lr2"><div class="lw2">${words}</div><div class="lt2"><b>${m}</b> मात्रा · ${n} अक्षरं${sch[k] ? ` · यमक <b>${sch[k]}</b>` : ''}</div></div>`;
   }).join('');
-  const avg = ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : 0, spread = ms.length ? Math.max(...ms) - Math.min(...ms) : 0;
-  $('lOut').innerHTML = `<div class="legend"><span class="ak gu"><b>गुरु</b><i></i></span><span class="ak la"><b>लघु</b><i></i></span><span class="wd al"><b>अनुप्रास</b></span><span>| ‖ थांबा</span><span>⁄ ओळीअखेरचा श्वास</span><span>क ख… यमकाची जुळणी</span></div>${html}<p class="src">सरासरी ${avg.toFixed(1)} मात्रा; सर्वांत लांब आणि सर्वांत लहान ओळीत ${spread} मात्रांचा फरक.${spread <= 2 && ms.length > 2 ? ' ओळी जवळजवळ एका मापाच्या आहेत.' : ''}</p>`;
+  const spread = ms.length ? Math.max(...ms) - Math.min(...ms) : 0;
+  $('lOut').innerHTML = `<p class="vs">प्रत्येक अक्षराखाली: <b>1</b> = लघु, <b>2</b> = गुरु. ओळीच्या खाली एकूण मात्रा. ज्या ओळी एकाच अक्षराने संपतात त्यांना तेच यमक-अक्षर.</p>${rows}${ms.length > 1 ? `<p class="src">सर्वांत लांब आणि सर्वांत लहान ओळीत ${spread} मात्रांचा फरक${spread <= 2 ? ': ओळी जवळजवळ एका मापाच्या.' : '.'}</p>` : ''}`;
 }
+
+/* ---------- ending, letters and matras: the kafiya finder ---------- */
+const BKH = ['क','ख','ग','घ','च','छ','ज','झ','ट','ठ','ड','ढ','ण','त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','ळ','क्ष','ज्ञ'];
+let MOLE = null;
+function mInfo(w){ const g = w.split(' ').map(aks).map(guruList).flat(); return {n: g.length, m: g.reduce((a, x) => a + (x ? 2 : 1), 0)}; }
+async function loadMole(){ if (MOLE !== null) return MOLE; try { const r = await fetch('dsal.json'); MOLE = r.ok ? (await r.json()).words || [] : []; } catch(e){ MOLE = []; } return MOLE; }
+async function kafiya(){
+  const end = ($('kEnd').value || '').trim(), beg = ($('kBeg').value || '').trim(), nA = +$('kAk').value || 0, nM = +$('kMa').value || 0, batch = $('kBatch').checked, useM = $('kMole').checked;
+  if (!end && !beg && !nA && !nM){ $('kOut').innerHTML = '<p class="note">शेवट, सुरुवात, अक्षरं किंवा मात्रा यांपैकी काहीतरी द्या.</p>'; return; }
+  const src = new Map();
+  for (let i = 0; i < WORDS.length; i++) if (single(i)) src.set(WORDS[i][0], isHand(i) ? 2 : 1);
+  if (useM) for (const w of await loadMole()) if (!src.has(w)) src.set(w, 0);
+  const hit = [];
+  for (const [w, q] of src){
+    if (end && !w.endsWith(end)) continue; if (beg && !w.startsWith(beg)) continue;
+    if (nA || nM){ const f = mInfo(w); if (nA && f.n !== nA) continue; if (nM && f.m !== nM) continue; }
+    hit.push([w, q]);
+  }
+  hit.sort((a, b) => (b[1] - a[1]) || a[0].length - b[0].length || a[0].localeCompare(b[0], 'mr'));
+  K_LAST = hit.map(x => x[0]);
+  const chip = ([w, q], k) => `<span class="vchip kc c${k % 8}${q === 0 ? ' mole' : ''}"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="वहीत ठेवा">+</button></span>`;
+  let html = `<p class="vs"><b>${hit.length}</b> शब्द${useM && MOLE && MOLE.length ? ` (मोल्सवर्थ कोशातले ${hit.filter(x => x[1] === 0).length}, फिकट)` : ''}.</p>`;
+  if (batch && end){
+    const g = new Map();
+    for (const h of hit){ const a = aks(h[0]), ea = aks(end).length, pre = a[a.length - ea - 1]; const key = pre ? firstSound(pre) : '—'; if (!g.has(key)) g.set(key, []); g.get(key).push(h); }
+    const order = [...BKH, ...[...g.keys()].filter(k => !BKH.includes(k))];
+    html += order.filter(k => g.has(k)).map(k => `<div class="grp"><b>${esc(k)}…${esc(end)} <small class="gn">${g.get(k).length}</small></b><div class="vwords">${g.get(k).slice(0, 120).map(chip).join('')}</div></div>`).join('');
+  } else html += `<div class="vwords">${hit.slice(0, 600).map(chip).join('')}</div>${hit.length > 600 ? '<p class="src">पहिले 600 दाखवले; अक्षरं किंवा मात्रा देऊन यादी लहान करा.</p>' : ''}`;
+  $('kOut').innerHTML = html;
+}
+let K_LAST = [];
 
 /* ---------- dialect atlas: what you know, kept on this phone ---------- */
 const REGIONS = ['वऱ्हाडी', 'अहिराणी', 'मालवणी', 'कोल्हापुरी-देशी', 'मराठवाडी', 'झाडीबोली', 'कोकणी-कोळी', 'पुणेरी-प्रमाण', 'इतर'];
@@ -1577,6 +1623,7 @@ document.addEventListener('click', e => {
   if (t.id === 'tDraft' && T_LAST.length) addToDraft(T_LAST.join(' + '));
   if (t.id === 'dGo') dola('look'); if (t.id === 'dBus') dola('bus');
   if (t.id === 'dDraft' && D_LAST) addToDraft(`${D_LAST.place}\n` + D_LAST.shots.map(([k, w]) => '· ' + w).join('\n') + '\n(' + D_LAST.rules.join(' ') + ')');
+  if (t.id === 'kGo') kafiya(); if (t.id === 'kCopy' && K_LAST.length) copyText(K_LAST.join('\n'));
   if (t.id === 'lGo') layView(); if (t.id === 'lFrom') { $('lText').value = VAHI.draft; layView(); }
   if (t.id === 'bAdd') boliAdd(); if (t.id === 'bFind') boliView();
   if (t.id === 'xAdd') lexAdd();
@@ -1687,6 +1734,65 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && ZH.on){ zharaStop(); ZH.resume = true; } });
 $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
 { const _op = openPanel; openPanel = function(name){ if (name !== 'zhara') zharaStop(); _op(name); if (name === 'zhara'){ if (ZH.cur < 0){ ZH.list = zharaPool(); zharaNext(); } zharaPlay(); } }; }
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && /^k(End|Beg|Ak|Ma)$/.test(e.target.id)){ e.preventDefault(); kafiya(); } });
+
+/* ---------- one notebook on laptop and phone: a private GitHub gist ----------
+   Each device keeps its own copy; this pulls the shared copy, merges, and pushes back after changes. */
+const GH = {tokK: 'bk.ghtoken', idK: 'bk.gistid', editK: 'bk.editat', pushK: 'bk.pushat', file: 'bimbkosh-notebook.json', desc: 'bimbkosh-sync (private notebook)'};
+let SY = {busy: false, timer: null, ok: null};
+const ghHead = () => ({'Authorization': 'Bearer ' + LS.get(GH.tokK), 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'});
+async function gh(path, opt){ const r = await fetch('https://api.github.com' + path, Object.assign({headers: Object.assign(ghHead(), opt && opt.body ? {'content-type': 'application/json'} : {})}, opt)); if (!r.ok) throw codeErr(r.status === 401 ? 'gh_auth' : r.status === 403 || r.status === 404 ? 'gh_scope' : 'gh', String(r.status)); return r.json(); }
+async function gistFind(){
+  let id = LS.get(GH.idK); if (id) return id;
+  for (let page = 1; page <= 5; page++){
+    const list = await gh('/gists?per_page=100&page=' + page);
+    const g = list.find(x => x.description === GH.desc && x.files && x.files[GH.file]); if (g){ LS.set(GH.idK, g.id); return g.id; }
+    if (list.length < 100) break;
+  }
+  return '';
+}
+function payload(){ return JSON.stringify({app: 'bimbkosh', v: 2, at: LS.get(GH.editK) || new Date().toISOString(), vahi: VAHI, shika: SH}); }
+async function syncNow(quiet){
+  if (!LS.get(GH.tokK) || SY.busy) return; SY.busy = true; syncState('जोडतोय…');
+  try {
+    let id = await gistFind(), remote = null;
+    if (id){
+      const g = await gh('/gists/' + id), f = g.files && g.files[GH.file];
+      if (f){ let txt = f.content; if (f.truncated && f.raw_url) txt = await (await fetch(f.raw_url)).text(); try { remote = JSON.parse(txt); } catch(e){} }
+    }
+    if (remote && remote.vahi){
+      const lv = VAHI, rv = cleanVahi(remote.vahi), mine = LS.get(GH.editK) || '', theirs = remote.at || '';
+      const merged = DOCS.vahi.merge(rv, lv);
+      merged.draft = theirs > mine ? rv.draft : lv.draft;   /* the newer draft wins */
+      VAHI = cleanVahi(merged); VSET = new Set(VAHI.words);
+      if (remote.shika) SH = cleanSh(DOCS.shika.merge(cleanSh(remote.shika), SH));
+      localSave('vahi'); localSave('shika'); renderVahi(); if ($('draft')) $('draft').value = VAHI.draft;
+      if (theirs > mine) LS.set(GH.editK, theirs);
+    }
+    const body = JSON.stringify({description: GH.desc, files: {[GH.file]: {content: payload()}}});
+    if (id) await gh('/gists/' + id, {method: 'PATCH', body});
+    else { const g = await gh('/gists', {method: 'POST', body: JSON.stringify({description: GH.desc, public: false, files: {[GH.file]: {content: payload()}}})}); LS.set(GH.idK, g.id); }
+    LS.set(GH.pushK, new Date().toISOString()); SY.ok = true;
+    syncState('जोडलेलं: ' + new Date().toLocaleTimeString('mr-IN', {hour: '2-digit', minute: '2-digit'}) + ' ला सगळं एकसारखं केलं.');
+  } catch(e){
+    SY.ok = false;
+    syncState(e.code === 'gh_auth' ? 'GitHub ने किल्ली नाकारली. नवी token द्या.' : e.code === 'gh_scope' ? 'या token ला gist ची परवानगी नाही (classic token, gist हा पर्याय निवडा).' : navigator.onLine === false ? 'इंटरनेट नाही; वही या फोनवर सुरक्षित आहे, जोडणी नंतर होईल.' : 'जोडता आलं नाही; थोड्या वेळाने पुन्हा.');
+  } finally { SY.busy = false; }
+}
+function syncState(t){ const el = $('syState'); if (el) el.textContent = t; const b = $('vahiBtn'); if (b) b.classList.toggle('synced', !!SY.ok); }
+function syncSoon(){ if (!LS.get(GH.tokK)) return; clearTimeout(SY.timer); SY.timer = setTimeout(() => syncNow(true), 5000); }
+{ const _ss = scheduleSave; scheduleSave = function(name){ LS.set(GH.editK, new Date().toISOString()); _ss(name); syncSoon(); }; }
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.id === 'syOn'){ const k = ($('syTok').value || '').trim(); if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(k)){ syncState('ही GitHub token दिसत नाही (ghp_ ने सुरू होते).'); return; } LS.set(GH.tokK, k); LS.set(GH.idK, ''); $('syTok').value = ''; syncView(); syncNow(); }
+  if (t.id === 'syNow') syncNow();
+  if (t.id === 'syOff'){ LS.set(GH.tokK, ''); LS.set(GH.idK, ''); SY.ok = null; syncView(); syncState('जोडणी बंद. वही या उपकरणावर तशीच आहे.'); }
+});
+function syncView(){ const on = !!LS.get(GH.tokK); $('syOnBox').hidden = on; $('syOnRow').hidden = !on; }
+syncView();
+if (LS.get(GH.tokK)) setTimeout(() => syncNow(true), 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && LS.get(GH.tokK)) syncNow(true); });
 
 }
 </script>

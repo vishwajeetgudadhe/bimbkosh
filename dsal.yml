@@ -1,0 +1,17 @@
+name: Build Molesworth word list
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dsal.py
+      - run: |
+          git config user.name "dsal"
+          git config user.email "dsal@users.noreply.github.com"
+          git add dsal.json
+          git diff --cached --quiet || (git commit -m "Molesworth word list" && git push)
