@@ -23,6 +23,12 @@
 .lex{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lex .big2{font-family:'Tiro Devanagari Marathi',serif;font-size:22px;text-align:left;background:none;border:0;color:var(--ink);padding:0;cursor:pointer}
 .lex textarea,#p-lex textarea{width:100%;min-height:0}
+.zcard{margin:12px 0;padding:28px 16px;border:1.5px solid var(--line);border-radius:18px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px;touch-action:pan-y}
+.zw{font-family:'Tiro Devanagari Marathi',serif;font-size:clamp(40px,12vw,64px);line-height:1.2;cursor:pointer;animation:zin .35s ease}
+.zm{color:var(--acc);font-size:13px}.zg{color:var(--muted);font-size:15px;max-width:46ch;margin:0 auto}
+.zbar{justify-content:center}.zbar .btn{min-width:52px}
+@keyframes zin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zw{animation:none}}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .panel{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 </style></head><body>
@@ -233,7 +239,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
       <button class="chip" id="nadOnly" aria-pressed="false">फक्त नादरूप</button>
       <button class="chip" id="shuf" aria-pressed="false">उलटसुलट</button>
       <button class="btn" id="pairBtn">दोन दूरचे शब्द</button>
-      <button class="btn solid2" data-open="assoc">शब्दविश्व</button><button class="btn" data-open="takkar">टक्कर</button><button class="btn" data-open="dola">कोलटकरी डोळा</button><button class="btn" data-open="lay">लय</button><button class="btn" data-open="boli">बोली</button><button class="btn" data-open="lex">शब्दसंग्रह</button>
+      <button class="btn solid2" data-open="assoc">शब्दविश्व</button><button class="btn solid2" data-open="zhara">शब्दझरा</button><button class="btn" data-open="takkar">टक्कर</button><button class="btn" data-open="dola">कोलटकरी डोळा</button><button class="btn" data-open="lay">लय</button><button class="btn" data-open="boli">बोली</button><button class="btn" data-open="lex">शब्दसंग्रह</button>
       <button class="btn" data-open="shika">शब्दसराव</button>
       <button class="btn" data-open="mukta">मुक्तछंद</button>
       <button class="btn solid" id="vahiBtn" data-open="vahi">वही <b id="vahiN">0</b></button>
@@ -322,6 +328,17 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
 </aside>
 
 
+<aside class="panel wide" id="p-zhara" hidden aria-label="शब्दझरा">
+  <div class="vh"><h2>शब्दझरा</h2><button class="btn" data-close>बंद करा</button></div>
+  <p class="vs">हाताने निवडलेले उपयोगी शब्द, एकामागून एक. आवडला की ठेवा; थांबवा, मागे जा, किंवा त्याच कप्प्यातले आणखी. डावीकडे सरकवलं की पुढचा.</p>
+  <div class="chips" style="margin:8px 0"><button class="chip" data-zm="all" aria-pressed="true">सगळे उपयोगी</button><button class="chip" data-zm="thos" aria-pressed="false">ठोस वस्तू</button><button class="chip" data-zm="kriya" aria-pressed="false">क्रिया</button><button class="chip" data-zm="indriya" aria-pressed="false">इंद्रियं</button><button class="chip" data-zm="door" aria-pressed="false">दूरचे जग</button><button class="chip" data-zm="new" aria-pressed="false">वहीत नसलेले</button></div>
+  <div class="zcard" id="zCard" aria-live="polite"><div class="zw ww" id="zWord" role="button" tabindex="0">…</div><div class="zm" id="zMeta"></div><div class="zg" id="zGloss"></div></div>
+  <div class="vrow zbar"><button class="btn" id="zPrev" aria-label="आधीचा">◀</button><button class="btn solid" id="zPlay" aria-pressed="false">▶ चालू करा</button><button class="btn" id="zNext" aria-label="पुढचा">▶▶</button><button class="btn solid2" id="zAdd">+ वहीत ठेवा</button></div>
+  <div class="vrow"><label class="vs" for="zSec">वेग</label><input type="range" id="zSec" min="1" max="8" step="1" value="2" style="flex:1 1 120px"><span class="vs" id="zSecV">2 से.</span><select class="sel" id="zFam" aria-label="कप्पा"></select></div>
+  <div class="vrow"><button class="chip" id="zMore">याच कप्प्यातले आणखी</button><button class="chip" id="zWorld">याचं शब्दविश्व</button><button class="chip" id="zDraft">शेवटचे ८ मसुद्यात</button></div>
+  <p class="vs" id="zSaved"></p><p class="vs" id="zCount"></p>
+  <h3 class="vh3">नुकतेच गेलेले</h3><div class="vwords" id="zHist"></div>
+</aside>
 <aside class="panel wide" id="p-takkar" hidden aria-label="टक्कर">
   <div class="vh"><h2>टक्कर</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">दोन, तीन किंवा पाच वेगवेगळ्या जगांतले शब्द एकत्र. वरवर ते जुळत नाहीत; त्यांना जोडणारी ओळ तुम्ही शोधायची. ‘माझी वही’ निवडलं की तुमचेच शब्द येतात.</p>
@@ -1596,6 +1613,80 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && windo
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
 }
 if (window.BK_PWA){ $('backup').hidden = false; $('vahiS').textContent = 'ही वही या फोनवर राहते. अधूनमधून प्रत Files मध्ये ठेवा.'; const fs = $('footStore'); if (fs) fs.textContent = 'वही, मसुदा, शब्दसंग्रह, बोलीच्या नोंदी आणि सरावाची प्रगती या फोनवरच राहते. अधूनमधून वहीतून प्रत घ्या.'; }
+
+/* ---------- शब्दझरा: a stream of useful words, one every few seconds ---------- */
+const ZH = {timer: null, on: false, list: [], hist: [], cur: -1, sec: 2, mode: 'all', fam: -1, n: 0};
+const SENSE_F = new Set(['nad', 'ujed', 'rang', 'pot', 'gandh', 'ol', 'jal', 'sparsh']);
+function zharaPool(){
+  const out = [];
+  for (let i = 0; i < WORDS.length; i++){
+    const x = WORDS[i]; if (!(x[2] & 2) || x[0].includes(' ') || CLICHE.has(x[0]) || NOISE.has(x[0])) continue;
+    const f = FAMS[x[4]], band = f[1];
+    if (ZH.fam >= 0 && x[4] !== ZH.fam) continue;
+    if (ZH.mode === 'thos' && !(band === 'mat' && x[1] === 0)) continue;
+    if (ZH.mode === 'kriya' && x[1] !== 1) continue;
+    if (ZH.mode === 'indriya' && !SENSE_F.has(f[0])) continue;
+    if (ZH.mode === 'door' && band !== 'info') continue;
+    if (ZH.mode === 'new' && VSET.has(x[0])) continue;
+    out.push(i);
+  }
+  return shuffle(out);
+}
+function zharaShow(i){
+  const x = WORDS[i], r = meaningOf(i), saved = VSET.has(x[0]);
+  $('zWord').textContent = x[0];
+  $('zWord').dataset.w = x[0];
+  $('zMeta').textContent = FAMS[x[4]][2] + ' · ' + SUBS[x[3]][2] + ' · ' + ['नाम', 'क्रियापद', 'विशेषण', 'क्रियाविशेषण', 'वाक्प्रचार'][x[1]];
+  $('zGloss').textContent = r ? r[0] : '';
+  $('zAdd').textContent = saved ? 'वहीत आहे ✓' : '+ वहीत ठेवा';
+  $('zAdd').disabled = saved;
+  if (!r) loadMeanings(x[4]).then(() => { if (ZH.hist[ZH.cur] === i){ const m = meaningOf(i); $('zGloss').textContent = m ? m[0] : ''; } }).catch(() => {});
+  $('zCount').textContent = `${ZH.n} शब्द पाहिले · ${ZH.list.length} या निवडीत`;
+  $('zHist').innerHTML = ZH.hist.slice(-24).reverse().map(j => vchip(WORDS[j][0])).join('');
+}
+function zharaNext(){
+  if (!ZH.list.length) ZH.list = zharaPool();
+  if (!ZH.list.length){ $('zWord').textContent = 'या निवडीत शब्द नाहीत'; zharaStop(); return; }
+  if (ZH.cur < ZH.hist.length - 1){ ZH.cur++; zharaShow(ZH.hist[ZH.cur]); return; }
+  const i = ZH.list.pop(); ZH.hist.push(i); if (ZH.hist.length > 200){ ZH.hist.shift(); } ZH.cur = ZH.hist.length - 1; ZH.n++;
+  zharaShow(i);
+}
+function zharaPrev(){ if (ZH.cur > 0){ zharaStop(); ZH.cur--; zharaShow(ZH.hist[ZH.cur]); } }
+function zharaTick(){ clearInterval(ZH.timer); ZH.timer = setInterval(zharaNext, ZH.sec * 1000); }
+function zharaPlay(){ ZH.on = true; $('zPlay').textContent = '⏸ थांबवा'; $('zPlay').setAttribute('aria-pressed', 'true'); zharaTick(); }
+function zharaStop(){ ZH.on = false; clearInterval(ZH.timer); if ($('zPlay')){ $('zPlay').textContent = '▶ चालू करा'; $('zPlay').setAttribute('aria-pressed', 'false'); } }
+function zharaRestart(){ ZH.list = zharaPool(); ZH.cur = ZH.hist.length - 1; zharaNext(); if (ZH.on) zharaTick(); }
+function zharaSave(){
+  const i = ZH.hist[ZH.cur]; if (i === undefined) return; const w = WORDS[i][0];
+  addWord(w); VAHI.lex = VAHI.lex || {}; if (!VAHI.lex[w]) VAHI.lex[w] = {where: 'शब्दझरा', note: '', at: new Date().toISOString()};
+  scheduleSave('vahi'); $('zAdd').textContent = 'वहीत आहे ✓'; $('zAdd').disabled = true;
+  ZH.saved = (ZH.saved || 0) + 1; $('zSaved').textContent = `या सत्रात ${ZH.saved} शब्द ठेवले`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-zm]') || e.target;
+  if (t.id === 'zPlay'){ ZH.on ? zharaStop() : (zharaNext(), zharaPlay()); }
+  else if (t.id === 'zAdd') zharaSave();
+  else if (t.id === 'zNext'){ zharaNext(); if (ZH.on) zharaTick(); }
+  else if (t.id === 'zPrev') zharaPrev();
+  else if (t.id === 'zMore'){ const i = ZH.hist[ZH.cur]; if (i !== undefined){ ZH.fam = WORDS[i][4]; $('zFam').value = String(ZH.fam); zharaRestart(); } }
+  else if (t.id === 'zWorld'){ const w = $('zWord').dataset.w; if (w){ zharaStop(); openPanel('assoc'); openWorld(w, 'bimb'); } }
+  else if (t.id === 'zDraft'){ const ws = ZH.hist.slice(-8).map(j => WORDS[j][0]); addToDraft(ws.join(' · ')); $('zSaved').textContent = 'शेवटचे ८ शब्द मसुद्यात गेले.'; }
+  else if (t.dataset && t.dataset.zm){ ZH.mode = t.dataset.zm; document.querySelectorAll('[data-zm]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); zharaRestart(); }
+}, true);
+document.addEventListener('change', e => {
+  if (e.target.id === 'zSec'){ ZH.sec = +e.target.value || 2; $('zSecV').textContent = ZH.sec + ' से.'; if (ZH.on) zharaTick(); }
+  if (e.target.id === 'zFam'){ ZH.fam = +e.target.value; zharaRestart(); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'zSec'){ $('zSecV').textContent = e.target.value + ' से.'; } });
+document.addEventListener('keydown', e => {
+  if ($('p-zhara').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === ' '){ e.preventDefault(); $('zPlay').click(); } else if (e.key === 'ArrowRight') $('zNext').click(); else if (e.key === 'ArrowLeft') $('zPrev').click(); else if (e.key === '+' || e.key === 's') zharaSave();
+});
+/* touch: swipe left for next, right for previous */
+(() => { let x0 = null; const el = $('zCard'); el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true}); el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50){ dx < 0 ? $('zNext').click() : zharaPrev(); } }, {passive: true}); })();
+document.addEventListener('visibilitychange', () => { if (document.hidden && ZH.on){ zharaStop(); ZH.resume = true; } });
+$('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
+{ const _op = openPanel; openPanel = function(name){ if (name !== 'zhara') zharaStop(); _op(name); if (name === 'zhara'){ if (ZH.cur < 0){ ZH.list = zharaPool(); zharaNext(); } zharaPlay(); } }; }
 
 }
 </script>
