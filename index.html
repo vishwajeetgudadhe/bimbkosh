@@ -1,4 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.mm{display:flex;flex-direction:column;gap:3px}.e.mol{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.e.mol.open{display:block}
+.card.xc{border-style:dashed}
+
 #kxOut{margin-top:18px}.xhd{font-size:22px;margin:8px 0 10px;color:var(--acc)}.xhd small{font-size:14px;color:var(--muted);font-weight:400}
 .xcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .xcard{border:1px dashed var(--leadink);border-radius:10px;padding:10px 12px}.xh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -1939,59 +1942,81 @@ document.addEventListener('submit', e => {
 setHub(LS.get('bk.hub') || 'bimb');
 
 
-/* ---------- the bigger dictionaries: Molesworth (after the one-time GitHub job) and the Marathi–English Shabdakosh ---------- */
+/* ---------- the bigger dictionaries, combined into the one कोश: Molesworth, the DSAL Marathi dictionary, the Marathi–English word list ---------- */
 let EXTRA = null, EXTRA_P = null, KNOWN = null;
-const MSH = {};
+const GLOSS = new Map(), MOLS = new Set(), DATES = new Set(), SHARD = {};
 function loadExtra(){
   if (EXTRA) return Promise.resolve(EXTRA);
   if (EXTRA_P) return EXTRA_P;
   EXTRA_P = (async () => {
-    const X = new Map();
     KNOWN = KNOWN || new Set(WORDS.map(x => x[0]));
-    try { const r = await fetch('dsal.json'); if (r.ok){ const j = await r.json(); for (const w of (j.words || [])) if (!KNOWN.has(w)) X.set(w, {s: 'm'}); } } catch(e){}
-    try { const r = await fetch('shabdakosh.json'); if (r.ok){ const j = await r.json(); for (const [w, g] of Object.entries(j.words || {})){ if (KNOWN.has(w)) continue; const o = X.get(w); if (o) o.g = g; else X.set(w, {s: 's', g}); } } } catch(e){}
+    try { const r = await fetch('dsal.json'); if (r.ok){ const j = await r.json(); for (const w of (j.words || [])) DATES.add(w); for (const w of (j.mol || [])) MOLS.add(w); } } catch(e){}
+    try { const r = await fetch('shabdakosh.json'); if (r.ok){ const j = await r.json(); for (const [w, g] of Object.entries(j.words || {})) GLOSS.set(w, g); } } catch(e){}
+    const X = new Map();
+    for (const S of [MOLS, DATES, GLOSS.keys()]) for (const w of S) if (!KNOWN.has(w)) X.set(w, true);
     EXTRA = X; return X;
   })();
   return EXTRA_P;
 }
-async function molDef(w){
-  const n = String(w.codePointAt(0));
-  if (!(n in MSH)){ try { const r = await fetch('dsal-m/' + n + '.json'); MSH[n] = r.ok ? await r.json() : {}; } catch(e){ MSH[n] = {}; } }
-  return MSH[n][w] || '';
+async function shard(f){
+  if (!(f in SHARD)){ try { const r = await fetch('dsal-m/' + f + '.json'); SHARD[f] = r.ok ? await r.json() : {}; } catch(e){ SHARD[f] = {}; } }
+  return SHARD[f];
+}
+async function molDef(w){ return MOLS.has(w) ? (await shard(`mol-${w.charCodeAt(0)}-${w.length > 1 ? w.charCodeAt(1) : 0}`))[w] || '' : ''; }
+async function dateDef(w){ return DATES.has(w) ? (await shard(String(w.charCodeAt(0))))[w] || '' : ''; }
+async function fillMeanings(root){
+  await loadExtra();
+  for (const el of root.querySelectorAll('.mm[data-mm]:not([data-done])')){
+    el.dataset.done = '1'; const w = el.dataset.mm;
+    const [m, d] = await Promise.all([molDef(w), dateDef(w)]), g = GLOSS.get(w);
+    let h = '';
+    if (m) h += `<p class="e mol" title="पूर्ण वाचायला टिचकी"><span>मोल्सवर्थ</span>${esc(m)}</p>`;
+    if (d) h += `<p class="e mol"><span>मराठी कोश</span>${esc(d)}</p>`;
+    if (g) h += `<p class="e"><span>इंग्रजी</span>${esc(g)}</p>`;
+    if (!h && el.dataset.need) h = `<p class="e">इथे अर्थ नाही. <a href="https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?qs=${encodeURIComponent(w)}&searchhws=yes" target="_blank" rel="noopener">मोल्सवर्थमध्ये पाहा ↗</a></p>`;
+    el.innerHTML = h;
+  }
 }
 function extraHits(q){
   if (!EXTRA || !q) return [];
-  const out = [], ql = q.toLowerCase();
-  const end = q.length > 1 && q.startsWith('-') ? q.slice(1) : null, beg = q.length > 1 && q.endsWith('-') ? q.slice(0, -1) : null;
-  for (const [w, o] of EXTRA){
-    if (end ? w.endsWith(end) : beg ? w.startsWith(beg) : (w.includes(q) || (o.g && /[a-z]/i.test(q) && o.g.toLowerCase().includes(ql)))) out.push([w, o]);
-    if (out.length >= 300) break;
-  }
-  out.sort((a, b) => (a[0] === q ? -1 : b[0] === q ? 1 : 0) || a[0].length - b[0].length);
-  return out;
+  const out = [], end = q.length > 1 && q.startsWith('-') ? q.slice(1) : null, beg = q.length > 1 && q.endsWith('-') ? q.slice(0, -1) : null;
+  if (/[a-z]/i.test(q)){ const ql = q.toLowerCase(); for (const [w, g] of GLOSS) if (g.toLowerCase().includes(ql)){ out.push(w); if (out.length >= 300) break; } }
+  else for (const w of EXTRA.keys()) if (end ? w.endsWith(end) : beg ? w.startsWith(beg) : w.includes(q)){ out.push(w); if (out.length >= 300) break; }
+  return out.sort((a, b) => (a === q ? -1 : b === q ? 1 : 0) || a.length - b.length || a.localeCompare(b, 'mr'));
 }
-function extraCard([w, o]){
-  const tag = o.s === 'm' ? 'मोल्सवर्थ' : 'शब्दकोश';
-  return `<article class="xcard"><div class="xh"><button class="ww xw" data-w="${esc(w)}">${esc(w)}</button><span class="xt">${tag}</span></div>${o.g ? `<p class="xg">${esc(o.g)}</p>` : ''}${o.s === 'm' ? `<p class="xg xm" data-mol="${esc(w)}">${o.g ? '' : 'मोल्सवर्थचा अर्थ आणत आहे…'}</p>` : ''}<div class="vrow"><button class="chip" data-add="${esc(w)}">${VSET.has(w) ? 'वहीत आहे' : 'वहीत ठेवा'}</button><button class="chip" data-w="${esc(w)}">याचं विश्व</button></div></article>`;
-}
-async function fillMol(box){
-  for (const el of box.querySelectorAll('[data-mol]')){ const d = await molDef(el.dataset.mol); el.textContent = d || (el.textContent ? '' : 'मोल्सवर्थचा अर्थ अजून आणलेला नाही.'); }
+function extraCard(w){
+  const a = mInfo(w), src = [MOLS.has(w) && 'मोल्सवर्थ', DATES.has(w) && 'मराठी कोश', GLOSS.has(w) && 'शब्दकोश'].filter(Boolean).join(' · ');
+  return `<article class="card xc"><div class="w">${esc(w)}</div><div class="tags"><span class="tag">${src}</span><span class="tag m">${a.n} अक्षरे · ${a.m} मात्रा</span></div><div class="mm" data-mm="${esc(w)}" data-need="1"><p class="g wait">अर्थ आणत आहे…</p></div><div class="acts"><button class="act" data-xy="${esc(w)}">यमक</button><button class="act" data-w="${esc(w)}">याचं विश्व</button><button class="act star" data-xadd="${esc(w)}" aria-pressed="${VSET.has(w)}">${VSET.has(w) ? '★ वहीत' : '☆ वहीत ठेवा'}</button></div></article>`;
 }
 {
+  const baseCard = card;
+  card = function(i){ return baseCard(i).replace('<div class="acts">', `<div class="mm" data-mm="${esc(WORDS[i][0])}"></div><div class="acts">`); };
   const base = render;
   render = function(){
     base.apply(this, arguments);
-    const q = (st.q || '').trim();
-    let box = $('kxOut');
-    if (!box){ box = document.createElement('section'); box.id = 'kxOut'; $('cards').after(box); }
-    if (!q || st.mode || st.only){ box.innerHTML = ''; return; }
-    if (!EXTRA){ box.innerHTML = '<p class="vs">मोठ्या कोशांत शोधत आहे…</p>'; loadExtra().then(() => render()); return; }
-    const h = extraHits(q);
-    const none = !$('cards').querySelector('.card');
-    box.innerHTML = h.length ? `<h3 class="xhd">मोठ्या कोशांतून <small>${h.length >= 300 ? '300+' : h.length}</small></h3><div class="xcards">${h.slice(0, 60).map(extraCard).join('')}</div>` : (none ? '<p class="vs">मोठ्या कोशांतही हा शब्द नाही. तुम्ही तो वहीत किंवा शब्दसंग्रहात स्वतः जोडू शकता.</p>' : '');
-    fillMol(box);
+    const cards = $('cards'), q = (st.q || '').trim();
+    if (q && !st.mode && !st.only){
+      const ix = view.find(i => WORDS[i][0] === q);
+      if (ix !== undefined){ const dup = [...cards.querySelectorAll('.card')].find(c => { const w = c.querySelector('.w'); return w && w.firstChild && w.firstChild.textContent === q; }); if (dup) dup.remove(); cards.insertAdjacentHTML('afterbegin', card(ix)); }
+    }
+    fillMeanings(cards);
+    if (!q || st.mode || st.only) return;
+    if (!EXTRA){ loadExtra().then(() => render()); return; }
+    const h = extraHits(q); if (!h.length) return;
+    if (!cards.querySelector('.card')) cards.innerHTML = '';
+    const top = h.filter(w => w === q), rest = h.filter(w => w !== q).slice(0, 80);
+    if (top.length) cards.insertAdjacentHTML('afterbegin', top.map(extraCard).join(''));
+    cards.insertAdjacentHTML('beforeend', rest.map(extraCard).join(''));
+    $('count').textContent = `${fmt(view.length + h.length)}${h.length >= 300 ? '+' : ''} शब्द`;
+    fillMeanings(cards);
   };
 }
+document.addEventListener('click', e => {
+  const t = e.target;
+  const mo = t.closest('.e.mol'); if (mo && !t.closest('a')){ mo.classList.toggle('open'); return; }
+  const xa = t.closest('[data-xadd]'); if (xa){ addWord(xa.dataset.xadd); xa.setAttribute('aria-pressed', 'true'); xa.textContent = '★ वहीत'; return; }
+  const xy = t.closest('[data-xy]'); if (xy){ const A = aks(xy.dataset.xy); openPanel('kaf'); $('kEnd').value = A.slice(A.length >= 3 ? -2 : -1).join(''); $('kBeg').value = $('kAk').value = $('kMa').value = ''; kafiya(); }
+});
 // rhymes from the bigger dictionaries, inside the नाद lens
 {
   const baseNad = LENS_FN.nad;

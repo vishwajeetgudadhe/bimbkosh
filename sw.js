@@ -1,5 +1,5 @@
 /* Sahitya OS: keeps the app usable without a connection. build.py fills in the version and the file list. */
-const V = 'bk-38fae3b00410';
+const V = 'bk-ba2661d14dca';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts.css", "idx.json", "topics.txt", "shabdakosh.json", "fonts/mukta-devanagari-400-normal.woff2", "fonts/mukta-devanagari-500-normal.woff2", "fonts/mukta-devanagari-600-normal.woff2", "fonts/mukta-devanagari-700-normal.woff2", "fonts/mukta-latin-400-normal.woff2", "fonts/mukta-latin-500-normal.woff2", "fonts/mukta-latin-600-normal.woff2", "fonts/mukta-latin-700-normal.woff2", "fonts/mukta-latin-ext-400-normal.woff2", "fonts/mukta-latin-ext-500-normal.woff2", "fonts/mukta-latin-ext-600-normal.woff2", "fonts/mukta-latin-ext-700-normal.woff2", "fonts/tiro-devanagari-marathi-devanagari-400-normal.woff2", "fonts/tiro-devanagari-marathi-latin-400-normal.woff2", "fonts/tiro-devanagari-marathi-latin-ext-400-normal.woff2", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

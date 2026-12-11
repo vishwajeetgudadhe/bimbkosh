@@ -1,41 +1,149 @@
-"""Collects the Marathi headwords and their English definitions from Molesworth's Marathi-English dictionary (1857, public domain),
-as served by DSAL (University of Chicago). Run once from GitHub: Actions -> Build Molesworth word list -> Run workflow.
-It asks slowly, one query a second, and writes dsal.json (the word list) and dsal-m/<n>.json (definitions, by first letter)."""
-import json, re, time, os, urllib.parse, urllib.request, html
-URL = 'https://dsal.uchicago.edu/cgi-bin/app/marathi_query.py?qs=%s&searchhws=yes&matchtype=%s'
-CONS = 'क ख ग घ च छ ज झ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ क्ष ज्ञ'.split()
-VOW = ['', 'ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ं', 'ृ']
-STARTS = 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ'.split()
-SEEDS = [(c + v, 'startswith') for c in CONS for v in VOW] + [(c, 'startswith') for c in STARTS] + [(c + v, 'endingwith') for c in CONS for v in VOW]
-def clean(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
-def ask(q, mode):
-    rq = urllib.request.Request(URL % (urllib.parse.quote(q), mode), headers={'User-Agent': 'Bimbkosh word list (personal use, one query per second)'})
-    t = urllib.request.urlopen(rq, timeout=90).read().decode('utf-8', 'replace')
+"""Builds Bimbkosh's big dictionary from DSAL (University of Chicago).
+Run from GitHub: Actions -> Build Molesworth word list -> Run workflow.
+
+This version collects J. T. Molesworth, A Dictionary, Marathi and English (1857, public domain),
+whole entries with their meanings and usages, page by page. It keeps the word list you already
+built (dsal.json "words" and dsal-m/<n>.json) and adds:
+  dsal.json  "mol": every Molesworth headword
+  dsal-m/mol-<a>-<b>.json: the entries, split by the first two letters of the word
+It asks slowly, about one page a second. The log shows what it sees, so problems can be fixed."""
+import json, re, time, os, sys, urllib.parse, urllib.request, html
+
+BASE = 'https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py'
+PAGE_URLS = [BASE + '?page=%d', BASE + '?page=%d&searchhws=yes']
+SEARCH_URL = BASE + '?qs=%s&searchhws=yes&matchtype=%s'
+UA = {'User-Agent': 'Bimbkosh dictionary (personal use, about one request a second)'}
+DEV = 'ऀ-ॿ'
+STOPTXT = re.compile(r'(Previous Page|Next Page|Digital Dictionaries|Copyright|University of Chicago|Search options|Look up a word)', re.I)
+
+
+def get(url):
+    for k in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read().decode('utf-8', 'replace')
+        except Exception as e:
+            err = e; time.sleep(3 + 5 * k)
+    raise err
+
+
+def clean(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
+
+
+HEAD = [re.compile(p, re.S | re.I) for p in (
+    r'<hw\b[^>]*>(.*?)</hw>',
+    r'<(?:span|div|a)\b[^>]*class="[^"]*\bhw\b[^"]*"[^>]*>(.*?)</(?:span|div|a)>',
+    r'<b\b[^>]*>(.*?)</b>',
+    r'<strong\b[^>]*>(.*?)</strong>',
+    r'<d\b[^>]*>(.*?)</d>')]
+SPLIT = re.compile(r'<div\b[^>]*>|</div>|<p\b[^>]*>|</p>|<hr\b[^>]*>|<li\b[^>]*>|<tr\b[^>]*>|<br\s*/?>\s*(?:<br\s*/?>\s*)+', re.I)
+
+
+def headword(raw):
+    m = re.search(r'[%s]+(?:[ ‌‍-]?[%s]+)*' % (DEV, DEV), raw)
+    if not m: return ''
+    w = m.group(0).strip(' -॰०१२३४५६७८९')
+    return w if 1 < len(w) < 40 else ''
+
+
+def entries(page):
+    page = re.sub(r'(?is)<(script|style|head|nav|form)\b.*?</\1>', ' ', page)
     out = []
-    parts = re.split(r'<b>', t)[1:]
-    for p in parts:
-        if '</b>' not in p: continue
-        hw, rest = p.split('</b>', 1)
-        hw = clean(hw).strip(' -॰,;.0-9')
-        if not hw or not re.fullmatch(r'[ऀ-ॿ ]+', hw) or not 1 < len(hw) < 40: continue
-        rest = re.split(r'</div>|<hr|<p\b', rest, 1)[0]
-        out.append((hw, clean(rest)[:500]))
-    return out
-words, fails, tried = {}, 0, 0
-for k, (q, mode) in enumerate(SEEDS):
-    tried += 1
+    for blk in SPLIT.split(page):
+        if not blk.strip(): continue
+        txt = clean(blk)
+        if not txt: continue
+        hw = None
+        for pat in HEAD:
+            m = pat.search(blk)
+            if m and not re.search(r'[A-Za-z%s]' % DEV, clean(blk[:m.start()]).strip(' 0-9.()[]')):
+                hw = headword(clean(m.group(1)))
+                if hw: rest = clean(blk[m.end():]); break
+        if hw:
+            out.append([hw, rest])
+        elif out and not STOPTXT.search(txt) and len(out[-1][1]) < 6000:
+            out[-1][1] = (out[-1][1] + ' ' + txt).strip()
+    return [[w, re.sub(r'^[\s,:;-]+', '', d)[:3000]] for w, d in out]
+
+
+def show(label, page, ents):
+    body = re.sub(r'(?is)<(script|style|head)\b.*?</\1>', ' ', page)
+    body = re.sub(r'\s+', ' ', body)
+    i = body.find('<body'); body = body[i:] if i >= 0 else body
+    print('---', label, '| entries read:', len(ents))
+    print('raw page (start):', body[:2500])
+    for w, d in ents[:5]: print('  ', w, '=>', d[:200])
+    sys.stdout.flush()
+
+
+MOL = {}
+def keep(ents):
+    n = 0
+    for w, d in ents:
+        if w not in MOL or len(d) > len(MOL[w]):
+            if w not in MOL: n += 1
+            MOL[w] = d
+    return n
+
+# 1) page by page, if DSAL serves page views
+mode = None
+for url in PAGE_URLS:
     try:
-        for w, d in ask(q, mode):
-            if w not in words or len(d) > len(words[w]): words[w] = d
-    except Exception as e:
-        fails += 1; print('skip', q, mode, e)
+        t = get(url % 50); e = entries(t); show('probe ' + (url % 50), t, e)
+        if len(e) >= 5 and sum(1 for _, d in e if re.search(r'[A-Za-z]{3}', d)) >= 3:
+            mode = url; break
+    except Exception as ex:
+        print('probe failed', url % 50, ex)
     time.sleep(1)
-    if k % 25 == 0: print(k, '/', len(SEEDS), 'words so far:', len(words), flush=True)
-if not words: raise SystemExit('No words came back from DSAL. Send the lines above to Claude.')
-json.dump({'source': 'J. T. Molesworth, A Dictionary, Marathi and English (1857), via DSAL, University of Chicago', 'words': sorted(words)}, open('dsal.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+if mode:
+    print('Using page view:', mode)
+    empty, p = 0, 1
+    while p <= 3000 and empty < 12:
+        try:
+            e = entries(get(mode % p)); new = keep(e)
+            empty = empty + 1 if not e else 0
+        except Exception as ex:
+            print('skip page', p, ex); empty += 1
+        if p % 25 == 0: print('page', p, 'entries so far:', len(MOL), flush=True)
+        p += 1; time.sleep(1)
+
+# 2) otherwise (or as well, to catch gaps) by search
+if not mode or len(MOL) < 20000:
+    CONS = 'क ख ग घ च छ ज झ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह ळ क्ष ज्ञ'.split()
+    VOW = ['', 'ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ं', 'ृ', '्']
+    SEEDS = [c + v for c in CONS for v in VOW] + 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ'.split()
+    print('Searching by first letters,', len(SEEDS), 'searches')
+    first = True
+    for k, q in enumerate(SEEDS):
+        try:
+            t = get(SEARCH_URL % (urllib.parse.quote(q), 'startswith')); e = entries(t)
+            if first: show('search ' + q, t, e); first = False
+            keep(e)
+        except Exception as ex:
+            print('skip', q, ex)
+        if k % 25 == 0: print(k, '/', len(SEEDS), 'entries so far:', len(MOL), flush=True)
+        time.sleep(1)
+
+if len(MOL) < 1000:
+    raise SystemExit('Only %d Molesworth entries came back. Copy the lines above (from the first "---") and send them to Claude.' % len(MOL))
+
+old = {}
+if os.path.exists('dsal.json'):
+    try: old = json.load(open('dsal.json', encoding='utf-8'))
+    except Exception: old = {}
+old['mol'] = sorted(MOL)
+old['mol_source'] = 'J. T. Molesworth, A Dictionary, Marathi and English (1857), via DSAL, University of Chicago'
+json.dump(old, open('dsal.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 os.makedirs('dsal-m', exist_ok=True)
+for f in os.listdir('dsal-m'):
+    if f.startswith('mol-'): os.remove(os.path.join('dsal-m', f))
 shards = {}
-for w, d in words.items(): shards.setdefault(str(ord(w[0])), {})[w] = d
-for n, s in shards.items(): json.dump(s, open(f'dsal-m/{n}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('words:', len(words), 'with definitions:', sum(1 for d in words.values() if d), 'failed queries:', fails, 'of', tried)
-print('sample:', json.dumps(dict(list(words.items())[:3]), ensure_ascii=False)[:600])
+for w, d in MOL.items():
+    key = '%d-%d' % (ord(w[0]), ord(w[1]) if len(w) > 1 else 0)
+    shards.setdefault(key, {})[w] = d
+for key, s in shards.items():
+    json.dump(s, open('dsal-m/mol-%s.json' % key, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('Molesworth entries:', len(MOL), 'with meanings:', sum(1 for d in MOL.values() if len(d) > 3), 'files:', len(shards))
+for w in ['पायरव', 'तिरीप', 'घर', 'उंबरा']:
+    print(' ', w, '=>', (MOL.get(w) or '(not found)')[:300])
