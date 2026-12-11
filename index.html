@@ -390,9 +390,9 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <div class="vrow" id="syOnRow" hidden><button class="btn" id="syNow">आत्ता एकसारखं करा</button><button class="chip" id="syOff">जोडणी बंद करा</button></div>
     <p class="vs" id="syState"></p>
     <h3 class="vh3">यंत्र (मोफत, ऐच्छिक)</h3>
-    <p class="vs">Google ची Gemini किल्ली मोफत मिळते: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Google खात्याने आत या → <b>Create API key</b> → किल्ली (AIza…) इथे द्या. बिल/कार्ड जोडू नका, म्हणजे खर्च कधीच होणार नाही; रोजची मर्यादा संपली तर उद्या पुन्हा चालेल. किल्ली फक्त या उपकरणावर राहते.</p>
+    <p class="vs">Google ची Gemini किल्ली मोफत मिळते: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Google खात्याने आत या → <b>Create API key</b> → किल्ली (AIza… किंवा AQ.… ने सुरू होणारी) इथे द्या. बिल/कार्ड जोडू नका, म्हणजे खर्च कधीच होणार नाही; रोजची मर्यादा संपली तर उद्या पुन्हा चालेल. किल्ली फक्त या उपकरणावर राहते.</p>
     <p class="vs" id="kState"></p>
-    <div class="vrow"><input class="inp" id="kKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="kSave">जतन करा</button><button class="chip" id="kDel">किल्ली काढा</button></div>
+    <div class="vrow"><input class="inp" id="kKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… / AQ.…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="kSave">जतन करा</button><button class="chip" id="kDel">किल्ली काढा</button></div>
     <p class="vs" id="kMsg"></p>
   </div>
 </aside>
@@ -1728,7 +1728,7 @@ document.addEventListener('click', e => {
   if (t.id === 'lGo') layView(); if (t.id === 'lFrom') { $('lText').value = VAHI.draft; layView(); }
   if (t.id === 'bAdd') boliAdd(); if (t.id === 'bFind') boliView();
   if (t.id === 'xAdd') lexAdd();
-  if (t.id === 'kSave'){ const k = ($('kKey').value || '').trim(); if (!/^AIza[\w-]{30,}$/.test(k)){ $('kMsg').textContent = 'ही Gemini किल्ली दिसत नाही (ती AIza ने सुरू होते).'; return; } LS.set(GEMK, k); $('kKey').value = ''; SAMPLE = keyedSample(); keyView(); $('kMsg').textContent = 'जतन केलं. आता ‘यंत्राकडून’ भिंग इथेच उत्तर देईल.'; }
+  if (t.id === 'kSave'){ const k = ($('kKey').value || '').trim(); if (!/^[\w.-]{30,}$/.test(k)){ $('kMsg').textContent = 'ही Gemini किल्ली दिसत नाही — पूर्ण किल्ली, जागा न सोडता, चिकटवा.'; return; } LS.set(GEMK, k); $('kKey').value = ''; SAMPLE = keyedSample(); keyView(); $('kMsg').textContent = 'जतन केलं. आता ‘यंत्राकडून’ भिंग इथेच उत्तर देईल.'; }
   if (t.id === 'kDel'){ LS.set(GEMK, ''); LS.set(KEYK, ''); if (!window.claude) SAMPLE = null; keyView(); $('kMsg').textContent = 'किल्ली काढली.'; }
   if (t.id === 'bkShare') shareBackup();
 }, true);
