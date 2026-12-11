@@ -569,6 +569,7 @@ function build(){
 }
 let renderQueued = false;
 function queueRender(){ if (renderQueued || !IDX) return; renderQueued = true; setTimeout(() => { renderQueued = false; render(); }, 40); }
+const MFAIL = {};
 function loadMeanings(fi){
   const k = FAMS[fi][0];
   if (MEAN[k]) return Promise.resolve(MEAN[k]);
@@ -577,7 +578,7 @@ function loadMeanings(fi){
   if (e){ MEAN[k] = e; queueRender(); return Promise.resolve(e); }
   LOADING[k] = fetch('m/' + k + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { MEAN[k] = d; queueRender(); return d; })
-    .catch(() => { delete LOADING[k]; return null; });
+    .catch(() => { delete LOADING[k]; MFAIL[k] = (MFAIL[k] || 0) + 1; queueRender(); if (MFAIL[k] < 3) setTimeout(() => loadMeanings(fi), 2500 * MFAIL[k]); return null; });
   return LOADING[k];
 }
 async function loadAll(){
@@ -673,7 +674,7 @@ function card(i){
   const syn = r && r[2] ? r[2].split(', ').map(s => `<button class="syn" data-q="${esc(s)}">${esc(s)}</button>`).join(', ') : '';
   const desi = r && r[3] ? `<p class="v"><span>बोलीतले पर्याय</span>${r[3].split(', ').map(s => `<button class="syn" data-q="${esc(s)}">${esc(s)}</button>`).join(', ')}</p>` : '';
   const body = r ? `<p class="g">${esc(r[0])}</p>` + (r[1] ? `<p class="e"><span>वापर</span>${esc(r[1])}</p>` : '') + (syn ? `<p class="v"><span>समानार्थी</span>${syn}</p>` : '') + desi
-                 : `<p class="g wait">अर्थ आणत आहे…</p>`;
+                 : (MFAIL[FAMS[x[4]][0]] >= 3 ? `<p class="g wait">अर्थ मिळाले नाहीत. इंटरनेट तपासा; किंवा GitHub वर <b>m</b> फोल्डर (46 फाइली) चढवलेला नाही.</p>` : `<p class="g wait">अर्थ आणत आहे…</p>`);
   const saved = VSET.has(x[0]);
   return `<article class="card"><div class="w">${esc(x[0])}${x[2]&1?'<span class="nd">नादरूप</span>':''}${x[2]&2?'<span class="hk">निवडक</span>':''}</div>` +
     `<div class="tags"><span class="tag">${esc(POS[x[1]])}</span><button class="tag f" data-s="${x[3]}" data-f="${x[4]}">${esc(FAMS[x[4]][2])}: ${esc(SUBS[x[3]][2])}</button><span class="tag m" title="लघु-गुरु: ${esc(a.pat)}">${a.n} अक्षरे · ${a.m} मात्रा · ${esc(a.pat)}</span></div>` + body +
