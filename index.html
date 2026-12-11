@@ -1,4 +1,18 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.vchip.mo .ww::after{content:'मो';font-size:10px;vertical-align:super;margin-left:2px;color:var(--acc);opacity:.8}
+.mo-tag{font-size:11px;font-weight:500;color:var(--acc);background:var(--accsoft);border-radius:999px;padding:0 7px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.card.mcard{border-style:dashed;border-color:var(--leadink)}
+.gm{font-style:italic;color:var(--muted)}.sn{color:var(--acc);font-weight:700}
+.mtag{font-size:11px;background:var(--lead);border-radius:4px;padding:0 4px;color:var(--leadink)}
+.md{color:var(--ink)}.e.mol.open .md,.mprv .md,.shots .md{cursor:pointer;border-bottom:1px dotted var(--leadink)}
+#wMol{margin:4px 0 8px}.molw{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--lead)}
+.molw summary{cursor:pointer;font-weight:600;color:var(--acc);padding:2px 0}.molw .src{margin:6px 0 2px}
+.dsalbox{margin:14px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;grid-column:1/-1}.dsalbox .chip{min-height:30px;padding:2px 10px}
+.mprv{list-style:none;padding:0;margin:4px 0;display:grid;gap:8px}.mprv li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.mprv small{color:var(--muted);flex-basis:100%}
+.vchip.ph .ww{font-size:15px}.tg{font-size:13px;color:var(--muted);margin:2px 0 4px;line-height:1.4}.tg:empty{display:none}
+.zg2{font-size:14px;color:var(--muted);margin-top:6px;font-style:italic;max-width:32em}
+.w2[data-w]{cursor:pointer}#pair .pw[data-w]{cursor:pointer}
+
 .mm{display:flex;flex-direction:column;gap:3px}.e.mol{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.e.mol.open{display:block}
 .card.xc{border-style:dashed}
 
@@ -286,7 +300,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   </div>
 </section>
 
-<div class="hub kh" id="hub-kosh-h" hidden><div class="wrap"><p class="kicker">बिंबकोश · चौथा विभाग</p><h1 class="hh">कोश</h1><p class="hl">सगळे 38,780 शब्द, कप्प्यांत आणि खणांत. शोध खाली.</p><button class="chip" data-jump="q">थेट शोधाकडे ↓</button></div></div>
+<div class="hub kh" id="hub-kosh-h" hidden><div class="wrap"><p class="kicker">बिंबकोश · चौथा विभाग</p><h1 class="hh">कोश</h1><p class="hl">WordNet आणि मोल्सवर्थचे (१८५७) सगळे शब्द, कप्प्यांत आणि खणांत. शोध खाली, मराठीत किंवा इंग्रजीत.</p><button class="chip" data-jump="q">थेट शोधाकडे ↓</button></div></div>
 <header class="band head">
   <div class="wrap">
     <div>
@@ -315,7 +329,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
 
 <section class="band tools" aria-label="शोध">
   <div class="wrap">
-    <input id="q" type="search" placeholder="शब्द किंवा अर्थ शोधा, उदा. थरथर, ओल, धूर" autocomplete="off">
+    <input id="q" type="search" placeholder="शब्द, अर्थ, किंवा इंग्रजी अर्थ शोधा: थरथर, ओल, footfall" autocomplete="off">
     <div class="row">
       <div class="chips" id="pos"></div>
       <select class="sel" id="ak" aria-label="अक्षरसंख्या">
@@ -403,6 +417,10 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <p class="vs" id="kState"></p>
     <div class="vrow"><input class="inp" id="kKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… / AQ.…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="kSave">जतन करा</button><button class="chip" id="kDel">किल्ली काढा</button></div>
     <p class="vs" id="kMsg"></p>
+    <h3 class="vh3">मोल्सवर्थ (१८५७)</h3>
+    <p class="vs" id="molState">मोल्सवर्थ आणत आहे…</p>
+    <label class="vs"><input type="checkbox" id="molOn" checked> मोल्सवर्थचे नवे शब्द कप्प्यांत, शब्दझऱ्यात, सरावात, टकरीत आणि सगळीकडे वापरा (बदलल्यावर पान पुन्हा उघडतं)</label>
+    <p class="vs">मूळ कोश: <a href="https://dsal.uchicago.edu/dictionaries/molesworth/" target="_blank" rel="noopener">DSAL वर मोल्सवर्थ ↗</a></p>
   </div>
 </aside>
 
@@ -410,8 +428,8 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <div class="vh"><h2>शब्दविश्व</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">एक शब्द, नऊ भिंगं: बिंब, नाद, अर्थ, इंद्रियं, क्रिया, दूरचं जग, झिजलेलं, तुमची वही आणि यंत्र. कोणत्याही शब्दावर टिचकी मारली की त्याचं विश्व उघडतं; + ने वहीत.</p>
   <div class="vrow"><input class="inp" id="aq" type="search" placeholder="शब्द किंवा शब्दसमूह" autocomplete="off" style="flex:1 1 220px;width:auto"><button class="btn solid" id="aGo">शोधा</button></div>
-  <div class="chips lensbar" id="wLens"></div><div class="vrow" id="aTopics"></div><div id="wOut" hidden></div>
-  <div id="aOut"></div>
+  <div class="chips lensbar" id="wLens"></div><div id="wMol"></div><div class="vrow" id="aTopics"></div><div id="wOut" hidden></div>
+  <div id="aOut"></div><div id="aMol"></div>
   <div class="vrow" id="aActs" hidden><button class="chip" id="aCopy">यादी कॉपी करा</button><button class="chip" id="aDraft">यादी मसुद्यात जोडा</button><button class="btn" id="aClaude" hidden>Claude ला विचारा</button></div>
   <div id="aClaudeOut"></div>
 </aside>
@@ -421,15 +439,15 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <div class="vh"><h2>शेवट, अक्षरं आणि मात्रा</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">काफिया आणि यमकासाठी: एखाद्या शेवटाने (उदा. वा, ळ, ण्या) संपणारे शब्द. हवं तर सुरुवात, अक्षरांची संख्या आणि मात्रा देऊन गाळा. ‘बाराखडीनुसार’ निवडलं की शेवटाआधीच्या अक्षराप्रमाणे गट (कवा, खवा, गवा…).</p>
   <div class="vrow"><input class="inp" id="kEnd" placeholder="शेवट: उदा. वा" style="flex:1 1 110px;width:auto"><input class="inp" id="kBeg" placeholder="सुरुवात (ऐच्छिक)" style="flex:1 1 110px;width:auto"></div>
-  <div class="vrow"><input class="inp" id="kAk" type="number" min="1" max="12" inputmode="numeric" placeholder="अक्षरं" style="width:96px"><input class="inp" id="kMa" type="number" min="1" max="24" inputmode="numeric" placeholder="मात्रा" style="width:96px"><label class="vs"><input type="checkbox" id="kBatch" checked> बाराखडीनुसार गट</label><label class="vs"><input type="checkbox" id="kMole" checked> मोठे कोशही</label></div>
+  <div class="vrow"><input class="inp" id="kAk" type="number" min="1" max="12" inputmode="numeric" placeholder="अक्षरं" style="width:96px"><input class="inp" id="kMa" type="number" min="1" max="24" inputmode="numeric" placeholder="मात्रा" style="width:96px"><label class="vs"><input type="checkbox" id="kBatch" checked> बाराखडीनुसार गट</label><label class="vs"><input type="checkbox" id="kMole" checked> इतर कोशही (DSAL मराठी, शब्दकोश)</label></div>
   <div class="vrow"><button class="btn solid" id="kGo">शोधा</button><button class="chip" id="kCopy">यादी कॉपी करा</button></div>
   <div id="kOut"></div>
 </aside>
 <aside class="panel wide" id="p-zhara" hidden aria-label="शब्दझरा">
   <div class="vh"><h2>शब्दझरा</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">हाताने निवडलेले उपयोगी शब्द, एकामागून एक. आवडला की ठेवा; थांबवा, मागे जा, किंवा त्याच कप्प्यातले आणखी. डावीकडे सरकवलं की पुढचा.</p>
-  <div class="chips" style="margin:8px 0"><button class="chip" data-zm="all" aria-pressed="true">सगळे उपयोगी</button><button class="chip" data-zm="thos" aria-pressed="false">ठोस वस्तू</button><button class="chip" data-zm="kriya" aria-pressed="false">क्रिया</button><button class="chip" data-zm="indriya" aria-pressed="false">इंद्रियं</button><button class="chip" data-zm="door" aria-pressed="false">दूरचे जग</button><button class="chip" data-zm="new" aria-pressed="false">वहीत नसलेले</button></div>
-  <div class="zcard" id="zCard" aria-live="polite"><div class="zw ww" id="zWord" role="button" tabindex="0">…</div><div class="zm" id="zMeta"></div><div class="zg" id="zGloss"></div></div>
+  <p class="vs">हाताने निवडलेले उपयोगी शब्द आणि मोल्सवर्थचे जुने शब्द, एकामागून एक. आवडला की ठेवा; थांबवा, मागे जा, किंवा त्याच कप्प्यातले आणखी. डावीकडे सरकवलं की पुढचा.</p>
+  <div class="chips" style="margin:8px 0"><button class="chip" data-zm="all" aria-pressed="true">सगळे उपयोगी</button><button class="chip" data-zm="thos" aria-pressed="false">ठोस वस्तू</button><button class="chip" data-zm="kriya" aria-pressed="false">क्रिया</button><button class="chip" data-zm="indriya" aria-pressed="false">इंद्रियं</button><button class="chip" data-zm="door" aria-pressed="false">दूरचे जग</button><button class="chip" data-zm="new" aria-pressed="false">वहीत नसलेले</button><button class="chip" data-zm="mol" aria-pressed="false">फक्त मोल्सवर्थ</button><button class="chip" id="zMol" aria-pressed="true">मोल्सवर्थही मिसळा</button></div>
+  <div class="zcard" id="zCard" aria-live="polite"><div class="zw ww" id="zWord" role="button" tabindex="0">…</div><div class="zm" id="zMeta"></div><div class="zg" id="zGloss"></div><div class="zg2" id="zMolG"></div></div>
   <div class="vrow zbar"><button class="btn" id="zPrev" aria-label="आधीचा">◀</button><button class="btn solid" id="zPlay" aria-pressed="false">▶ चालू करा</button><button class="btn" id="zNext" aria-label="पुढचा">▶▶</button><button class="btn solid2" id="zAdd">+ वहीत ठेवा</button></div>
   <div class="vrow"><label class="vs" for="zSec">वेग</label><input type="range" id="zSec" min="1" max="8" step="1" value="2" style="flex:1 1 120px"><span class="vs" id="zSecV">2 से.</span><select class="sel" id="zFam" aria-label="कप्पा"></select></div>
   <div class="vrow"><button class="chip" id="zMore">याच कप्प्यातले आणखी</button><button class="chip" id="zWorld">याचं शब्दविश्व</button><button class="chip" id="zDraft">शेवटचे ८ मसुद्यात</button></div>
@@ -475,7 +493,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <div class="vh"><h2>शब्दसराव</h2><button class="btn" data-close>बंद करा</button></div>
   <div class="stats" id="shStats"></div>
   <div class="vrow"><label class="vs" for="shSrc">शब्द कुठून:</label>
-    <select class="sel" id="shSrc"><option value="hand">निवडक शब्द</option><option value="vahi">माझी वही</option><option value="here">सध्या दिसणारे शब्द</option></select>
+    <select class="sel" id="shSrc"><option value="hand">निवडक शब्द</option><option value="vahi">माझी वही</option><option value="here">सध्या दिसणारे शब्द</option><option value="mol">मोल्सवर्थमधले शब्द</option></select>
     <select class="sel" id="shPer" aria-label="रोज नवे शब्द"><option value="5">रोज 5 नवे</option><option value="10" selected>रोज 10 नवे</option><option value="20">रोज 20 नवे</option></select>
   </div>
   <div class="vrow"><button class="btn solid" id="shStart">सराव सुरू करा</button><button class="btn" id="shQuiz">अर्थ ओळखा</button></div>
@@ -698,11 +716,11 @@ function render(){
   for (const i of list){
     const x = WORDS[i];
     if (showSep){
-      const key = x[3] + ':' + (x[2] & 2 ? 1 : 0);
+      const key = x[3] + ':' + (x[2] & 2 ? 1 : x[2] & 32 ? 2 : 0);
       if (key !== last){
         last = key;
         const fam = st.fam === null ? FAMS[x[4]][2] + ': ' : '';
-        html += `<div class="sep"><b>${esc(fam + SUBS[x[3]][2])}</b><span>${x[2] & 2 ? 'निवडक' : 'बाकीचे शब्द'}</span></div>`;
+        html += `<div class="sep"><b>${esc(fam + SUBS[x[3]][2])}</b><span>${x[2] & 2 ? 'निवडक' : x[2] & 32 ? 'मोल्सवर्थ (१८५७)' : 'बाकीचे शब्द'}</span></div>`;
       }
     }
     html += card(i);
@@ -954,7 +972,7 @@ function corpusAssoc(toks){
   for (const t of toks){
     if (/[a-z]/i.test(t)) continue;
     const vs = variants(t); const hit = new Set();
-    for (const v of vs) (BY.get(v) || []).forEach(i => hit.add(i));
+    for (const v of vs) (BY.get(v) || []).forEach(i => { if (v === t || !(WORDS[i][2] & 32)) hit.add(i); });
     hit.forEach(i => seeds.add(i));
     const rs = new Set([...vs, ...[...hit].map(i => WORDS[i][0])]);
     seedRoots.push({core: vs.reduce((a, b) => b.length < a.length ? b : a), rs});
@@ -1398,12 +1416,16 @@ const isHand = i => !!(WORDS[i][2] & 2), single = i => !WORDS[i][0].includes(' '
 const lastTok = t => { const p = String(t).trim().split(/\s+/); return p[p.length - 1] || ''; };
 const VOW = /[ािीुूृॄेैोौॅॉ]/;
 const vowelOf = a => { const m = String(a).match(/[ािीुूृॄेैोौॅॉ]/); if (m) return m[0]; const v = String(a).match(/^[अआइईउऊऋएऐओऔ]/); return v ? v[0] : 'अ'; };
-const vchip = w => `<span class="vchip"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="${esc(w)} वहीत ठेवा">+</button></span>`;
+const MOLW = new Set();
+const vchip = w => `<span class="vchip${MOLW.has(w) ? ' mo' : ''}"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="${esc(w)} वहीत ठेवा">+</button></span>`;
 const grp = (title, words, note) => words.length ? `<div class="grp"><b>${esc(title)}${note ? `<small class="gn">${esc(note)}</small>` : ''}</b><div class="vwords">${words.map(vchip).join('')}</div></div>` : '';
 function rankIdx(list, cap){
-  const seen = new Set(), out = [];
-  list.sort((a, b) => (isHand(b) - isHand(a)) || (single(b) - single(a)) || (WORDS[a][0].length - WORDS[b][0].length));
-  for (const i of list){ const w = WORDS[i][0]; if (seen.has(w)) continue; seen.add(w); out.push(w); if (out.length >= cap) break; }
+  const seen = new Set(), a = [], m = [], molOf = i => !!(WORDS[i][2] & 32);
+  list.sort((x, y) => (isHand(y) - isHand(x)) || (single(y) - single(x)) || (WORDS[x][0].length - WORDS[y][0].length));
+  for (const i of list){ const w = WORDS[i][0]; if (seen.has(w)) continue; seen.add(w); (molOf(i) ? m : a).push(w); }
+  /* Molesworth words take every third place, so they show up without crowding out the checked words */
+  const out = []; let ia = 0, im = 0;
+  while (out.length < cap && (ia < a.length || im < m.length)){ if (im < m.length && (out.length % 3 === 2 || ia >= a.length)) out.push(m[im++]); else out.push(a[ia++]); }
   return out;
 }
 
@@ -1510,14 +1532,15 @@ const LENS_FN = {
     for (const i of ranked){ const f = famOf(i); if (!SENSEF.has(f)) continue; const k = FAMS[WORDS[i][4]][2]; if (!by.has(k)) by.set(k, []); if (by.get(k).length < 14) by.get(k).push(i); }
     let html = [...by.entries()].map(([k, l]) => grp(k, rankIdx(l, 14))).join('');
     const empty = ['nad', 'gandh', 'sparsh', 'rang', 'ujed', 'pot'].filter(f => ![...by.keys()].includes(FAMS[FK[f]][2]));
-    if (empty.length) html += `<p class="src">${esc(empty.map(f => FAMS[FK[f]][2]).join(', '))}: या शब्दाशी इथे काही जुळलं नाही. या इंद्रियातून तुम्ही स्वतः पाहा; खाली अनपेक्षित शब्द.</p>` + empty.slice(0, 3).map(f => grp(FAMS[FK[f]][2] + ' (अनपेक्षित)', rankIdx(shuffle(famWords(f, true)).slice(0, 40), 8))).join('');
+    if (empty.length) html += `<p class="src">${esc(empty.map(f => FAMS[FK[f]][2]).join(', '))}: या शब्दाशी इथे काही जुळलं नाही. या इंद्रियातून तुम्ही स्वतः पाहा; खाली अनपेक्षित शब्द.</p>` + empty.slice(0, 3).map(f => grp(FAMS[FK[f]][2] + ' (अनपेक्षित)', rankIdx(shuffle(famWords(f, false).filter(good)).slice(0, 40), 8))).join('');
     return html;
   },
   kriya(q){
     const {ranked} = assocRank(q);
     const near = ranked.filter(i => WORDS[i][1] === 1).slice(0, 60);
     const nearF = new Set(near.map(famOf));
-    const far = shuffle(WORDS.map((x, i) => i).filter(i => WORDS[i][1] === 1 && isHand(i) && single(i) && FAMS[WORDS[i][4]][1] === 'mv' && !nearF.has(famOf(i)))).slice(0, 18);
+    const farAll = WORDS.map((x, i) => i).filter(i => WORDS[i][1] === 1 && good(i) && FAMS[WORDS[i][4]][1] === 'mv' && !nearF.has(famOf(i)));
+    const far = shuffle(shuffle(farAll.filter(isHand)).slice(0, 12).concat(shuffle(farAll.filter(i => !isHand(i))).slice(0, 6)));
     return grp('जे हा शब्द करतो, किंवा त्याच्याशी होतं', rankIdx(near, 30)) + grp('अनपेक्षित क्रिया: हा शब्द हे करेल तर?', far.map(i => WORDS[i][0]), 'उदा. ‘पाऊस’ + ‘गुंतणे’');
   },
   door(q){
@@ -1530,7 +1553,7 @@ const LENS_FN = {
       const pool = famWords(f, false).filter(single);
       const sound = pool.filter(i => { const a = akInfo(i); return (l2 && a.last.slice(-2).join('') === l2) || firstSound(a.first[0]) === fs; });
       const sense = toks.size ? pool.filter(i => { const g = GL[i] || ''; for (const x of toks) if (g.includes(x)) return true; return false; }) : [];
-      const free = shuffle(pool.filter(isHand)).slice(0, 4);
+      const free = shuffle(pool.filter(good)).slice(0, 4);
       const pick = (arr, k) => shuffle(arr.slice()).slice(0, k);
       const rows = [...pick(sound, 3).map(i => [i, 'नाद']), ...pick(sense, 3).map(i => [i, 'अर्थ']), ...free.slice(0, 6 - Math.min(6, sound.length + sense.length)).map(i => [i, 'तुमचा पूल'])].slice(0, 6);
       if (!rows.length) continue;
@@ -1544,7 +1567,7 @@ const LENS_FN = {
     const phr = CLICHEP.filter(p => p.includes(t) || vs.some(v => p.includes(v)));
     const H = heads(q), alts = [];
     for (const i of H.slice(0, 3)){ const r = meaningOf(i); if (r && r[3]) alts.push(...r[3].split(', ')); }
-    const conc = H.length ? rankIdx(SUBW[WORDS[H[0]][3]].filter(j => j !== H[0] && single(j) && isHand(j)), 16) : [];
+    const conc = H.length ? rankIdx(SUBW[WORDS[H[0]][3]].filter(j => j !== H[0] && good(j)), 16) : [];
     let html = worn ? `<div class="card2"><p class="g"><b>‘${esc(t)}’</b> हा मराठी कवितेत खूप झिजलेला शब्द आहे. तो वापरायचाच असेल तर नव्या संदर्भात; नाहीतर खालचे पर्याय किंवा तुम्ही स्वतः पाहिलेली एखादी ठोस गोष्ट.</p></div>` : `<p class="vs">‘${esc(t)}’ झिजलेल्या शब्दांच्या यादीत नाही.</p>`;
     if (phr.length) html += `<div class="grp"><b>टाळायच्या जोड्या</b><div>${phr.map(p => `<span class="tag">${esc(p)}</span>`).join(' ')}</div></div>`;
     return html + grp('बोलीतले, कमी वापरलेले पर्याय', [...new Set(alts)].slice(0, 20)) + grp('त्याच खणातले ठोस शब्द', conc);
@@ -1591,7 +1614,8 @@ function extOffer(text){
   W.extText = text; copyText(text, {textContent: ''});
 }
 async function yantra(kind){
-  const q = W.q, [p, view] = ASK[kind](q);
+  const q = W.q, [p0, view] = ASK[kind](q), ctx = await molContext(q);
+  const p = ctx ? p0 + `\nFor reference, J. T. Molesworth's Marathi-English dictionary (1857) has this entry for the word: «${ctx}»` : p0;
   if (kind === 'free'){ const v = ($('yFree').value || '').trim(); if (!v){ $('yOut').innerHTML = '<p class="note">आधी काय हवं ते लिहा.</p>'; return; } LS.set('bk.yfree', v); }
   if (!SAMPLE){ extOffer(p.replace(/ Reply only JSON:[\s\S]*$/, ' Answer in Marathi, as a plain list.')); return; }
   $('yOut').innerHTML = '<p class="vs">यंत्राला विचारत आहे…</p>';
@@ -1605,7 +1629,8 @@ const WORLDS = () => [['dev', 'देव'], ['vahi', 'माझी वही'], 
 function pickIn(w){
   if (w === 'dev') return pick(DEVS);
   if (w === 'vahi') return VAHI.words.length ? VAHI.words[Math.floor(Math.random() * VAHI.words.length)] : '…';
-  const a = famWords(w, true).filter(single), b = a.length > 10 ? a : famWords(w, false).filter(single);
+  const a = famWords(w, true).filter(single), m = famWords(w, false).filter(i => isMol(i) && good(i));
+  let b = m.length && (Math.random() < 0.35 || a.length < 10) ? m : a; if (!b.length) b = famWords(w, false).filter(single);
   return b.length ? WORDS[b[Math.floor(Math.random() * b.length)]][0] : '…';
 }
 function takkar(n){
@@ -1616,7 +1641,8 @@ function takkar(n){
   const names = Object.fromEntries(WORLDS());
   const out = ws.map(w => ({w: pickIn(w), world: names[w] || w}));
   T_LAST = out.map(o => o.w);
-  $('tOut').innerHTML = `<div class="tk">${out.map((o, k) => `${k ? '<span class="plus">+</span>' : ''}<div class="card2"><div class="w">${esc(o.w)}</div><span class="tag">${esc(o.world)}</span><button class="chip" data-w="${esc(o.w)}">विश्व</button></div>`).join('')}</div>`;
+  $('tOut').innerHTML = `<div class="tk">${out.map((o, k) => `${k ? '<span class="plus">+</span>' : ''}<div class="card2"><div class="w">${esc(o.w)}${MOLW.has(o.w) ? '<span class="mo-tag">मोल्सवर्थ</span>' : ''}</div><span class="tag">${esc(o.world)}</span><p class="g tg" data-tg="${esc(o.w)}"></p><button class="chip" data-w="${esc(o.w)}">विश्व</button></div>`).join('')}</div>`;
+  glossFill($('tOut'));
   T_HIST.unshift(T_LAST.join(' + ')); T_HIST = T_HIST.slice(0, 12);
   $('tHist').innerHTML = T_HIST.length > 1 ? `<h3 class="vh3">आधीच्या टकरी</h3><ul class="hits">${T_HIST.slice(1).map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '';
 }
@@ -1633,7 +1659,7 @@ function dola(mode){
   if (mode === 'bus') shots = Array.from({length: 7}, (_, k) => [k % 2 ? 'वस्तू' : 'जागा', pickH(k % 2 ? 'vastu' : 'jaga')]);
   else shots = [['देव, पण दगडासारखा', pick(DEVS)], ['वस्तू', pickH('vastu')], ['वस्तू', pickH('vastu')], ['वस्तू', pickH('vastu')], ['प्राणी', pickH('prani')], ['आवाज', pickH('nad')], ['हालचाल', pickH('chal')], ['माणूस, कामात', pickH('mansa')]];
   D_LAST = {place, shots, rules, mode};
-  $('dOut').innerHTML = `<div class="card2"><div class="w">${esc(place)}</div><span class="tag">${mode === 'bus' ? 'बसच्या खिडकीतून, क्रमाने' : 'नजर लावायच्या गोष्टी'}</span><ol class="shots">${shots.map(([k, w]) => `<li><small>${esc(k)}</small> ${esc(w)}</li>`).join('')}</ol><h3 class="vh3">नियम</h3><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="vrow"><button class="btn solid" id="dDraft">मसुद्यात घ्या</button><button class="chip" data-open="mukta">मसुदा तपासा</button></div></div>`;
+  $('dOut').innerHTML = `<div class="card2"><div class="w">${esc(place)}</div><span class="tag">${mode === 'bus' ? 'बसच्या खिडकीतून, क्रमाने' : 'नजर लावायच्या गोष्टी'}</span><ol class="shots">${shots.map(([k, w]) => `<li><small>${esc(k)}</small> <span class="md" data-w="${esc(w)}">${esc(w)}</span>${MOLW.has(w) ? '<span class="mo-tag">मो</span>' : ''}</li>`).join('')}</ol><h3 class="vh3">नियम</h3><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="vrow"><button class="btn solid" id="dDraft">मसुद्यात घ्या</button><button class="chip" data-open="mukta">मसुदा तपासा</button></div></div>`;
 }
 let D_LAST = null;
 
@@ -1653,7 +1679,7 @@ function layView(){
       const clean = w.replace(/[^\u0900-\u097F]/g, ''), pause = /[,.;:!?।॥—–-]$/.test(w);
       const a = aks(clean); if (!a.length) return '';
       const g = guruList(a); g.forEach(x => { m += x ? 2 : 1; n++; });
-      return `<span class="w2">${a.map((x, j) => `<span class="a2"><b>${esc(x)}</b><i class="${g[j] ? 'g' : 'l'}">${g[j] ? 2 : 1}</i></span>`).join('')}${pause ? '<span class="p2">|</span>' : ''}</span>`;
+      return `<span class="w2" data-w="${esc(clean)}">${a.map((x, j) => `<span class="a2"><b>${esc(x)}</b><i class="${g[j] ? 'g' : 'l'}">${g[j] ? 2 : 1}</i></span>`).join('')}${pause ? '<span class="p2">|</span>' : ''}</span>`;
     }).join('');
     ms.push(m);
     return `<div class="lr2"><div class="lw2">${words}</div><div class="lt2"><b>${m}</b> मात्रा · ${n} अक्षरं${sch[k] ? ` · यमक <b>${sch[k]}</b>` : ''}</div></div>`;
@@ -1671,7 +1697,7 @@ async function kafiya(){
   const end = ($('kEnd').value || '').trim(), beg = ($('kBeg').value || '').trim(), nA = +$('kAk').value || 0, nM = +$('kMa').value || 0, batch = $('kBatch').checked, useM = $('kMole').checked;
   if (!end && !beg && !nA && !nM){ $('kOut').innerHTML = '<p class="note">शेवट, सुरुवात, अक्षरं किंवा मात्रा यांपैकी काहीतरी द्या.</p>'; return; }
   const src = new Map();
-  for (let i = 0; i < WORDS.length; i++) if (single(i)) src.set(WORDS[i][0], isHand(i) ? 2 : 1);
+  for (let i = 0; i < WORDS.length; i++) if (single(i)){ const w = WORDS[i][0], q = isHand(i) ? 3 : isMol(i) ? 1 : 2; if (!src.has(w) || src.get(w) < q) src.set(w, q); }
   if (useM) for (const w of await loadMole()) if (!src.has(w)) src.set(w, 0);
   const hit = [];
   for (const [w, q] of src){
@@ -1681,8 +1707,9 @@ async function kafiya(){
   }
   hit.sort((a, b) => (b[1] - a[1]) || a[0].length - b[0].length || a[0].localeCompare(b[0], 'mr'));
   K_LAST = hit.map(x => x[0]);
-  const chip = ([w, q], k) => `<span class="vchip kc c${k % 8}${q === 0 ? ' mole' : ''}"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="वहीत ठेवा">+</button></span>`;
-  let html = `<p class="vs"><b>${hit.length}</b> शब्द${useM && MOLE && MOLE.length ? ` (मोठ्या कोशांतले ${hit.filter(x => x[1] === 0).length}, फिकट)` : ''}.</p>`;
+  const chip = ([w, q], k) => `<span class="vchip kc c${k % 8}${q === 0 ? ' mole' : q === 1 ? ' mo' : ''}"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><button class="x" data-add="${esc(w)}" aria-label="वहीत ठेवा">+</button></span>`;
+  const nm = hit.filter(x => x[1] === 1).length, ne = hit.filter(x => x[1] === 0).length;
+  let html = `<p class="vs"><b>${hit.length}</b> शब्द${nm ? ` · मोल्सवर्थचे ${nm} (‘मो’ खूण)` : ''}${ne ? ` · इतर कोशांतले ${ne} (फिकट)` : ''}.</p>`;
   if (batch && end){
     const g = new Map();
     for (const h of hit){ const a = aks(h[0]), ea = aks(end).length, pre = a[a.length - ea - 1]; const key = pre ? firstSound(pre) : '—'; if (!g.has(key)) g.set(key, []); g.get(key).push(h); }
@@ -1699,8 +1726,9 @@ function boliView(){
   const q = ($('bQ').value || '').trim(), D = VAHI.dial || {};
   const keys = Object.keys(D).filter(k => !q || k.includes(q) || Object.values(D[k]).some(a => a.some(w => w.includes(q))));
   const local = q ? (heads(q).map(i => meaningOf(i)).filter(r => r && r[3]).map(r => r[3]).join(', ')) : '';
-  $('bOut').innerHTML = (local ? grp('कोशातले बोलीतले पर्याय', [...new Set(local.split(', '))]) : '') +
+  $('bOut').innerHTML = (q ? `<div class="mm" data-mm="${esc(q)}"></div>` : '') + (local ? grp('कोशातले बोलीतले पर्याय', [...new Set(local.split(', '))]) : '') +
     (keys.length ? keys.slice(0, 200).map(k => `<div class="card2"><div class="w">${esc(k)}</div>${Object.entries(D[k]).map(([r, ws]) => `<p class="e"><span>${esc(r)}</span>${ws.map(esc).join(', ')}</p>`).join('')}</div>`).join('') : '<p class="vs">अजून नोंद नाही. वर शब्द, प्रदेश आणि तिथला शब्द लिहून जोडा.</p>');
+  fillMeanings($('bOut'));
 }
 function boliAdd(){
   const k = ($('bQ').value || '').trim(), r = $('bR').value, w = ($('bW').value || '').trim();
@@ -1713,7 +1741,8 @@ function boliAdd(){
 function lexView(){
   const q = ($('xQ').value || '').trim(), L = VAHI.lex || {};
   const ws = VAHI.words.filter(w => !q || w.includes(q) || ((L[w] || {}).where || '').includes(q) || ((L[w] || {}).note || '').includes(q));
-  $('xOut').innerHTML = ws.length ? ws.slice(0, 300).map(w => { const e = L[w] || {}; return `<div class="lex"><button class="ww big2" data-w="${esc(w)}">${esc(w)}</button><input class="inp" data-lexw="${esc(w)}" data-f="where" value="${esc(e.where || '')}" placeholder="कुठे भेटला: पुस्तक, माणूस, जागा"><textarea data-lexw="${esc(w)}" data-f="note" placeholder="का आवडला, त्याची गोष्ट" rows="2">${esc(e.note || '')}</textarea>${e.at ? `<small class="gl">${esc(e.at.slice(0, 10))}</small>` : ''}</div>`; }).join('') : '<p class="vs">अजून शब्द नाहीत. वर नवा शब्द जोडा, किंवा कोशात ‘वहीत ठेवा’ दाबा.</p>';
+  $('xOut').innerHTML = ws.length ? ws.slice(0, 300).map(w => { const e = L[w] || {}; return `<div class="lex"><button class="ww big2" data-w="${esc(w)}">${esc(w)}</button><small class="gl tg" data-tg="${esc(w)}"></small><input class="inp" data-lexw="${esc(w)}" data-f="where" value="${esc(e.where || '')}" placeholder="कुठे भेटला: पुस्तक, माणूस, जागा"><textarea data-lexw="${esc(w)}" data-f="note" placeholder="का आवडला, त्याची गोष्ट" rows="2">${esc(e.note || '')}</textarea>${e.at ? `<small class="gl">${esc(e.at.slice(0, 10))}</small>` : ''}</div>`; }).join('') : '<p class="vs">अजून शब्द नाहीत. वर नवा शब्द जोडा, किंवा कोशात ‘वहीत ठेवा’ दाबा.</p>';
+  glossFill($('xOut'));
 }
 function lexAdd(){
   const w = ($('xW').value || '').trim(); if (!w) return;
@@ -1725,7 +1754,7 @@ function lexAdd(){
 document.addEventListener('click', e => {
   const t = e.target;
   const lz = t.closest('[data-lens]'); if (lz){ openWorld($('aq').value || W.q, lz.dataset.lens); return; }
-  const ww = t.closest('.ww, [data-w]'); if (ww && !t.closest('[data-add]')){ openPanel('assoc'); openWorld(ww.dataset.w, W.lens === 'yantra' ? 'bimb' : W.lens); return; }
+  const ww = t.closest('.ww, [data-w]'); if (ww && !t.closest('[data-add]') && !t.closest('.e.mol:not(.open)')){ openPanel('assoc'); openWorld(ww.dataset.w, W.lens === 'yantra' ? 'bimb' : W.lens); return; }
   const ak = t.closest('[data-ask]'); if (ak){ yantra(ak.dataset.ask); return; }
   const ex = t.closest('[data-ext]'); if (ex){ const v = ($('yFree').value || '').trim(); if (!v){ $('yOut').innerHTML = '<p class="note">आधी काय हवं ते लिहा.</p>'; return; } LS.set('bk.yfree', v); extOpen(ex.dataset.ext, plainP(W.q)); return; }
   const ep = t.closest('[data-extp]'); if (ep){ extOpen(ep.dataset.extp, W.extText || ''); return; }
@@ -1773,12 +1802,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && windo
 if (window.BK_PWA){ $('backup').hidden = false; $('vahiS').textContent = 'ही वही या फोनवर राहते. अधूनमधून प्रत Files मध्ये ठेवा.'; const fs = $('footStore'); if (fs) fs.textContent = 'वही, मसुदा, शब्दसंग्रह, बोलीच्या नोंदी आणि सरावाची प्रगती या फोनवरच राहते. अधूनमधून वहीतून प्रत घ्या.'; }
 
 /* ---------- शब्दझरा: a stream of useful words, one every few seconds ---------- */
-const ZH = {timer: null, on: false, list: [], hist: [], cur: -1, sec: 2, mode: 'all', fam: -1, n: 0};
+const ZH = {timer: null, on: false, list: [], hist: [], cur: -1, sec: 2, mode: 'all', fam: -1, n: 0, mol: LS.get('bk.zmol') !== 'off'};
 const SENSE_F = new Set(['nad', 'ujed', 'rang', 'pot', 'gandh', 'ol', 'jal', 'sparsh']);
 function zharaPool(){
-  const out = [];
+  const out = [], mol = [];
   for (let i = 0; i < WORDS.length; i++){
-    const x = WORDS[i]; if (!(x[2] & 2) || x[0].includes(' ') || CLICHE.has(x[0]) || NOISE.has(x[0])) continue;
+    const x = WORDS[i], m = (x[2] & 32) && good(i);
+    if (ZH.mode === 'mol' ? !m : !((x[2] & 2) || (m && ZH.mol))) continue;
+    if (x[0].includes(' ') || CLICHE.has(x[0]) || NOISE.has(x[0])) continue;
     const f = FAMS[x[4]], band = f[1];
     if (ZH.fam >= 0 && x[4] !== ZH.fam) continue;
     if (ZH.mode === 'thos' && !(band === 'mat' && x[1] === 0)) continue;
@@ -1786,19 +1817,22 @@ function zharaPool(){
     if (ZH.mode === 'indriya' && !SENSE_F.has(f[0])) continue;
     if (ZH.mode === 'door' && band !== 'info') continue;
     if (ZH.mode === 'new' && VSET.has(x[0])) continue;
-    out.push(i);
+    (m ? mol : out).push(i);
   }
-  return shuffle(out);
+  /* as many Molesworth words as checked ones, unless only Molesworth is asked for */
+  return ZH.mode === 'mol' ? shuffle(mol) : shuffle(out.concat(shuffle(mol).slice(0, Math.max(out.length, 30))));
 }
 function zharaShow(i){
   const x = WORDS[i], r = meaningOf(i), saved = VSET.has(x[0]);
   $('zWord').textContent = x[0];
   $('zWord').dataset.w = x[0];
-  $('zMeta').textContent = FAMS[x[4]][2] + ' · ' + SUBS[x[3]][2] + ' · ' + ['नाम', 'क्रियापद', 'विशेषण', 'क्रियाविशेषण', 'वाक्प्रचार'][x[1]];
-  $('zGloss').textContent = r ? r[0] : '';
+  $('zMeta').textContent = FAMS[x[4]][2] + ' · ' + SUBS[x[3]][2] + ' · ' + ['नाम', 'क्रियापद', 'विशेषण', 'क्रियाविशेषण', 'वाक्प्रचार'][x[1]] + (x[2] & 32 ? ' · मोल्सवर्थ' : '');
+  $('zGloss').textContent = r && x[5] >= 0 ? r[0] : '';
+  $('zMolG').textContent = '';
+  molShort(x[0]).then(g => { if (ZH.hist[ZH.cur] === i) $('zMolG').textContent = g ? (x[5] >= 0 ? 'मोल्सवर्थ: ' : '') + g : ''; });
   $('zAdd').textContent = saved ? 'वहीत आहे ✓' : '+ वहीत ठेवा';
   $('zAdd').disabled = saved;
-  if (!r) loadMeanings(x[4]).then(() => { if (ZH.hist[ZH.cur] === i){ const m = meaningOf(i); $('zGloss').textContent = m ? m[0] : ''; } }).catch(() => {});
+  if (!r && x[5] >= 0) loadMeanings(x[4]).then(() => { if (ZH.hist[ZH.cur] === i){ const m = meaningOf(i); $('zGloss').textContent = m ? m[0] : ''; } }).catch(() => {});
   $('zCount').textContent = `${ZH.n} शब्द पाहिले · ${ZH.list.length} या निवडीत`;
   $('zHist').innerHTML = ZH.hist.slice(-24).reverse().map(j => vchip(WORDS[j][0])).join('');
 }
@@ -1829,6 +1863,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'zMore'){ const i = ZH.hist[ZH.cur]; if (i !== undefined){ ZH.fam = WORDS[i][4]; $('zFam').value = String(ZH.fam); zharaRestart(); } }
   else if (t.id === 'zWorld'){ const w = $('zWord').dataset.w; if (w){ zharaStop(); openPanel('assoc'); openWorld(w, 'bimb'); } }
   else if (t.id === 'zDraft'){ const ws = ZH.hist.slice(-8).map(j => WORDS[j][0]); addToDraft(ws.join(' · ')); $('zSaved').textContent = 'शेवटचे ८ शब्द मसुद्यात गेले.'; }
+  else if (t.id === 'zMol'){ ZH.mol = !ZH.mol; LS.set('bk.zmol', ZH.mol ? '' : 'off'); t.setAttribute('aria-pressed', String(ZH.mol)); zharaRestart(); }
   else if (t.dataset && t.dataset.zm){ ZH.mode = t.dataset.zm; document.querySelectorAll('[data-zm]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); zharaRestart(); }
 }, true);
 document.addEventListener('change', e => {
@@ -1844,6 +1879,7 @@ document.addEventListener('keydown', e => {
 (() => { let x0 = null; const el = $('zCard'); el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true}); el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50){ dx < 0 ? $('zNext').click() : zharaPrev(); } }, {passive: true}); })();
 document.addEventListener('visibilitychange', () => { if (document.hidden && ZH.on){ zharaStop(); ZH.resume = true; } });
 $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
+if ($('zMol')) $('zMol').setAttribute('aria-pressed', String(ZH.mol));
 { const _op = openPanel; openPanel = function(name){ if (name !== 'zhara') zharaStop(); _op(name); if (name === 'zhara'){ if (ZH.cur < 0){ ZH.list = zharaPool(); zharaNext(); } zharaPlay(); } }; }
 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && /^k(End|Beg|Ak|Ma)$/.test(e.target.id)){ e.preventDefault(); kafiya(); } });
@@ -1942,55 +1978,212 @@ document.addEventListener('submit', e => {
 setHub(LS.get('bk.hub') || 'bimb');
 
 
-/* ---------- the bigger dictionaries, combined into the one कोश: Molesworth, the DSAL Marathi dictionary, the Marathi–English word list ---------- */
-let EXTRA = null, EXTRA_P = null, KNOWN = null;
-const GLOSS = new Map(), MOLS = new Set(), DATES = new Set(), SHARD = {};
-function loadExtra(){
-  if (EXTRA) return Promise.resolve(EXTRA);
-  if (EXTRA_P) return EXTRA_P;
-  EXTRA_P = (async () => {
-    KNOWN = KNOWN || new Set(WORDS.map(x => x[0]));
-    try { const r = await fetch('dsal.json'); if (r.ok){ const j = await r.json(); for (const w of (j.words || [])) DATES.add(w); for (const w of (j.mol || [])) MOLS.add(w); } } catch(e){}
-    try { const r = await fetch('shabdakosh.json'); if (r.ok){ const j = await r.json(); for (const [w, g] of Object.entries(j.words || {})) GLOSS.set(w, g); } } catch(e){}
-    const X = new Map();
-    for (const S of [MOLS, DATES, GLOSS.keys()]) for (const w of S) if (!KNOWN.has(w)) X.set(w, true);
-    EXTRA = X; return X;
-  })();
-  return EXTRA_P;
+/* =================== Molesworth everywhere ===================
+   molidx.json  : every Molesworth headword not already in the कोश (part of speech, flags, the drawer section
+                  it was filed in), and which existing words have a Molesworth entry.
+   dsal-m/mol-* : the full entries, by the first two letters.  molg.json: a short English gloss for each.
+   molref.json  : the Marathi words inside the entries (which entries mention which word) and the proverbs.
+   dsal.json    : the DSAL Marathi dictionary's word list; shabdakosh.json: a Marathi–English word list. */
+const MOLF = 32, MOLXF = 64;                 // flag: from Molesworth; a cross-reference ("See …")
+const MOLON = LS.get('bk.mol') !== 'off';
+const isMol = i => !!(WORDS[i][2] & MOLF);
+const good = i => isHand(i) || (isMol(i) && !(WORDS[i][2] & MOLXF) && single(i));
+const KEYS = new Map(), MOLS = new Set();
+const molKeys = w => (KEYS.get(w) || '').split('|').filter(Boolean);
+const ENGQ = /[a-z]/i;
+const dsalU = (q, hw) => 'https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?qs=' + encodeURIComponent(q) + (hw ? '&searchhws=yes' : '') + '&matchtype=default';
+function modernW(w){ return String(w).trim().replace(/ें$/, 'े').replace(/ीं$/, 'ी').replace(/ूं$/, 'ू').replace(/ें(?=\s)/g, 'े'); }
+const MOLIDX_P = fetch('molidx.json').then(r => r.ok ? r.json() : null).catch(() => null);
+let BUILT; const BUILT_P = new Promise(r => BUILT = r);
+if (WORDS.length) BUILT(); else { const _b = build; build = function(){ _b(); BUILT(); }; }
+let MOLREADY; const MOLREADY_P = new Promise(r => MOLREADY = r);
+Promise.all([MOLIDX_P, BUILT_P]).then(([d]) => { try { if (d) appendMol(d); } catch(e){ console.error(e); } afterData(); MOLREADY(); });
+function appendMol(d){
+  for (const w of d.has || []){ KEYS.set(w, w); MOLS.add(w); }
+  for (const [w, o] of d.alias || []){ KEYS.set(w, [...new Set([...molKeys(w), ...o.split('|')])].join('|')); o.split('|').forEach(k => MOLS.add(k)); }
+  for (const x of d.w || []){ const o = x[1] || x[0]; KEYS.set(x[0], o); o.split('|').forEach(k => MOLS.add(k)); }
+  if (!MOLON) return;
+  const s0 = SUBS.length, f0 = FAMS.length;
+  for (const f of d.fams){ FK[f[0]] = FAMS.length; FAMS.push([f[0], f[1], f[2], f[3], f[4], f[5].map(r => s0 + r - 1000)]); MEAN[f[0]] = []; }
+  for (const sb of d.subs){ SUBS.push([f0 + sb[0], sb[1], sb[2]]); SUBW.push([]); }
+  const hadBY = BY.size > 0;
+  for (const [w, o, pos, fl, ref] of d.w){
+    const si = ref >= 1000 ? s0 + ref - 1000 : ref; if (!SUBS[si]) continue;
+    const i = WORDS.length; WORDS.push([w, pos, fl, si, SUBS[si][0], -1]); SUBW[si].push(i); MOLW.add(w);
+    if (hadBY){ const a = BY.get(w); if (a) a.push(i); else BY.set(w, [i]); }
+  }
+  if (!hadBY) corpus0();
+  GL = null; EXS = null; HANDORDER = null;
 }
+function worldOptions(){
+  $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
+  $('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}"${(k === 0 && v === 'dev') || (k === 1 && v === 'vastu') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('');
+}
+function figsUpdate(){
+  const f = document.querySelectorAll('#figs .fig'); if (f.length < 4) return;
+  const mol = MOLW.size, base = WORDS.length - mol, ex = EXTRA ? EXTRA.size : 0;
+  f[0].querySelector('b').textContent = fmt(WORDS.length + ex);
+  f[0].querySelector('span').textContent = 'सर्व शब्द: कप्प्यांत ' + fmt(base) + (mol ? ' + मोल्सवर्थ ' + fmt(mol) : '') + (ex ? ' + इतर कोशांत ' + fmt(ex) : '');
+  f[2].querySelector('b').textContent = fmt(FAMS.length); f[3].querySelector('b').textContent = fmt(SUBS.length);
+}
+function afterData(){
+  drawers(); worldOptions(); figsUpdate();
+  if (location.hash) fromHash();
+  apply(true);
+  const ms = $('molState'); if (ms) ms.textContent = MOLS.size ? `मोल्सवर्थच्या ${fmt(MOLS.size)} नोंदी जोडलेल्या${MOLON ? `; त्यांतले ${fmt(MOLW.size)} नवे शब्द कप्प्यांत, शब्दझऱ्यात, सरावात, यमक-काफियात आणि सगळीकडे.` : '; पण नवे शब्द सगळीकडे वापरणं बंद आहे.'}` : 'मोल्सवर्थची यादी (molidx.json) मिळाली नाही.';
+  window.BK_MOL = MOLS.size;
+  setTimeout(() => loadExtra(), 1200);
+}
+/* for checking from the browser console */
+window.BK = {lookup: t => (lookup(t) || []).map(i => WORDS[i]), words: () => WORDS.length, mol: () => WORDS.filter(x => x[2] & 32).length, fams: () => FAMS.length};
+
+/* full entries, short glosses, mentions and proverbs (each fetched once, when first needed) */
+const SHARD = {};
 async function shard(f){
-  if (!(f in SHARD)){ try { const r = await fetch('dsal-m/' + f + '.json'); SHARD[f] = r.ok ? await r.json() : {}; } catch(e){ SHARD[f] = {}; } }
+  if (!(f in SHARD)){ SHARD[f] = fetch('dsal-m/' + f + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})); }
   return SHARD[f];
 }
-async function molDef(w){ return MOLS.has(w) ? (await shard(`mol-${w.charCodeAt(0)}-${w.length > 1 ? w.charCodeAt(1) : 0}`))[w] || '' : ''; }
-async function dateDef(w){ return DATES.has(w) ? (await shard(String(w.charCodeAt(0))))[w] || '' : ''; }
-async function fillMeanings(root){
-  await loadExtra();
-  for (const el of root.querySelectorAll('.mm[data-mm]:not([data-done])')){
-    el.dataset.done = '1'; const w = el.dataset.mm;
-    const [m, d] = await Promise.all([molDef(w), dateDef(w)]), g = GLOSS.get(w);
-    let h = '';
-    if (m) h += `<p class="e mol" title="पूर्ण वाचायला टिचकी"><span>मोल्सवर्थ</span>${esc(m)}</p>`;
-    if (d) h += `<p class="e mol"><span>मराठी कोश</span>${esc(d)}</p>`;
-    if (g) h += `<p class="e"><span>इंग्रजी</span>${esc(g)}</p>`;
-    if (!h && el.dataset.need) h = `<p class="e">इथे अर्थ नाही. <a href="https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?qs=${encodeURIComponent(w)}&searchhws=yes" target="_blank" rel="noopener">मोल्सवर्थमध्ये पाहा ↗</a></p>`;
-    el.innerHTML = h;
+const cleanMol = t => String(t || '').replace(/\s*Page \d+ \(see page image\)[\s\S]*$/, '').trim();
+async function molEntry(k){ return cleanMol((await shard(`mol-${k.charCodeAt(0)}-${k.length > 1 ? k.charCodeAt(1) : 0}`))[k]); }
+async function molEntries(keys){ const out = []; for (const k of keys.slice(0, 4)){ const t = await molEntry(k); if (t) out.push([k, t]); } return out; }
+let MOLG = null, MOLG_P = null, MOLH = null;
+function loadMolG(){
+  if (MOLG) return Promise.resolve(MOLG);
+  return MOLG_P = MOLG_P || fetch('molg.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(g => { MOLG = g; MOLH = Object.keys(g); return g; });
+}
+let MOLREF = null, MOLREF_P = null;
+function loadMolRef(){
+  if (MOLREF) return Promise.resolve(MOLREF);
+  return MOLREF_P = MOLREF_P || fetch('molref.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => (MOLREF = j || {t: {}, pr: []}));
+}
+const unpack = s => { let p = 0; return String(s).split('.').map(x => (p += parseInt(x, 16))); };
+function engFirst(t){
+  let s = cleanMol(t).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^(?:(?:&c\.|&\s*[ivct]|&|sometimes|also|or|R|C|S|W|[ऀ-ॿ]+|v\s*[ict]|v imp(?:ers)?|m|f|n|c|a|p|ad|ind|prep|conj|interj|int|pron|pr|s n|decl|unc|pop\.)(?:\s|,|\.|$))+/, '');
+  s = s.split(/\s2\s|\s—|;\s/)[0].replace(/^[\s,.;:]+|[\s,.;:]+$/g, '');
+  return s.length > 90 ? s.slice(0, 90).replace(/\s\S*$/, '') + '…' : s;
+}
+function molShortSync(w){ const k = molKeys(w)[0]; return k && MOLG ? (MOLG[k] || '') : ''; }
+async function molShort(w){ const ks = molKeys(w); if (!ks.length) return ''; if (MOLG) return MOLG[ks[0]] || ''; return engFirst(await molEntry(ks[0])); }
+function molFmt(t, head){
+  t = cleanMol(t).replace(/([ऀ-ॿ]+)॰/g, (m, a) => head && head.startsWith(a) ? head : m);
+  let h = esc(t);
+  h = h.replace(/^((?:&amp;c\.\s*)?(?:m|f|n|c|a|p|ad|ind|prep|conj|interj|pron|v\s*[ict]|v imp(?:ers)?|s n)\b\.?)/, '<i class="gm">$1</i>');
+  h = h.replace(/\s(\d{1,2})\s(?=[A-Za-z(&ऀ-ॿ])/g, ' <b class="sn">$1</b> ');
+  h = h.replace(/\s‖\s/g, '<br><b class="sn">‖</b> ');
+  h = h.replace(/\bPr\.\s*/g, '<span class="mtag">म्हण</span> ').replace(/\bEx\.\s*/g, '<span class="mtag">उदा.</span> ');
+  h = h.replace(/[ऀ-ॿ][ऀ-ॿ‌‍]*(?:\s[ऀ-ॿ][ऀ-ॿ‌‍]*)*/g, m => `<span class="md" data-w="${m}">${m}</span>`);
+  return h;
+}
+const dsalLinks = q => `<a href="${dsalU(q, true)}" target="_blank" rel="noopener">मोल्सवर्थमध्ये (DSAL) शब्द ↗</a> · <a href="${dsalU(q, false)}" target="_blank" rel="noopener">संपूर्ण मजकुरात ↗</a>`;
+function dsalBox(q){ return `<div class="dsalbox"><p class="vs"><b>मोल्सवर्थचा मूळ कोश</b> (DSAL, शिकागो विद्यापीठ): ${dsalLinks(q)} · <button class="chip" data-dsal="${esc(q)}">इथेच आणून पाहा</button></p><div class="dsalout"></div></div>`; }
+/* the same reading of DSAL's pages that the GitHub job uses, for a live look-up from the app */
+function dsalParse(html){
+  html = html.replace(/<(script|style|head|nav|form)\b[\s\S]*?<\/\1>/gi, ' ');
+  const clean = x => x.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const blk of html.split(/<div\b[^>]*>|<\/div>|<p\b[^>]*>|<\/p>|<hr\b[^>]*>|<li\b[^>]*>|<tr\b[^>]*>|<br\s*\/?>\s*(?:<br\s*\/?>\s*)+/i)){
+    const txt = clean(blk); if (!txt) continue;
+    let hw = null, rest = '';
+    for (const rx of [/<hw\b[^>]*>([\s\S]*?)<\/hw>/i, /<(?:span|div|a)\b[^>]*class="[^"]*\bhw\b[^"]*"[^>]*>([\s\S]*?)<\/(?:span|div|a)>/i, /<b\b[^>]*>([\s\S]*?)<\/b>/i, /<strong\b[^>]*>([\s\S]*?)<\/strong>/i]){
+      const m = rx.exec(blk);
+      if (m && !/[A-Za-zऀ-ॿ]/.test(clean(blk.slice(0, m.index)).replace(/[\s0-9.()\[\]]/g, ''))){
+        const d = (clean(m[1]).match(/[ऀ-ॿ]+(?:[ ‌‍-]?[ऀ-ॿ]+)*/) || [''])[0].replace(/^[\s॰०-९-]+|[\s॰०-९-]+$/g, '');
+        if (d.length > 1 && d.length < 40){ hw = d; rest = clean(blk.slice(m.index + m[0].length)); break; }
+      }
+    }
+    if (hw) out.push([hw, rest]);
+    else if (out.length && !/Previous Page|Next Page|Digital Dictionaries|Copyright|University of Chicago|Search options|Look up a word/i.test(txt)) out[out.length - 1][1] += ' ' + txt;
   }
+  return out.map(([w, d]) => [w, cleanMol(d.replace(/^[\s,:;-]+/, '')).slice(0, 3000)]);
+}
+async function dsalLive(q, box){
+  box.innerHTML = '<p class="vs">DSAL वर शोधत आहे…</p>';
+  try {
+    const r = await fetch(dsalU(q, true)); if (!r.ok) throw new Error(r.status);
+    const ents = dsalParse(await r.text());
+    box.innerHTML = ents.length ? ents.slice(0, 12).map(([w, d]) => `<p class="e mol open"><span>${esc(w)}</span>${molFmt(d, w)}</p>`).join('') : '<p class="vs">DSAL वर या शब्दाची नोंद मिळाली नाही. वरच्या ‘संपूर्ण मजकुरात’ दुव्याने पाहा.</p>';
+  } catch(e){
+    box.innerHTML = '<p class="vs">हा कोश ॲपमध्ये थेट येऊ देत नाही (किंवा इंटरनेट नाही). वरचे दुवे ब्राउझरमध्ये उघडतात.</p>';
+  }
+}
+/* the Molesworth entry for a word, in any list or panel: <div class="mm" data-mm="word"> fills itself when it scrolls into view */
+let DATES = new Set();
+const GLOSS = new Map();
+async function dateDef(w){ return DATES.has(w) ? cleanMol((await shard(String(w.charCodeAt(0))))[w]) : ''; }
+async function fillOne(el){
+  if (el.dataset.done) return; el.dataset.done = '1';
+  await MOLREADY_P; await loadExtra();
+  const w = el.dataset.mm, keys = molKeys(w);
+  const [ents, d] = await Promise.all([molEntries(keys), dateDef(w)]), g = GLOSS.get(w);
+  let h = ents.map(([k, t]) => `<p class="e mol" title="पूर्ण वाचायला टिचकी"><span>मोल्सवर्थ${k !== w ? ' · ' + esc(k) : ''}</span>${molFmt(t, k)}</p>`).join('');
+  if (d) h += `<p class="e mol"><span>मराठी कोश</span>${esc(d)}</p>`;
+  if (g) h += `<p class="e"><span>इंग्रजी</span>${esc(g)}</p>`;
+  if (!h && el.dataset.need) h = `<p class="e">इथे अर्थ नाही. ${dsalLinks(w)}</p>`;
+  el.innerHTML = h;
+}
+const MMIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ MMIO.unobserve(e.target); fillOne(e.target); } }), {rootMargin: '300px'}) : null;
+function fillMeanings(root){ for (const el of root.querySelectorAll('.mm[data-mm]:not([data-done])')){ if (MMIO) MMIO.observe(el); else fillOne(el); } }
+
+/* other dictionaries: words in neither WordNet nor Molesworth */
+let EXTRA = null, EXTRA_P = null, KNOWN = null;
+function loadExtra(){
+  if (EXTRA) return Promise.resolve(EXTRA);
+  return EXTRA_P = EXTRA_P || (async () => {
+    await MOLREADY_P;
+    KNOWN = new Set(WORDS.map(x => x[0]));
+    try { const r = await fetch('dsal.json'); if (r.ok){ const j = await r.json(); DATES = new Set(j.words || []); } } catch(e){}
+    try { const r = await fetch('shabdakosh.json'); if (r.ok){ const j = await r.json(); for (const [w, g] of Object.entries(j.words || {})) GLOSS.set(w, g); } } catch(e){}
+    const X = new Map();
+    for (const S of [DATES, GLOSS.keys()]) for (const w of S) if (!KNOWN.has(w) && !MOLS.has(w) && !KNOWN.has(modernW(w))) X.set(w, true);
+    EXTRA = X; figsUpdate(); return X;
+  })();
 }
 function extraHits(q){
   if (!EXTRA || !q) return [];
   const out = [], end = q.length > 1 && q.startsWith('-') ? q.slice(1) : null, beg = q.length > 1 && q.endsWith('-') ? q.slice(0, -1) : null;
-  if (/[a-z]/i.test(q)){ const ql = q.toLowerCase(); for (const [w, g] of GLOSS) if (g.toLowerCase().includes(ql)){ out.push(w); if (out.length >= 300) break; } }
+  if (ENGQ.test(q)){ const rx = engRx(q); for (const [w, g] of GLOSS) if (!KNOWN.has(w) && rx.test(g)){ out.push(w); if (out.length >= 300) break; } }
   else for (const w of EXTRA.keys()) if (end ? w.endsWith(end) : beg ? w.startsWith(beg) : w.includes(q)){ out.push(w); if (out.length >= 300) break; }
   return out.sort((a, b) => (a === q ? -1 : b === q ? 1 : 0) || a.length - b.length || a.localeCompare(b, 'mr'));
 }
 function extraCard(w){
-  const a = mInfo(w), src = [MOLS.has(w) && 'मोल्सवर्थ', DATES.has(w) && 'मराठी कोश', GLOSS.has(w) && 'शब्दकोश'].filter(Boolean).join(' · ');
+  const a = mInfo(w), src = [DATES.has(w) && 'मराठी कोश', GLOSS.has(w) && 'शब्दकोश'].filter(Boolean).join(' · ');
   return `<article class="card xc"><div class="w">${esc(w)}</div><div class="tags"><span class="tag">${src}</span><span class="tag m">${a.n} अक्षरे · ${a.m} मात्रा</span></div><div class="mm" data-mm="${esc(w)}" data-need="1"><p class="g wait">अर्थ आणत आहे…</p></div><div class="acts"><button class="act" data-xy="${esc(w)}">यमक</button><button class="act" data-w="${esc(w)}">याचं विश्व</button><button class="act star" data-xadd="${esc(w)}" aria-pressed="${VSET.has(w)}">${VSET.has(w) ? '★ वहीत' : '☆ वहीत ठेवा'}</button></div></article>`;
 }
+function molCard(i){
+  const x = WORDS[i], a = akInfo(i), saved = VSET.has(x[0]);
+  const org = (x[2] & 8 ? ' · संस्कृत' : '') + (x[2] & 128 ? ' · फारसी/अरबी' : '') + (x[2] & MOLXF ? ' · दुसरं रूप' : '');
+  return `<article class="card mcard"><div class="w">${esc(x[0])}${x[2] & 1 ? '<span class="nd">नादरूप</span>' : ''}<span class="mo-tag">मोल्सवर्थ</span></div>` +
+    `<div class="tags"><span class="tag">${esc(POS[x[1]] || '')}</span><button class="tag f" data-s="${x[3]}" data-f="${x[4]}">${esc(FAMS[x[4]][2])}: ${esc(SUBS[x[3]][2])}</button><span class="tag m" title="लघु-गुरु: ${esc(a.pat)}">${a.n} अक्षरे · ${a.m} मात्रा · ${esc(a.pat)}</span>${org ? `<span class="tag">${org.slice(3)}</span>` : ''}</div>` +
+    `<div class="mm" data-mm="${esc(x[0])}" data-need="1"><p class="g wait">अर्थ आणत आहे…</p></div>` +
+    `<div class="acts"><button class="act" data-y="${i}">यमक</button><button class="act" data-a="${i}">अनुप्रास</button><button class="act" data-w="${esc(x[0])}">विश्व</button><button class="act star" data-v="${i}" aria-pressed="${saved}">${saved ? '★ वहीत' : '☆ वहीत ठेवा'}</button></div></article>`;
+}
+/* the कोश: Molesworth words in every drawer and search, the entry on every card, English look-up, DSAL */
+let ENGQS = '', ENGRX = null, ENGWAIT = false;
+function engRx(q){ if (ENGQS !== q){ ENGQS = q; ENGRX = new RegExp('\\b' + q.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); } return ENGRX; }
+const ENGC = new Map();
+function engText(w){
+  let t = ENGC.get(w); if (t !== undefined) return t;
+  t = molKeys(w).map(k => MOLG[k] || '').join(' ') + ' ' + (GLOSS.get(w) || '');
+  ENGC.set(w, t); return t;
+}
 {
+  const _mo = meaningOf;
+  meaningOf = function(i){ const x = WORDS[i]; if (x && x[5] < 0) return [molShortSync(x[0]), '', '', '']; return _mo(i); };
+  const _ma = matches;
+  matches = function(x, q){
+    if (x[5] < 0 || ENGQ.test(q)){
+      if (q.length > 1 && q.startsWith('-')) return x[0].endsWith(q.slice(1));
+      if (q.length > 1 && q.endsWith('-')) return x[0].startsWith(q.slice(0, -1));
+      if (x[0].includes(q)) return true;
+      if (!ENGQ.test(q)) return false;
+      if (!MOLG){ if (!ENGWAIT){ ENGWAIT = true; loadMolG().then(() => { ENGWAIT = false; ENGC.clear(); if (ENGQ.test(st.q)) apply(true); }); } return false; }
+      return engRx(q).test(engText(x[0]));
+    }
+    return _ma(x, q);
+  };
   const baseCard = card;
-  card = function(i){ return baseCard(i).replace('<div class="acts">', `<div class="mm" data-mm="${esc(WORDS[i][0])}"></div><div class="acts">`); };
+  card = function(i){ return WORDS[i][5] < 0 ? molCard(i) : baseCard(i).replace('<div class="acts">', `<div class="mm" data-mm="${esc(WORDS[i][0])}"></div><div class="acts">`); };
   const base = render;
   render = function(){
     base.apply(this, arguments);
@@ -2000,38 +2193,254 @@ function extraCard(w){
       if (ix !== undefined){ const dup = [...cards.querySelectorAll('.card')].find(c => { const w = c.querySelector('.w'); return w && w.firstChild && w.firstChild.textContent === q; }); if (dup) dup.remove(); cards.insertAdjacentHTML('afterbegin', card(ix)); }
     }
     fillMeanings(cards);
-    if (!q || st.mode || st.only) return;
+    if (st.mode && !st.only){
+      if (!EXTRA){ loadExtra().then(() => render()); return; }
+      const md = st.mode, key = md.list.slice(-md.lv).join(''), fs0 = md.list.length ? firstSound(md.list[0]) : '', hits = [];
+      for (const w of EXTRA.keys()){
+        if (w.includes(' ') || w === md.word) continue; const a = aks(w); if (!a.length) continue;
+        const ok = md.type === 'yamak' ? a.length > md.lv - 1 && a.slice(-md.lv).join('') === key : md.lv === 1 ? firstSound(a[0]) === fs0 : a[0] === md.list[0];
+        if (ok){ hits.push(w); if (hits.length >= 300) break; }
+      }
+      if (hits.length){
+        if (!cards.querySelector('.card')) cards.innerHTML = '';
+        hits.sort((x, y) => x.length - y.length || x.localeCompare(y, 'mr'));
+        cards.insertAdjacentHTML('beforeend', hits.slice(0, 80).map(extraCard).join(''));
+        $('count').textContent = `${fmt(view.length + hits.length)}${hits.length >= 300 ? '+' : ''} शब्द`;
+        fillMeanings(cards);
+      }
+      return;
+    }
+    if (!q || st.only) return;
     if (!EXTRA){ loadExtra().then(() => render()); return; }
-    const h = extraHits(q); if (!h.length) return;
-    if (!cards.querySelector('.card')) cards.innerHTML = '';
-    const top = h.filter(w => w === q), rest = h.filter(w => w !== q).slice(0, 80);
-    if (top.length) cards.insertAdjacentHTML('afterbegin', top.map(extraCard).join(''));
-    cards.insertAdjacentHTML('beforeend', rest.map(extraCard).join(''));
-    $('count').textContent = `${fmt(view.length + h.length)}${h.length >= 300 ? '+' : ''} शब्द`;
-    fillMeanings(cards);
+    const h = extraHits(q);
+    if (h.length){
+      if (!cards.querySelector('.card')) cards.innerHTML = '';
+      const top = h.filter(w => w === q), rest = h.filter(w => w !== q).slice(0, 80);
+      if (top.length) cards.insertAdjacentHTML('afterbegin', top.map(extraCard).join(''));
+      cards.insertAdjacentHTML('beforeend', rest.map(extraCard).join(''));
+      $('count').textContent = `${fmt(view.length + h.length)}${h.length >= 300 ? '+' : ''} शब्द`;
+      fillMeanings(cards);
+    }
+    cards.insertAdjacentHTML('beforeend', dsalBox(q));
   };
 }
 document.addEventListener('click', e => {
   const t = e.target;
-  const mo = t.closest('.e.mol'); if (mo && !t.closest('a')){ mo.classList.toggle('open'); return; }
+  const ds = t.closest('[data-dsal]'); if (ds){ dsalLive(ds.dataset.dsal, ds.closest('.dsalbox').querySelector('.dsalout')); return; }
+  const mo = t.closest('.e.mol'); if (mo && !t.closest('a') && (!mo.classList.contains('open') || !t.closest('[data-w]'))){ mo.classList.toggle('open'); return; }
   const xa = t.closest('[data-xadd]'); if (xa){ addWord(xa.dataset.xadd); xa.setAttribute('aria-pressed', 'true'); xa.textContent = '★ वहीत'; return; }
   const xy = t.closest('[data-xy]'); if (xy){ const A = aks(xy.dataset.xy); openPanel('kaf'); $('kEnd').value = A.slice(A.length >= 3 ? -2 : -1).join(''); $('kBeg').value = $('kAk').value = $('kMa').value = ''; kafiya(); }
 });
-// rhymes from the bigger dictionaries, inside the नाद lens
+if ($('molOn')) $('molOn').checked = MOLON;
+document.addEventListener('change', e => { if (e.target.id === 'molOn'){ LS.set('bk.mol', e.target.checked ? '' : 'off'); location.reload(); } });
+
+/* ---------- शब्दविश्व: the Molesworth entry above every lens, and Molesworth inside the lenses ---------- */
+async function molWorld(q){
+  const box = $('wMol'); if (!box || !q) return;
+  box.dataset.q = q;
+  await MOLREADY_P;
+  const t = lastTok(q);
+  let keys = molKeys(q); if (!keys.length) keys = molKeys(t);
+  if (!keys.length) for (const i of (lookup(t) || [])){ keys = molKeys(WORDS[i][0]); if (keys.length) break; }
+  if (!keys.length){ box.innerHTML = `<details class="molw"><summary>मोल्सवर्थ: ‘${esc(t)}’ या रूपात नोंद नाही</summary>${dsalBox(t)}</details>`; return; }
+  const ents = await molEntries(keys); if (box.dataset.q !== q) return;
+  box.innerHTML = `<details class="molw" open><summary>मोल्सवर्थ (१८५७)</summary>${ents.map(([k, e]) => `<p class="e mol" title="पूर्ण वाचायला टिचकी"><span>${esc(k)}</span>${molFmt(e, k)}</p>`).join('')}<p class="src">${dsalLinks(keys[0])}</p></details>`;
+}
+/* Marathi phrases inside an entry that use the headword (वाक्प्रचार, उदाहरणं) */
+function molPhrases(e, k){
+  const t = cleanMol(e).replace(/([ऀ-ॿ]+)॰/g, (m, a) => k.startsWith(a) ? k : m);
+  const stem = aks(k).slice(0, Math.max(1, aks(k).length - 1)).join('');
+  const out = [];
+  for (const m of t.matchAll(/[ऀ-ॿ]+(?:\s[ऀ-ॿ]+)+/g)){
+    const p = m[0].trim(); if (p.length > 48 || !p.includes(stem)) continue;
+    if (!out.includes(p)) out.push(p);
+  }
+  return out;
+}
+/* which Molesworth entries mention a word (any of its forms) -> words of the कोश */
+async function mentions(t){
+  const [ref] = await Promise.all([loadMolRef(), loadMolG()]);
+  const forms = new Set([t, ...variants(t)].map(modernW)), ids = new Set();
+  for (const f of forms){ const s = ref.t[f]; if (s) for (const x of unpack(s)) ids.add(x); }
+  const out = [];
+  for (const x of ids){ const h = MOLH[x]; if (!h) continue; const w = modernW(h); const ix = (BY.get(w) || BY.get(h) || [])[0]; out.push({w: ix !== undefined ? WORDS[ix][0] : w, i: ix, h}); }
+  return out;
+}
+const pchip = p => `<span class="vchip ph"><button class="ww" data-w="${esc(p)}">${esc(p)}</button><button class="x" data-add="${esc(p)}" aria-label="वहीत ठेवा">+</button></span>`;
+async function molBimb(q){
+  const box = $('aMol'); if (!box || !q) return;
+  box.dataset.q = q; box.innerHTML = '<p class="vs">मोल्सवर्थमधले संदर्भ आणत आहे…</p>';
+  await MOLREADY_P;
+  const t = lastTok(q);
+  let keys = molKeys(t); if (!keys.length) for (const i of (lookup(t) || [])){ keys = molKeys(WORDS[i][0]); if (keys.length) break; }
+  const [ents, ment, ref] = await Promise.all([molEntries(keys), mentions(t), loadMolRef()]);
+  if (box.dataset.q !== q) return;
+  const phr = []; for (const [k, e] of ents) for (const p of molPhrases(e, k)) if (!phr.includes(p)) phr.push(p);
+  const forms = [...new Set([t, ...variants(t)].map(modernW))].filter(f => f.length >= 2);
+  const prv = (ref.pr || []).filter(([h, p]) => forms.some(f => p.includes(f))).slice(0, 14);
+  const seen = new Set([t]);
+  const near = ment.filter(o => !seen.has(o.w) && seen.add(o.w)).sort((a, b) => (b.i !== undefined && isHand(b.i)) - (a.i !== undefined && isHand(a.i)) || a.w.length - b.w.length).slice(0, 48).map(o => o.w);
+  let html = '';
+  if (phr.length) html += `<div class="grp"><b>मोल्सवर्थमधले वाक्प्रचार, वापर<small class="gn">त्याच्या नोंदीतून</small></b><div class="vwords">${phr.slice(0, 30).map(pchip).join('')}</div></div>`;
+  if (prv.length) html += `<div class="grp"><b>मोल्सवर्थमधल्या म्हणी<small class="gn">${prv.length}</small></b><ul class="mprv">${prv.map(([h, p, en]) => `<li><span class="md" data-w="${esc(p)}">${esc(p)}</span>${en ? `<small>${esc(en)}</small>` : ''}<button class="x" data-add="${esc(p)}" aria-label="वहीत ठेवा">+</button></li>`).join('')}</ul></div>`;
+  if (near.length) html += grp('ज्यांच्या मोल्सवर्थ-नोंदीत हा शब्द येतो', near, 'बिंबाचे लपलेले शेजारी');
+  box.innerHTML = html || (keys.length ? '' : `<p class="src">मोल्सवर्थमध्ये ‘${esc(t)}’ सापडला नाही. ${dsalLinks(t)}</p>`);
+}
+/* synonyms through Molesworth's English: words whose first gloss shares its main words */
+let GTOK = null;
+const GSTOP = new Set('the and for with from that this which who whom whose one ones any are was were has have had not but its his her their them they very also into upon over under about after before than then such some other used use esp especially see of to in on at by or an a as is be it particular particularly kind sort species certain small large little great act state sometimes upper lower piece term terms name word words thing things person persons man men called applied general generally common commonly various being made make making having fit properly better same applied part parts quantity form manner way'.split(' '));
+const gtoks = g => (String(g).toLowerCase().match(/[a-z]{3,}/g) || []).filter(x => !GSTOP.has(x)).slice(0, 6);
+function molSynSync(w){
+  if (!MOLG) return [];
+  if (!GTOK){ GTOK = new Map(); MOLH.forEach((h, j) => { for (const x of new Set(gtoks(MOLG[h]))){ const a = GTOK.get(x); if (a) a.push(j); else GTOK.set(x, [j]); } }); }
+  const ks = molKeys(w); if (!ks.length) return [];
+  const mine = [...new Set(ks.flatMap(k => gtoks(MOLG[k] || '')))]; if (!mine.length) return [];
+  const N = MOLH.length, sc = new Map();
+  /* rare shared words count for more; the first word of the meaning a little more */
+  mine.forEach((x, n) => { const a = GTOK.get(x); if (!a || a.length > 700) return; const v = Math.log(N / a.length) * (n === 0 ? 1.4 : 1); for (const j of a) sc.set(j, (sc.get(j) || 0) + v); });
+  const self = new Set([w, ...ks]);
+  return [...sc.entries()].filter(([j, v]) => v >= 7.5 && !self.has(MOLH[j])).sort((a, b) => b[1] - a[1] || MOLG[MOLH[a[0]]].length - MOLG[MOLH[b[0]]].length)
+    .map(([j]) => { const h = MOLH[j], m = modernW(h); return (BY.get(m) ? m : h); }).filter((x, k, arr) => !self.has(x) && arr.indexOf(x) === k).slice(0, 24);
+}
+const isTatsamW = w => (BY.get(w) || []).some(i => WORDS[i][2] & 8);
 {
-  const baseNad = LENS_FN.nad;
-  LENS_FN.nad = function(q){
-    let html = baseNad.call(this, q);
-    if (!EXTRA){ loadExtra().then(() => { if (W.lens === 'nad' && W.q === q) openWorld(q, 'nad'); }); return html; }
-    const A = aks(lastTok(q)); if (A.length < 2) return html;
-    const l2 = A.slice(-2).join(''), l1 = A[A.length - 1], self = lastTok(q);
-    const two = [], one = [];
-    for (const w of EXTRA.keys()){ if (w === self || w.includes(' ')) continue; if (w.endsWith(l2)) two.push(w); else if (w.endsWith(l1) && one.length < 60) one.push(w); }
-    if (two.length || one.length) html += grp('मोठ्या कोशांतली यमकं (शेवटची दोन अक्षरं)', two.slice(0, 80)) + grp('मोठ्या कोशांतली यमकं (शेवटचं अक्षर)', one.slice(0, 40));
-    return html;
+  const _ow = openWorld;
+  openWorld = async function(q, lens){
+    const r = _ow(q, lens); q = String(q || '').trim();
+    if ($('aMol')) $('aMol').hidden = W.lens !== 'bimb';
+    molWorld(q);
+    if (q && W.lens !== 'bimb') r.then(() => molLens(W.lens, q));
+    return r;
+  };
+  const _as = associate;
+  associate = async function(){ await _as(); molBimb($('aq').value.trim()); };
+  const _ar = LENS_FN.arth;
+  LENS_FN.arth = function(q){
+    let h = _ar.call(this, q) || '';
+    const t = lastTok(q);
+    if (!MOLG){ loadMolG().then(() => { if (W.lens === 'arth' && W.q === q) openWorld(q, 'arth'); }); return h; }
+    const syn = molSynSync(t); if (!syn.length) for (const i of (lookup(t) || [])){ const s2 = molSynSync(WORDS[i][0]); if (s2.length){ syn.push(...s2); break; } }
+    return h + grp('मोल्सवर्थनुसार समानार्थी', syn, 'इंग्रजी अर्थ जुळणारे');
+  };
+  const _jh = LENS_FN.jhij;
+  LENS_FN.jhij = function(q){
+    let h = _jh.call(this, q) || '';
+    if (!MOLG){ loadMolG().then(() => { if (W.lens === 'jhij' && W.q === q) openWorld(q, 'jhij'); }); return h; }
+    const alt = molSynSync(lastTok(q)).filter(x => !isTatsamW(x));
+    return h + grp('मोल्सवर्थमधले कमी झिजलेले पर्याय', alt.slice(0, 18));
   };
 }
-setTimeout(() => loadExtra(), 1500);
+/* lenses: Molesworth entries that mention the word, sorted into what each lens is about */
+async function molLens(lens, q){
+  if (!['indriya', 'kriya', 'door', 'nad'].includes(lens)) return;
+  const out = $('wOut'); if (!out) return;
+  const ment = await mentions(lastTok(q)); if (W.lens !== lens || W.q !== q) return;
+  const idx = ment.filter(o => o.i !== undefined).map(o => o.i);
+  let ws = [];
+  if (lens === 'indriya') ws = idx.filter(i => SENSEF.has(famOf(i)));
+  if (lens === 'kriya') ws = idx.filter(i => WORDS[i][1] === 1);
+  if (lens === 'door') ws = idx.filter(i => FAMS[WORDS[i][4]][1] === 'info' || ['ritu', 'mansa', 'vastra', 'anna'].includes(famOf(i)));
+  if (lens === 'nad') ws = idx.filter(i => WORDS[i][2] & 1);
+  const words = [...new Set(ws.map(i => WORDS[i][0]))].slice(0, 30);
+  const old = out.querySelector('.molgrp'); if (old) old.remove();
+  if (words.length) out.insertAdjacentHTML('beforeend', `<div class="molgrp">${grp({indriya: 'मोल्सवर्थच्या नोंदींतून: संवेदनांचे शब्द', kriya: 'मोल्सवर्थच्या नोंदींतून: क्रिया', door: 'मोल्सवर्थच्या नोंदींतून: दूरची जगं', nad: 'मोल्सवर्थच्या नोंदींतून: नादरूप शब्द'}[lens], words, 'ज्यांच्या नोंदीत हा शब्द येतो')}</div>`);
+}
+/* the machine gets Molesworth's entry as context */
+async function molContext(q){ await MOLREADY_P; const ks = molKeys(lastTok(q)); if (!ks.length) return ''; const t = await molEntry(ks[0]); return t.slice(0, 500); }
+/* look-ups from running text: Molesworth-only words count only when spelt exactly so,
+   so that an inflected everyday word (झाले) is not read as a rare old one (झाल) */
+const lookupWN = t => { const ex = BY.get(t); if (ex) return ex; for (const v of variants(t)){ const h = (BY.get(v) || []).filter(i => !(WORDS[i][2] & 32)); if (h.length) return h; } return null; };
+lookup = lookupWN;
+splitCompound = function(t){
+  if (t.length < 4 || lookupWN(t)) return null;
+  let best = null;
+  for (let k = 2; k <= t.length - 2; k++){
+    const a = lookupWN(t.slice(0, k)), b = lookupWN(t.slice(k));
+    if (a && b && !a.every(i => WORDS[i][2] & 32) && !b.every(i => WORDS[i][2] & 32)){ const sc = Math.min(k, t.length - k); if (!best || sc > best.sc) best = {sc, parts: [t.slice(0, k), t.slice(k)]}; }
+  }
+  return best ? best.parts : null;
+};
+/* a short meaning under a word, wherever a list shows one: the कोश meaning and Molesworth's */
+async function glossFill(root){
+  if (!root) return;
+  const els = [...root.querySelectorAll('[data-tg]:not([data-done])')]; if (!els.length) return;
+  els.forEach(el => el.dataset.done = '1');
+  await MOLREADY_P; if (els.length > 6) await loadMolG();
+  for (const el of els){
+    const w = el.dataset.tg, ix = (BY.get(w) || [])[0];
+    let g = '';
+    if (ix !== undefined && WORDS[ix][5] >= 0){ await loadMeanings(WORDS[ix][4]); const r = meaningOf(ix); g = r ? r[0] : ''; }
+    const mg = await molShort(w);
+    el.textContent = [g, mg].filter(Boolean).join(' · ');
+  }
+}
+
+/* शब्दसराव: a Molesworth deck, and Molesworth's entry on the back of every card */
+let MOLORDER = null;
+function molOrder(){
+  if (MOLORDER) return MOLORDER;
+  const a = []; WORDS.forEach((x, i) => { if ((x[2] & 32) && !(x[2] & 64) && !x[0].includes(' ')) a.push(i); });
+  let s = 18570101; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return MOLORDER = a;
+}
+{
+  const _dk = deck;
+  deck = function(){ return $('shSrc').value === 'mol' ? molOrder() : _dk(); };
+  const _sb = showBack;
+  showBack = function(){
+    _sb();
+    const i = sess && sess.q[0]; if (i === undefined) return;
+    const div = document.createElement('div'); div.className = 'mm'; div.dataset.mm = WORDS[i][0]; div.dataset.need = WORDS[i][5] < 0 ? '1' : '';
+    $('shBack').prepend(div); fillOne(div);
+  };
+  const _sq = startQuiz;
+  startQuiz = async function(){ await loadMolG(); return _sq(); };
+}
+/* दोन दूरचे शब्द: one in three from Molesworth, each with its meaning; both open their world */
+async function glossOf(i){
+  const x = WORDS[i];
+  if (x[5] >= 0){ await loadMeanings(x[4]); const r = meaningOf(i); return r ? r[0] : ''; }
+  return molShort(x[0]);
+}
+$('pairBtn').removeEventListener('click', pair); $('pairAgain').removeEventListener('click', pair);
+pair = async function(){
+  const T = [], M2 = [], Tm = [], Mm = [];
+  WORDS.forEach((x, i) => {
+    const f = FAMS[x[4]], thing = f[1] === 'mat' && x[1] === 0, move = f[1] === 'mv' && !['vritti', 'kriya', 'dhab', 'vak'].includes(f[0]) && (x[1] === 1 || x[1] === 2);
+    if (!thing && !move) return;
+    if (x[2] & 2){ if (thing) T.push(i); if (move) M2.push(i); } else if (good(i)){ if (thing) Tm.push(i); if (move) Mm.push(i); }
+  });
+  const pk = (h, m) => (m.length && (Math.random() < 0.35 || !h.length)) ? pick(m) : pick(h);
+  const a = pk(T, Tm); if (a === undefined) return;
+  let b = pk(M2, Mm), n = 0; while (b !== undefined && WORDS[b][4] === WORDS[a][4] && n++ < 20) b = pk(M2, Mm);
+  if (b === undefined) return;
+  const show = async (i, w, m) => {
+    const x = WORDS[i]; $(w).textContent = x[0]; $(w).dataset.w = x[0];
+    $(m).textContent = `${FAMS[x[4]][2]}: ${SUBS[x[3]][2]}${x[2] & 32 ? ' · मोल्सवर्थ' : ''}`;
+    const g = await glossOf(i); if (g && $(w).textContent === x[0]) $(m).textContent += ' · ' + g;
+  };
+  $('pair').hidden = false; show(a, 'p1', 'p1m'); show(b, 'p2', 'p2m');
+};
+$('pairBtn').addEventListener('click', pair); $('pairAgain').addEventListener('click', pair);
+/* मुक्तछंद: exercises and collisions can draw Molesworth words; the word lens shows Molesworth and plainer options */
+pickFrom = function(test, preferHand){
+  const a = [], h = [], m = [];
+  for (let i = 0; i < WORDS.length; i++) if (test(i)){ a.push(i); if (WORDS[i][2] & 2) h.push(i); else if (good(i)) m.push(i); }
+  if (preferHand){ if (m.length && (Math.random() < 0.3 || h.length <= 20)) return pick(m); if (h.length > 20) return pick(h); }
+  return a.length ? pick(a) : undefined;
+};
+{
+  const _li = lensInfo;
+  lensInfo = async function(k){
+    await _li(k);
+    const c = LENS[k]; if (!c || c.i === undefined) return;
+    const box = $('mInfo').querySelector('.card2'); if (!box) return;
+    const w = WORDS[c.i][0];
+    box.insertAdjacentHTML('beforeend', `<div class="mm" data-mm="${esc(w)}"></div>`); fillOne(box.lastElementChild);
+    if (c.k === 'tat' || c.k === 'abs' || c.k === 'bhav'){ await loadMolG(); const alt = molSynSync(w).filter(x => !isTatsamW(x)); if (alt.length) box.insertAdjacentHTML('beforeend', grp('मोल्सवर्थमधले साधे पर्याय', alt.slice(0, 16))); }
+  };
+}
 
 }
 </script>

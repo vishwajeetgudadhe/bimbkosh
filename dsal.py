@@ -6,7 +6,9 @@ whole entries with their meanings and usages, page by page. It keeps the word li
 built (dsal.json "words" and dsal-m/<n>.json) and adds:
   dsal.json  "mol": every Molesworth headword
   dsal-m/mol-<a>-<b>.json: the entries, split by the first two letters of the word
-It asks slowly, about one page a second. The log shows what it sees, so problems can be fixed."""
+It asks slowly, about one page a second. The log shows what it sees, so problems can be fixed.
+Entries that run over a page break are joined; entries with the same spelling (homographs) are kept
+together, separated by " ‖ "; the page footer is left out."""
 import json, re, time, os, sys, urllib.parse, urllib.request, html
 
 BASE = 'https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py'
@@ -14,6 +16,7 @@ PAGE_URLS = [BASE + '?page=%d', BASE + '?page=%d&searchhws=yes']
 SEARCH_URL = BASE + '?qs=%s&searchhws=yes&matchtype=%s'
 UA = {'User-Agent': 'Bimbkosh dictionary (personal use, about one request a second)'}
 DEV = 'ऀ-ॿ'
+FOOT = re.compile(r'\s*Page \d+ \(see page image\)[\s\S]*$')
 STOPTXT = re.compile(r'(Previous Page|Next Page|Digital Dictionaries|Copyright|University of Chicago|Search options|Look up a word)', re.I)
 
 
@@ -46,7 +49,9 @@ def headword(raw):
     return w if 1 < len(w) < 40 else ''
 
 
-def entries(page):
+def entries(page, lead=None):
+    """-> list of [headword, text]; if lead is a list, text before the first headword (the end of
+    the previous page's last entry) is appended to it."""
     page = re.sub(r'(?is)<(script|style|head|nav|form)\b.*?</\1>', ' ', page)
     out = []
     for blk in SPLIT.split(page):
@@ -63,7 +68,9 @@ def entries(page):
             out.append([hw, rest])
         elif out and not STOPTXT.search(txt) and len(out[-1][1]) < 6000:
             out[-1][1] = (out[-1][1] + ' ' + txt).strip()
-    return [[w, re.sub(r'^[\s,:;-]+', '', d)[:3000]] for w, d in out]
+        elif not out and lead is not None and not STOPTXT.search(txt) and re.search(r'[a-z]{3}', txt):
+            lead.append(txt)
+    return [[w, FOOT.sub('', re.sub(r'^[\s,:;-]+', '', d)).strip()[:3000]] for w, d in out]
 
 
 def show(label, page, ents):
@@ -78,11 +85,12 @@ def show(label, page, ents):
 
 MOL = {}
 def keep(ents):
+    """same spelling twice = two entries (homographs): keep both"""
     n = 0
     for w, d in ents:
-        if w not in MOL or len(d) > len(MOL[w]):
-            if w not in MOL: n += 1
-            MOL[w] = d
+        if w not in MOL: MOL[w] = d; n += 1
+        elif d and d not in MOL[w] and MOL[w] not in d: MOL[w] = (MOL[w] + ' ‖ ' + d)[:6000]
+        elif len(d) > len(MOL[w]): MOL[w] = d
     return n
 
 # 1) page by page, if DSAL serves page views
@@ -98,10 +106,16 @@ for url in PAGE_URLS:
 
 if mode:
     print('Using page view:', mode)
-    empty, p = 0, 1
+    empty, p, last = 0, 1, None
     while p <= 3000 and empty < 12:
         try:
-            e = entries(get(mode % p)); new = keep(e)
+            lead = []
+            e = entries(get(mode % p), lead)
+            if lead and last and last in MOL:
+                tail = FOOT.sub('', ' '.join(lead)).strip()
+                if tail and tail not in MOL[last]: MOL[last] = (MOL[last] + ' ' + tail)[:6000]
+            new = keep(e)
+            if e: last = e[-1][0]
             empty = empty + 1 if not e else 0
         except Exception as ex:
             print('skip page', p, ex); empty += 1
