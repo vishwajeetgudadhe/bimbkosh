@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.bulk{margin:10px 0}.bulk summary{cursor:pointer;color:#c4301a;font-weight:600;padding:6px 0}.bulk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:8px;border:1px solid #bbb;border-radius:8px}
 .btn.solid2{background:var(--accsoft);border-color:var(--acc);color:var(--acc);font-weight:700}
 .lensbar{margin:10px 0 4px;flex-wrap:wrap}
 .gn{display:block;font-weight:400;color:var(--muted);font-size:12px}
@@ -300,7 +301,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <div class="vh"><h2>माझी वही</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs" id="vahiS">ही वही फक्त या ब्राउझरमध्ये राहते.</p>
   <h3 class="vh3">ठेवलेले शब्द</h3>
-  <div class="vwords" id="vwords"></div>
+  <div class="vwords" id="vwords"></div><details class="bulk"><summary>एकदम अनेक शब्द जोडा</summary><textarea id="vBulk" rows="4" placeholder="शब्द इथे चिकटवा — स्वल्पविराम, ओळ, जागा कशानेही वेगळे"></textarea><div class="vrow"><button class="btn solid" id="vBulkGo">जोडा</button><span class="vs" id="vBulkMsg"></span></div></details>
   <div class="vrow"><button class="chip" id="vCopy">शब्द कॉपी करा</button><button class="chip" id="vShow">फक्त हे शब्द दाखवा</button><button class="chip" id="vClear">सगळे काढा</button></div>
   <h3 class="vh3">मसुदा</h3>
   <textarea id="draft" placeholder="इथे ओळी लिहा. प्रत्येक ओळीची अक्षरे आणि मात्रा खाली दिसतील." spellcheck="false"></textarea>
@@ -313,7 +314,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <p class="vs" id="bkMsg"></p><div class="vrow"><button class="chip" id="bkShare">प्रत Files मध्ये पाठवा</button></div>
     <h3 class="vh3">लॅपटॉप आणि फोनवर एकच वही</h3>
     <p class="vs">तुमच्या GitHub खात्यातल्या एका खासगी gist मध्ये वहीची प्रत राहते; लॅपटॉप आणि फोन दोघंही तीच वापरतात. प्रत्येक उपकरणावर एकदा token द्या.</p>
-    <div id="syOnBox"><p class="vs">github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic) → फक्त <b>gist</b> निवडा → Expiration: No expiration → तयार झालेली token इथे द्या.</p>
+    <div id="syOnBox"><p class="vs">फोनवर हा दुवा उघडा: <a href="https://github.com/settings/tokens/new?scopes=gist&description=Bimbkosh" target="_blank" rel="noopener">token बनवा</a> (Classic; <b>gist</b> आधीच निवडलेलं) → Expiration: No expiration → तयार झालेली token इथे द्या.</p>
     <div class="vrow"><input class="inp" id="syTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" style="flex:1 1 200px;width:auto"><button class="btn solid" id="syOn">जोडा</button></div></div>
     <div class="vrow" id="syOnRow" hidden><button class="btn" id="syNow">आत्ता एकसारखं करा</button><button class="chip" id="syOff">जोडणी बंद करा</button></div>
     <p class="vs" id="syState"></p>
@@ -1793,6 +1794,18 @@ function syncView(){ const on = !!LS.get(GH.tokK); $('syOnBox').hidden = on; $('
 syncView();
 if (LS.get(GH.tokK)) setTimeout(() => syncNow(true), 1500);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && LS.get(GH.tokK)) syncNow(true); });
+
+// bulk add to the notebook
+{
+  const go = $('vBulkGo'), ta = $('vBulk'), msg = $('vBulkMsg');
+  if (go) go.addEventListener('click', () => {
+    const list = [...new Set((ta.value.match(/[ऀ-ॿ‌‍]+/g) || []).map(w => w.replace(/[।॥।॥]/g, '')).filter(w => w.length > 0))];
+    let n = 0; for (const w of list.reverse()) if (!VSET.has(w)) { VAHI.words.unshift(w); n++; }
+    if (n) { renderVahi(); scheduleSave('vahi'); }
+    msg.textContent = n ? `${n} नवे शब्द जोडले` + (list.length > n ? ` · ${list.length - n} आधीच होते` : '') : (list.length ? 'हे सगळे आधीच वहीत आहेत' : 'मराठी शब्द सापडले नाहीत');
+    if (n) ta.value = '';
+  });
+}
 
 }
 </script>
