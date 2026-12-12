@@ -2480,13 +2480,29 @@ pickFrom = function(test, preferHand){
     } catch(e){ soon(60000); show(String(e.message || e)); }
     finally { busy = false; }
   }
+  /* a box in the वही: status, a button that sends every word now, and (if needed) the address and password */
   function show(err){
-    let el = document.getElementById('gdState');
-    if (!el){ const a = document.getElementById('syState'); if (!a) return; el = document.createElement('p'); el.className = 'vs'; el.id = 'gdState'; a.after(el); }
-    if (!on()){ el.textContent = 'Google Doc मध्ये प्रत: साहित्य OS → वही → डेटा पानावर एकदा जोडा; इथले शब्दही तिथे जातील.'; return; }
+    let el = document.getElementById('gdBox');
+    if (!el){ const a = document.getElementById('syState'); if (!a) return; el = document.createElement('div'); el.id = 'gdBox'; el.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #ccc;border-radius:10px'; a.after(el); }
     const w = getQ().length; let last = null; try { last = JSON.parse(LS.get('gdoc.last') || 'null'); } catch(e){}
-    el.innerHTML = (err === 'secret' ? 'Google Doc ने पासवर्ड नाकारला.' : err ? 'Google Doc ला पाठवता आलं नाही; थोड्या वेळाने आपोआप पुन्हा.' : 'Google Doc मध्ये प्रत: चालू.') + (w ? ` ${w} पाठवायचे बाकी.` : '') + (last && last.url ? ` <a href="${last.url.replace(/"/g, '')}" target="_blank" rel="noopener">Doc उघडा ↗</a>` : '');
+    const st = !on() ? 'अजून जोडलेलं नाही.' : err === 'secret' ? 'Google Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET तपासा.' : err ? 'पाठवता आलं नाही (' + err + '). थोड्या वेळाने आपोआप पुन्हा, किंवा खालचं बटण.' : w ? w + ' शब्द पाठवायचे बाकी…' : (last && last.ok ? 'सगळे शब्द Doc मध्ये आहेत.' : 'जोडलेलं.');
+    el.innerHTML = '<b>Google Doc मध्ये प्रत</b><p class="vs" id="gdState" style="margin:4px 0"></p>' +
+      (on() ? '' : '<input class="inp" id="gdU" placeholder="Google script चा पत्ता (…/exec)" style="width:100%;box-sizing:border-box;margin:4px 0"><input class="inp" id="gdS" type="password" placeholder="पासवर्ड (Code.gs मधला SECRET)" style="width:100%;box-sizing:border-box;margin:4px 0">') +
+      '<button class="btn solid" id="gdGo" type="button">' + (on() ? 'सगळे शब्द आत्ता Doc मध्ये पाठवा' : 'जोडा आणि सगळे शब्द पाठवा') + '</button>' + (last && last.url ? ' <a href="' + last.url.replace(/"/g, '') + '" target="_blank" rel="noopener">Doc उघडा ↗</a>' : '');
+    el.querySelector('#gdState').textContent = st;
   }
+  document.addEventListener('click', e => {
+    if (!e.target || e.target.id !== 'gdGo') return;
+    if (!on()){
+      const u = (document.getElementById('gdU').value || '').trim(), p = (document.getElementById('gdS').value || '').trim();
+      if (!GDU.test(u)){ document.getElementById('gdState').textContent = 'पत्ता …/exec ने संपणारा हवा.'; return; }
+      if (p.length < 6){ document.getElementById('gdState').textContent = 'पासवर्ड द्या.'; return; }
+      LS.set('gdoc.url', u); LS.set('gdoc.secret', p);
+    }
+    localStorage.removeItem('gdoc.sig3.bk');
+    if (!(VAHI.words || []).length){ document.getElementById('gdState').textContent = 'वहीत अजून शब्द दिसत नाहीत.'; return; }
+    collect(false); document.getElementById('gdState').textContent = getQ().length + ' शब्द पाठवतोय…'; clearTimeout(timer); send();
+  });
   { const _s = scheduleSave; scheduleSave = function(name){ _s.apply(this, arguments); if (name === 'vahi') try { collect(false); } catch(e){} }; }
   /* the वही loads a moment after the page: look again a few times; anything not yet in the Doc is sent */
   for (const t of [3000, 9000, 25000]) setTimeout(() => { if (!on()) return show(); try { collect(false); } catch(e){} show(); soon(500); }, t);
