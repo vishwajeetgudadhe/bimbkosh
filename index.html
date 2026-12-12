@@ -2450,7 +2450,7 @@ pickFrom = function(test, preferHand){
   const on = () => GDU.test(LS.get('gdoc.url')) && !!LS.get('gdoc.secret');
   const getQ = () => { try { return JSON.parse(localStorage.getItem('gdoc.q.' + APP) || '[]'); } catch(e){ return []; } };
   const setQ = q => { try { localStorage.setItem('gdoc.q.' + APP, JSON.stringify(q)); } catch(e){} };
-  const sigs = () => { try { return JSON.parse(localStorage.getItem('gdoc.sig2.bk') || '{}'); } catch(e){ return {}; } };
+  const sigs = () => { try { return JSON.parse(localStorage.getItem('gdoc.sig3.bk') || '{}'); } catch(e){ return {}; } };
   const hid = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619) >>> 0; return x.toString(36); };
   const day = s => { try { return new Date(s).toLocaleDateString('mr-IN', {dateStyle: 'medium'}); } catch(e){ return ''; } };
   let timer = null, busy = false;
@@ -2461,7 +2461,7 @@ pickFrom = function(test, preferHand){
     for (const w of VAHI.words || []){ const lx = (VAHI.lex || {})[w] || {}, sg = (lx.where || '') + '|' + (lx.note || ''); now[w] = sg; if (all || old[w] !== sg) out.push(Object.assign(item(w), all ? {replace: old[w] !== undefined && old[w] !== sg} : {})); }
     const d = String(VAHI.draft || '').trim(); now['\u0001draft'] = d;
     if (d && (all || old['\u0001draft'] !== d)) out.push({id: 'bk_draft', replace: true, title: 'वहीतला मसुदा (शेवटची आवृत्ती)', lines: d.split(/\n{2,}/).concat([day(new Date().toISOString())])});
-    localStorage.setItem('gdoc.sig2.bk', JSON.stringify(now));
+    localStorage.setItem('gdoc.sig3.bk', JSON.stringify(now));
     if (out.length){ const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000); }
   }
   function soon(ms){ clearTimeout(timer); timer = setTimeout(send, ms); }
