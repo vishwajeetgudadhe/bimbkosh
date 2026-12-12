@@ -2450,18 +2450,18 @@ pickFrom = function(test, preferHand){
   const on = () => GDU.test(LS.get('gdoc.url')) && !!LS.get('gdoc.secret');
   const getQ = () => { try { return JSON.parse(localStorage.getItem('gdoc.q.' + APP) || '[]'); } catch(e){ return []; } };
   const setQ = q => { try { localStorage.setItem('gdoc.q.' + APP, JSON.stringify(q)); } catch(e){} };
-  const sigs = () => { try { return JSON.parse(localStorage.getItem('gdoc.sig.bk') || '{}'); } catch(e){ return {}; } };
+  const sigs = () => { try { return JSON.parse(localStorage.getItem('gdoc.sig2.bk') || '{}'); } catch(e){ return {}; } };
   const hid = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619) >>> 0; return x.toString(36); };
   const day = s => { try { return new Date(s).toLocaleDateString('mr-IN', {dateStyle: 'medium'}); } catch(e){ return ''; } };
   let timer = null, busy = false;
-  function item(w){ const lx = (VAHI.lex || {})[w] || {}; return {id: 'bk_' + hid(w), replace: true, title: 'शब्द: ' + w, lines: [lx.where ? 'कुठे: ' + lx.where : '', lx.note ? 'टीप: ' + lx.note : '', day(lx.at || new Date().toISOString())]}; }
+  function item(w){ const lx = (VAHI.lex || {})[w] || {}; return {id: 'bk_' + hid(w), replace: true, title: w, lines: [[lx.note, lx.where, day(lx.at || new Date().toISOString())].filter(Boolean).join(' · ')]}; }
   function collect(all){
-    if (!on()) return;
+    if (!on() || !(VAHI.words || []).length && !VAHI.draft) return;
     const old = sigs(), now = {}, out = [];
     for (const w of VAHI.words || []){ const lx = (VAHI.lex || {})[w] || {}, sg = (lx.where || '') + '|' + (lx.note || ''); now[w] = sg; if (all || old[w] !== sg) out.push(Object.assign(item(w), all ? {replace: old[w] !== undefined && old[w] !== sg} : {})); }
     const d = String(VAHI.draft || '').trim(); now['\u0001draft'] = d;
     if (d && (all || old['\u0001draft'] !== d)) out.push({id: 'bk_draft', replace: true, title: 'वहीतला मसुदा (शेवटची आवृत्ती)', lines: d.split(/\n{2,}/).concat([day(new Date().toISOString())])});
-    localStorage.setItem('gdoc.sig.bk', JSON.stringify(now));
+    localStorage.setItem('gdoc.sig2.bk', JSON.stringify(now));
     if (out.length){ const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000); }
   }
   function soon(ms){ clearTimeout(timer); timer = setTimeout(send, ms); }
@@ -2488,7 +2488,8 @@ pickFrom = function(test, preferHand){
     el.innerHTML = (err === 'secret' ? 'Google Doc ने पासवर्ड नाकारला.' : err ? 'Google Doc ला पाठवता आलं नाही; थोड्या वेळाने आपोआप पुन्हा.' : 'Google Doc मध्ये प्रत: चालू.') + (w ? ` ${w} पाठवायचे बाकी.` : '') + (last && last.url ? ` <a href="${last.url.replace(/"/g, '')}" target="_blank" rel="noopener">Doc उघडा ↗</a>` : '');
   }
   { const _s = scheduleSave; scheduleSave = function(name){ _s.apply(this, arguments); if (name === 'vahi') try { collect(false); } catch(e){} }; }
-  setTimeout(() => { if (!on()) return show(); if (!LS.get('gdoc.init.bk')){ collect(true); LS.set('gdoc.init.bk', '1'); } else collect(false); show(); soon(500); }, 3000);
+  /* the वही loads a moment after the page: look again a few times; anything not yet in the Doc is sent */
+  for (const t of [3000, 9000, 25000]) setTimeout(() => { if (!on()) return show(); try { collect(false); } catch(e){} show(); soon(500); }, t);
   window.addEventListener('online', () => soon(1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden){ try { collect(false); } catch(e){} soon(1500); } });
 }
