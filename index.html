@@ -2454,15 +2454,19 @@ pickFrom = function(test, preferHand){
   const hid = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619) >>> 0; return x.toString(36); };
   const day = s => { try { return new Date(s).toLocaleDateString('mr-IN', {dateStyle: 'medium'}); } catch(e){ return ''; } };
   let timer = null, busy = false;
-  function item(w){ const lx = (VAHI.lex || {})[w] || {}; return {id: 'bk_' + hid(w), replace: true, title: w, lines: [[lx.note, lx.where, day(lx.at || new Date().toISOString())].filter(Boolean).join(' · ')]}; }
-  function collect(all){
-    if (!on() || !(VAHI.words || []).length && !VAHI.draft) return;
-    const old = sigs(), now = {}, out = [];
-    for (const w of VAHI.words || []){ const lx = (VAHI.lex || {})[w] || {}, sg = (lx.where || '') + '|' + (lx.note || ''); now[w] = sg; if (all || old[w] !== sg) out.push(Object.assign(item(w), all ? {replace: old[w] !== undefined && old[w] !== sg} : {})); }
-    const d = String(VAHI.draft || '').trim(); now['\u0001draft'] = d;
-    if (d && (all || old['\u0001draft'] !== d)) out.push({id: 'bk_draft', replace: true, title: 'वहीतला मसुदा (शेवटची आवृत्ती)', lines: d.split(/\n{2,}/).concat([day(new Date().toISOString())])});
-    localStorage.setItem('gdoc.sig3.bk', JSON.stringify(now));
-    if (out.length){ const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000); }
+  /* the whole वही goes as one tidy table (four words a row, a note under a word if it has one), replaced each time */
+  function collect(){
+    if (!on()) return;
+    const ws = VAHI.words || [], d = String(VAHI.draft || '').trim(); if (!ws.length && !d) return;
+    const cell = w => { const lx = (VAHI.lex || {})[w] || {}; return w + (lx.note ? '\n' + lx.note.slice(0, 140) : ''); };
+    const cells = ws.map(cell), sig = JSON.stringify([cells, d]);
+    if (localStorage.getItem('gdoc.sig4.bk') === sig) return;
+    const rows = []; for (let i = 0; i < cells.length; i += 4) rows.push(cells.slice(i, i + 4).concat(['', '', '', '']).slice(0, 4));
+    const out = [];
+    if (rows.length) out.push({id: 'bk_list', replace: true, title: 'वहीतले शब्द (' + ws.length + ')', table: rows, clean: 'e_bk_', keep: ['e_bk_list', 'e_bk_draft']});
+    if (d) out.push({id: 'bk_draft', replace: true, title: 'मसुदा', lines: d.split(/\n{2,}/)});
+    localStorage.setItem('gdoc.sig4.bk', sig);
+    const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000);
   }
   function soon(ms){ clearTimeout(timer); timer = setTimeout(send, ms); }
   async function send(){
@@ -2485,7 +2489,7 @@ pickFrom = function(test, preferHand){
     let el = document.getElementById('gdBox');
     if (!el){ const a = document.getElementById('syState'); if (!a) return; el = document.createElement('div'); el.id = 'gdBox'; el.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #ccc;border-radius:10px'; a.after(el); }
     const w = getQ().length; let last = null; try { last = JSON.parse(LS.get('gdoc.last') || 'null'); } catch(e){}
-    const st = !on() ? 'अजून जोडलेलं नाही.' : err === 'secret' ? 'Google Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET तपासा.' : err ? 'पाठवता आलं नाही (' + err + '). थोड्या वेळाने आपोआप पुन्हा, किंवा खालचं बटण.' : w ? w + ' शब्द पाठवायचे बाकी…' : (last && last.ok ? 'सगळे शब्द Doc मध्ये आहेत.' : 'जोडलेलं.');
+    const st = !on() ? 'अजून जोडलेलं नाही.' : err === 'secret' ? 'Google Doc ने पासवर्ड नाकारला: Code.gs मधला SECRET तपासा.' : err ? 'पाठवता आलं नाही (' + err + '). थोड्या वेळाने आपोआप पुन्हा, किंवा खालचं बटण.' : w ? 'पाठवतोय…' : (last && last.ok ? 'सगळे शब्द Doc मध्ये आहेत.' : 'जोडलेलं.');
     el.innerHTML = '<b>Google Doc मध्ये प्रत</b><p class="vs" id="gdState" style="margin:4px 0"></p>' +
       (on() ? '' : '<input class="inp" id="gdU" placeholder="Google script चा पत्ता (…/exec)" style="width:100%;box-sizing:border-box;margin:4px 0"><input class="inp" id="gdS" type="password" placeholder="पासवर्ड (Code.gs मधला SECRET)" style="width:100%;box-sizing:border-box;margin:4px 0">') +
       '<button class="btn solid" id="gdGo" type="button">' + (on() ? 'सगळे शब्द आत्ता Doc मध्ये पाठवा' : 'जोडा आणि सगळे शब्द पाठवा') + '</button>' + (last && last.url ? ' <a href="' + last.url.replace(/"/g, '') + '" target="_blank" rel="noopener">Doc उघडा ↗</a>' : '');
@@ -2499,15 +2503,15 @@ pickFrom = function(test, preferHand){
       if (p.length < 6){ document.getElementById('gdState').textContent = 'पासवर्ड द्या.'; return; }
       LS.set('gdoc.url', u); LS.set('gdoc.secret', p);
     }
-    localStorage.removeItem('gdoc.sig3.bk');
+    localStorage.removeItem('gdoc.sig4.bk');
     if (!(VAHI.words || []).length){ document.getElementById('gdState').textContent = 'वहीत अजून शब्द दिसत नाहीत.'; return; }
-    collect(false); document.getElementById('gdState').textContent = getQ().length + ' शब्द पाठवतोय…'; clearTimeout(timer); send();
+    collect(); document.getElementById('gdState').textContent = (VAHI.words || []).length + ' शब्द पाठवतोय…'; clearTimeout(timer); send();
   });
-  { const _s = scheduleSave; scheduleSave = function(name){ _s.apply(this, arguments); if (name === 'vahi') try { collect(false); } catch(e){} }; }
+  { const _s = scheduleSave; scheduleSave = function(name){ _s.apply(this, arguments); if (name === 'vahi') try { collect(); } catch(e){} }; }
   /* the वही loads a moment after the page: look again a few times; anything not yet in the Doc is sent */
-  for (const t of [3000, 9000, 25000]) setTimeout(() => { if (!on()) return show(); try { collect(false); } catch(e){} show(); soon(500); }, t);
+  for (const t of [3000, 9000, 25000]) setTimeout(() => { if (!on()) return show(); try { collect(); } catch(e){} show(); soon(500); }, t);
   window.addEventListener('online', () => soon(1000));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden){ try { collect(false); } catch(e){} soon(1500); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden){ try { collect(); } catch(e){} soon(1500); } });
 }
 
 }
