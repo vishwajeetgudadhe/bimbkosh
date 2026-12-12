@@ -2458,14 +2458,13 @@ pickFrom = function(test, preferHand){
   function collect(){
     if (!on()) return;
     const ws = VAHI.words || [], d = String(VAHI.draft || '').trim(); if (!ws.length && !d) return;
-    const cell = w => { const lx = (VAHI.lex || {})[w] || {}; return w + (lx.note ? '\n' + lx.note.slice(0, 140) : ''); };
-    const cells = ws.map(cell), sig = JSON.stringify([cells, d]);
-    if (localStorage.getItem('gdoc.sig4.bk') === sig) return;
-    const rows = []; for (let i = 0; i < cells.length; i += 4) rows.push(cells.slice(i, i + 4).concat(['', '', '', '']).slice(0, 4));
+    const flow = ws.slice().reverse().map(w => { const lx = (VAHI.lex || {})[w] || {}; return {w, m: lx.note ? lx.note.slice(0, 80) : ''}; });
+    const sig = JSON.stringify([flow, d]);
+    if (localStorage.getItem('gdoc.sig5.bk') === sig) return;
     const out = [];
-    if (rows.length) out.push({id: 'bk_list', replace: true, title: 'वहीतले शब्द (' + ws.length + ')', table: rows, clean: 'e_bk_', keep: ['e_bk_list', 'e_bk_draft']});
+    if (flow.length) out.push({id: 'bk_list', replace: true, title: 'वहीतले शब्द · ' + ws.length, flow, color: '#9c2f1f', clean: 'e_bk_', keep: ['e_bk_list', 'e_bk_draft']});
     if (d) out.push({id: 'bk_draft', replace: true, title: 'मसुदा', lines: d.split(/\n{2,}/)});
-    localStorage.setItem('gdoc.sig4.bk', sig);
+    localStorage.setItem('gdoc.sig5.bk', sig);
     const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000);
   }
   function soon(ms){ clearTimeout(timer); timer = setTimeout(send, ms); }
@@ -2503,7 +2502,7 @@ pickFrom = function(test, preferHand){
       if (p.length < 6){ document.getElementById('gdState').textContent = 'पासवर्ड द्या.'; return; }
       LS.set('gdoc.url', u); LS.set('gdoc.secret', p);
     }
-    localStorage.removeItem('gdoc.sig4.bk');
+    localStorage.removeItem('gdoc.sig5.bk');
     if (!(VAHI.words || []).length){ document.getElementById('gdState').textContent = 'वहीत अजून शब्द दिसत नाहीत.'; return; }
     collect(); document.getElementById('gdState').textContent = (VAHI.words || []).length + ' शब्द पाठवतोय…'; clearTimeout(timer); send();
   });
