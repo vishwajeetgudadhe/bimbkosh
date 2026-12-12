@@ -79,6 +79,33 @@ body[data-hub=kosh] .band.head :is(h1,.lead){display:none}body[data-hub=kosh] .b
 @media (prefers-reduced-motion:reduce){.zw{animation:none}}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .panel{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
+.srn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;margin-right:6px;vertical-align:2px}
+.srmodes,.srfams{flex-wrap:wrap;margin:6px 0 10px}.srfams .chip.srold::after{content:' ·जुनं';font-size:10.5px;color:var(--muted)}
+.srfam{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:4px 0 10px;background:var(--lead)}
+.srwarn{font-size:13.5px;line-height:1.45;color:#8a4b08;background:color-mix(in srgb,#f0b35a 16%,transparent);border-radius:10px;padding:8px 10px;margin:2px 0 8px}
+.srrow{margin:6px 0}.srrow>small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+.srws{display:flex;flex-wrap:wrap;gap:6px}
+.chip.srw{font-size:16.5px;min-height:34px;padding:2px 12px}.chip.srw.core.old{border-style:dashed;color:var(--muted)}.chip.srw.mine{border-color:var(--blue)}
+.chip.srw.srw[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);border-style:solid}
+.srsug{display:inline-flex;align-items:center;gap:2px}.srsug .gl{font-size:11px;color:var(--muted)}.srsug .x{border:0;background:none;color:var(--acc);font-size:18px;cursor:pointer;padding:0 4px}
+.srtray-box{border:1.5px solid var(--acc);border-radius:14px;padding:8px 10px;margin:12px 0}
+.srtray-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.srtray-h small{font-size:12px}
+.srtray{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.srtray>.vs{margin:2px 0}
+.srt{display:inline-flex;flex-wrap:wrap;align-items:center;border-radius:12px;background:var(--accsoft);padding:2px 4px 2px 10px;max-width:100%}
+.srt.lk{outline:2px solid var(--acc)}
+.srtw{all:unset;cursor:pointer;font-family:'Tiro Devanagari Marathi',serif;font-size:22px;color:var(--acc);font-weight:600}
+.srtl,.srt .x{all:unset;cursor:pointer;padding:4px 6px;font-size:15px}.srt .tg{flex-basis:100%;font-size:11.5px;margin:0 0 2px;max-width:18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srimply{margin:6px 0 0}.srimply:empty{display:none}
+.srq{border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:8px 0}.srq small{font-size:11.5px;color:var(--muted);letter-spacing:.04em}.srq p{margin:2px 0;font-size:17px;line-height:1.5}
+.srq.ai{border-left-color:var(--blue)}
+#p-sher textarea{min-height:64px;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:8px;border:1px solid var(--line);border-radius:10px}
+.inp.srm{width:100%;box-sizing:border-box;font-family:'Tiro Devanagari Marathi',serif;font-size:20px;padding:10px 12px;margin-top:8px}
+.srmeter{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--muted);min-height:18px;margin:3px 2px}.srpat{letter-spacing:.06em}
+.srchk{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.srchk li{font-size:14.5px;line-height:1.45;padding:6px 10px;border-radius:10px;background:var(--lead)}
+.srchk li.ok{color:#1b6b52}.srchk li.warn{color:#8a4b08;background:color-mix(in srgb,#f0b35a 14%,transparent)}.srchk li.info{color:var(--muted)}
+.srremind{font-size:13px;color:var(--muted);margin:4px 2px}.srremind b{color:var(--acc);font-weight:600}
+.srpend{border-bottom:1px solid var(--line);padding:6px 0}.srpend p{margin:2px 0;font-size:16px}.srpend small{color:var(--muted)}
 </style></head><body>
 <title>बिंबकोश</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -269,6 +296,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
       <button class="tile" data-open="dola"><b>कोलटकरी डोळा</b><span>जागा द्या, शॉट-लिस्ट घ्या</span></button>
       <button class="tile" data-pair><b>दोन दूरचे शब्द</b><span>अनपेक्षित जोडी</span></button>
       <button class="tile" data-open="boli"><b>बोली</b><span>प्रदेशानुसार शब्द</span></button>
+      <button class="tile" data-open="sher" data-srgo="dice"><b>खुसरोचे फासे</b><span>न जुळणारे चार शब्द, एक शेर</span></button>
     </div>
   </div>
 </section>
@@ -293,6 +321,7 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
     <p class="hl">शेवट, मात्रा, लय: यमक शोधा आणि ओळींचं वजन मोजा.</p>
     <form class="hq" data-go="kaf"><input class="inp" placeholder="शेवट, उदा. वा, ळ, ण्या" autocomplete="off"><button class="btn solid">काफिये शोधा</button></form>
     <div class="tiles">
+      <button class="tile big" data-open="sher"><b>शेर-शाळा</b><span>अमीर खुसरोची युक्ती: रूपकांचं कुटुंब किंवा फासे → दुवा → ख़्याल → दोन ओळी, आणि ओळींची तपासणी</span></button>
       <button class="tile big" data-open="kaf"><b>शेवट व मात्रा</b><span>शेवट, सुरुवात, अक्षरं, मात्रा; बाराखडीनुसार गट</span></button>
       <button class="tile" data-open="lay"><b>लय</b><span>प्रत्येक अक्षराखाली 1 / 2</span></button>
       <button class="tile" data-open="mukta"><b>मुक्तछंद</b><span>मसुदा तपासा</span></button>
@@ -488,6 +517,59 @@ textarea,.inp{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px
   <textarea id="xNote" rows="2" placeholder="का आवडला"></textarea>
   <div class="vrow"><button class="btn solid" id="xAdd">जोडा</button><input class="inp" id="xQ" type="search" placeholder="संग्रहात शोधा" style="flex:1 1 160px;width:auto"></div>
   <div id="xOut"></div>
+</aside>
+<aside class="panel wide" id="p-sher" hidden aria-label="शेर-शाळा">
+  <div class="vh"><h2>शेर-शाळा</h2><button class="btn" data-close>बंद करा</button></div>
+  <p class="vs">अमीर खुसरोची युक्ती, आजच्या काळासाठी: एकमेकांशी नातं असलेले दोन-तीन शब्द घ्या, त्यांच्यातला सहज दुवा शोधा, त्यातून एक ख़्याल, आणि मग दोन ओळी. जे शब्द बाकीचे शब्द आपोआप सुचवतात, ते लिहायचे नाहीत.</p>
+
+  <h3 class="vh3"><span class="srn">१</span> शब्द मिळवा</h3>
+  <div class="chips srmodes" id="srModes">
+    <button class="chip" data-srm="kut" aria-pressed="true">रूपकांचं कुटुंब</button>
+    <button class="chip" data-srm="dice" aria-pressed="false">खुसरोचे फासे</button>
+    <button class="chip" data-srm="pan" aria-pressed="false">पनघट: मित्रांकडून</button>
+  </div>
+  <div id="srKut">
+    <div class="chips srfams" id="srFams"></div>
+    <div id="srFam"></div>
+  </div>
+  <div id="srDice" hidden>
+    <p class="vs">खुसरोला पनघटावरच्या चौघींनी खीर, चरखा, कुत्रा आणि ढोल दिले होते. इथे फासे टाका: वरवर न जुळणारे चार शब्द येतील. आवडलेल्या शब्दावर 🔒 लावा आणि बाकीचे पुन्हा टाका.</p>
+    <div class="vrow"><select class="sel" id="srSrc" aria-label="कुठून">
+      <option value="thos">ठोस वस्तू (कोश)</option><option value="kosh">सगळा कोश</option><option value="mol">मोल्सवर्थचे जुने शब्द</option><option value="vahi">माझी वही</option><option value="kut">सगळी कुटुंबं</option><option value="mix">सगळं मिसळून</option>
+    </select><button class="btn solid" id="srRoll">🎲 फासे टाका</button></div>
+  </div>
+  <div id="srPan" hidden>
+    <p class="vs">फोन एकेकाकडे द्या. प्रत्येकाने एक शब्द लिहून ‘लपवा, पुढचा’ दाबायचं; कुणालाही इतरांचे शब्द दिसत नाहीत. सगळे झाले की ‘उघडा’.</p>
+    <div class="vrow"><input class="inp" id="srPanIn" type="password" autocomplete="off" autocapitalize="off" placeholder="तुमचा एक शब्द" style="flex:1 1 160px;width:auto"><button class="btn solid" id="srPanAdd">लपवा, पुढचा</button><button class="btn" id="srPanShow">उघडा</button></div>
+    <p class="vs" id="srPanN"></p>
+  </div>
+
+  <div class="srtray-box">
+    <div class="srtray-h"><b>निवडलेले शब्द</b><small class="vs">दोन ते चार. शब्दावर टिचकी मारली की त्याचं विश्व उघडतं.</small></div>
+    <div id="srTray" class="srtray"></div>
+    <p class="vs srimply" id="srImply"></p>
+  </div>
+
+  <h3 class="vh3"><span class="srn">२</span> दुवा शोधा</h3>
+  <p class="vs">या शब्दांमध्ये नैसर्गिक नातं कुठे आहे? खालचे प्रश्न फक्त दिशा देतात; उत्तर तुमचं.</p>
+  <div id="srQs"></div>
+  <div class="vrow"><button class="chip" id="srMoreQ">आणखी प्रश्न</button><button class="chip" id="srAskAI">यंत्राकडून ख़्याल सुचवा</button></div>
+  <div id="srAI"></div>
+
+  <h3 class="vh3"><span class="srn">३</span> ख़्याल</h3>
+  <textarea id="srKh" rows="2" placeholder="एका साध्या वाक्यात: उदा. कुंभार चाकावर मातीचा दिवा घडवत असताना वारा काय विचार करत असेल?"></textarea>
+  <div class="vrow"><button class="chip" id="srKeep">राखीव ठेवा (नंतर पाहू)</button></div>
+  <details class="bulk" id="srPendBox"><summary>राखीव ख़्याल <b id="srPendN"></b></summary><div id="srPend"></div></details>
+
+  <h3 class="vh3"><span class="srn">४</span> शेर</h3>
+  <p class="srremind" id="srRemind"></p>
+  <input class="inp srm" id="srM1" placeholder="पहिली ओळ (मिसरा-ए-ऊला)" autocomplete="off">
+  <div class="srmeter" id="srMt1"></div>
+  <input class="inp srm" id="srM2" placeholder="दुसरी ओळ (मिसरा-ए-सानी)" autocomplete="off">
+  <div class="srmeter" id="srMt2"></div>
+  <ul class="srchk" id="srChk"></ul>
+  <div class="vrow"><button class="btn solid" id="srSave">शेर मसुद्यात जतन करा</button><button class="chip" id="srLay">लय पानावर तपासा</button><button class="chip" id="srNew">नवा शेर</button></div>
+  <p class="vs" id="srMsg"></p>
 </aside>
 <aside class="panel wide" id="p-shika" hidden aria-label="शब्दसराव">
   <div class="vh"><h2>शब्दसराव</h2><button class="btn" data-close>बंद करा</button></div>
@@ -762,14 +844,18 @@ function modeBar(){
 }
 
 /* ---------- storage: वही and शब्दसराव ---------- */
-let VAHI = {words: [], draft: '', lex: {}, dial: {}}, VSET = new Set();
+let VAHI = {words: [], draft: '', lex: {}, dial: {}, khyal: [], kut: {add: {}, own: []}}, VSET = new Set();
 let SH = {p: {}, nd: 0, nn: 0, per: 10};
 function cleanVahi(v){
   const w = Array.isArray(v && v.words) ? v.words.filter(s => typeof s === 'string').slice(0, 3000) : [];
   const lex = {}, dial = {};
   if (v && v.lex && typeof v.lex === 'object') for (const [k, e] of Object.entries(v.lex)) if (typeof k === 'string' && e && typeof e === 'object') lex[k.slice(0, 80)] = {where: String(e.where || '').slice(0, 300), note: String(e.note || '').slice(0, 2000), at: String(e.at || '').slice(0, 30)};
   if (v && v.dial && typeof v.dial === 'object') for (const [k, e] of Object.entries(v.dial)) if (e && typeof e === 'object'){ dial[k.slice(0, 80)] = {}; for (const [r, ws] of Object.entries(e)) if (Array.isArray(ws)) dial[k.slice(0, 80)][String(r).slice(0, 40)] = ws.filter(x => typeof x === 'string').map(x => x.slice(0, 60)).slice(0, 30); }
-  return {words: [...new Set(w)], draft: typeof (v && v.draft) === 'string' ? v.draft.slice(0, 30000) : '', lex, dial};
+  const khyal = Array.isArray(v && v.khyal) ? v.khyal.filter(k => k && typeof k.t === 'string').slice(0, 300).map(k => ({t: k.t.slice(0, 600), ws: Array.isArray(k.ws) ? k.ws.filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 6) : [], at: String(k.at || '').slice(0, 30)})) : [];
+  const kut = {add: {}, own: []}; const K = v && v.kut && typeof v.kut === 'object' ? v.kut : {};
+  if (K.add && typeof K.add === 'object') for (const [f, ws] of Object.entries(K.add)) if (Array.isArray(ws)) kut.add[String(f).slice(0, 30)] = ws.filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 80);
+  if (Array.isArray(K.own)) kut.own = K.own.filter(o => o && typeof o.id === 'string' && typeof o.n === 'string').slice(0, 60).map(o => ({id: o.id.slice(0, 30), n: o.n.slice(0, 30), ws: Array.isArray(o.ws) ? o.ws.filter(x => typeof x === 'string').map(x => x.slice(0, 40)).slice(0, 80) : []}));
+  return {words: [...new Set(w)], draft: typeof (v && v.draft) === 'string' ? v.draft.slice(0, 30000) : '', lex, dial, khyal, kut};
 }
 function cleanSh(v){
   const p = {};
@@ -777,7 +863,7 @@ function cleanSh(v){
   return {p, nd: Number.isFinite(v && v.nd) ? v.nd : 0, nn: Number.isFinite(v && v.nn) ? v.nn : 0, per: [5, 10, 20].includes(v && v.per) ? v.per : 10};
 }
 const DOCS = {
-  vahi: {ls: 'bimbkosh.vahi.v1', get: () => VAHI, set: v => { VAHI = cleanVahi(v); }, merge: (r, l) => ({words: [...new Set([...r.words, ...l.words])], draft: r.draft || l.draft, lex: Object.assign({}, r.lex, l.lex), dial: Object.assign({}, r.dial, l.dial)}), clean: cleanVahi},
+  vahi: {ls: 'bimbkosh.vahi.v1', get: () => VAHI, set: v => { VAHI = cleanVahi(v); }, merge: (r, l) => ({words: [...new Set([...r.words, ...l.words])], draft: r.draft || l.draft, lex: Object.assign({}, r.lex, l.lex), dial: Object.assign({}, r.dial, l.dial), khyal: (() => { const seen = new Set(); return [...(l.khyal || []), ...(r.khyal || [])].filter(k => !seen.has(k.t) && seen.add(k.t)).slice(0, 300); })(), kut: {add: Object.assign({}, (r.kut || {}).add, (l.kut || {}).add), own: (() => { const m = new Map(); for (const o of [...((r.kut || {}).own || []), ...((l.kut || {}).own || [])]) m.set(o.id, o); return [...m.values()]; })()}}), clean: cleanVahi},
   shika: {ls: 'bimbkosh.shika.v1', get: () => SH, set: v => { SH = cleanSh(v); }, merge: (r, l) => { const p = {...l.p}; for (const [k, a] of Object.entries(r.p)) if (!p[k] || (a[2] || 0) >= (p[k][2] || 0)) p[k] = a; return {p, nd: Math.max(r.nd, l.nd), nn: r.nd >= l.nd ? r.nn : l.nn, per: r.per || l.per}; }, clean: cleanSh}
 };
 const store = {mode: 'local', refs: {}, writing: {}, dirty: {}, timers: {}, err: false};
@@ -2457,13 +2543,15 @@ pickFrom = function(test, preferHand){
   /* the whole वही goes as one tidy table (four words a row, a note under a word if it has one), replaced each time */
   function collect(){
     if (!on()) return;
-    const ws = VAHI.words || [], d = String(VAHI.draft || '').trim(); if (!ws.length && !d) return;
+    const ws = VAHI.words || [], d = String(VAHI.draft || '').trim(); if (!ws.length && !d && !(VAHI.khyal || []).length) return;
     const flow = ws.slice().reverse().map(w => { const lx = (VAHI.lex || {})[w] || {}; return {w, m: lx.note ? lx.note.slice(0, 80) : ''}; });
-    const sig = JSON.stringify([flow, d]);
+    const kh = Array.isArray(VAHI.khyal) ? VAHI.khyal : [];
+    const sig = JSON.stringify([flow, d, kh.map(k => [k.t, k.ws])]);
     if (localStorage.getItem('gdoc.sig5.bk') === sig) return;
     const out = [];
-    if (flow.length) out.push({id: 'bk_list', replace: true, title: 'वहीतले शब्द · ' + ws.length, flow, color: '#9c2f1f', clean: 'e_bk_', keep: ['e_bk_list', 'e_bk_draft']});
+    if (flow.length) out.push({id: 'bk_list', replace: true, title: 'वहीतले शब्द · ' + ws.length, flow, color: '#9c2f1f', clean: 'e_bk_', keep: ['e_bk_list', 'e_bk_draft', 'e_bk_khyal']});
     if (d) out.push({id: 'bk_draft', replace: true, title: 'मसुदा', lines: d.split(/\n{2,}/)});
+    if (kh.length) out.push({id: 'bk_khyal', replace: true, title: 'राखीव ख़्याल · ' + kh.length, lines: kh.map(k => k.t + ((k.ws || []).length ? '  — ' + k.ws.join(' · ') : ''))});
     localStorage.setItem('gdoc.sig5.bk', sig);
     const ids = new Set(out.map(x => x.id)); setQ(getQ().filter(x => !ids.has(x.id)).concat(out)); soon(3000);
   }
@@ -2511,6 +2599,306 @@ pickFrom = function(test, preferHand){
   for (const t of [3000, 9000, 25000]) setTimeout(() => { if (!on()) return show(); try { collect(); } catch(e){} show(); soon(500); }, t);
   window.addEventListener('online', () => soon(1000));
   document.addEventListener('visibilitychange', () => { if (!document.hidden){ try { collect(); } catch(e){} soon(1500); } });
+}
+
+
+/* =================== शेर-शाळा: Amir Khusrau's method, brought up to date ===================
+   Families of metaphors (old ones marked worn, new ones from today's life, and the poet's own),
+   Khusrau's dice and the pass-the-phone पनघट, link questions, a held-back list of ideas,
+   and a live check of the couplet: metaphors in both lines, equal मात्रा, words that need not be said. */
+{
+const FAMS_S = [
+  {id: 'ghar', n: 'घरटं-वीज', old: 1, src: 'आशियाँ · बिजली · शजर · क़फ़स · चमन', core: ['घरटं', 'वीज', 'झाड', 'पिंजरा', 'बाग'], kin: ['चिमणी', 'पाखरू', 'पंख', 'काडी', 'फांदी', 'फळ', 'फूल', 'दगड', 'माळी', 'दाणा', 'गज', 'पालवी', 'मुळं', 'ढोली', 'पानगळ']},
+  {id: 'diva', n: 'वारा-दिवा', old: 1, src: 'हवा · चराग़ · उजाला', core: ['वारा', 'वादळ', 'दिवा', 'उजेड', 'अंधार'], kin: ['खिडकी', 'चाक', 'माती', 'तेल', 'वात', 'काजळी', 'भिंत', 'खोली', 'पडदा', 'उंबरा', 'काडेपेटी', 'ज्योत', 'सावली', 'पणती']},
+  {id: 'mati', n: 'माती-देह', old: 1, src: 'ख़ाक · बदन · वहशत (आजचा प्रचलित गट)', core: ['माती', 'देह', 'धूळ', 'राख', 'वेड'], kin: ['चाक', 'घडा', 'रक्त', 'श्वास', 'हाडं', 'भेग', 'पाणी', 'जखम', 'नस', 'कातडी', 'सुरई', 'भट्टी', 'आवा']},
+  {id: 'nadi', n: 'नदी-नाव', old: 1, src: 'दरिया · कश्ती · साहिल', core: ['नदी', 'समुद्र', 'किनारा', 'नाव', 'लाट'], kin: ['वल्हं', 'जाळं', 'मासा', 'वाळू', 'शिंपला', 'दीपगृह', 'पूल', 'भोवरा', 'गाळ', 'नांगर', 'खलाशी', 'भरती', 'ओहोटी']},
+  {id: 'local', n: 'शहर-लोकल', core: ['लोकल', 'फलाट', 'गर्दी', 'सिग्नल'], kin: ['हँडल', 'पास', 'घड्याळ', 'जिना', 'तिकीट', 'रूळ', 'घाम', 'हॉर्न', 'डबा', 'उद्घोषणा', 'फेरीवाला', 'पादचारी पूल', 'शेवटची गाडी']},
+  {id: 'phone', n: 'फोन-पडदा', core: ['फोन', 'स्क्रीन', 'नेटवर्क'], kin: ['चार्जर', 'बॅटरी', 'सेल्फी', 'टायपिंग…', 'निळी खूण', 'पासवर्ड', 'अपडेट', 'स्क्रोल', 'ड्राफ्ट', 'म्यूट', 'लास्ट सीन', 'ब्लॉक', 'मिस्ड कॉल']},
+  {id: 'dava', n: 'दवाखाना', core: ['दवाखाना', 'सलाईन', 'रिपोर्ट'], kin: ['थर्मामीटर', 'सुई', 'वॉर्ड', 'नर्स', 'बिल', 'खाट', 'नाडी', 'गोळी', 'एक्स-रे', 'मॉनिटर', 'टाके', 'भेटीची वेळ']},
+  {id: 'chul', n: 'चूल-भाकरी', core: ['चूल', 'भाकरी', 'तवा'], kin: ['फुंकणी', 'धूर', 'पीठ', 'जातं', 'मीठ', 'कढई', 'फोडणी', 'लाटणं', 'उष्टं', 'शिट्टी', 'निखारा', 'डबा', 'करपलेली कड']},
+  {id: 'shet', n: 'शेत-दुष्काळ', core: ['शेत', 'पाऊस', 'दुष्काळ'], kin: ['नांगर', 'बैल', 'विहीर', 'कर्ज', 'ढेकूळ', 'बियाणं', 'ओल', 'पाट', 'सावकार', 'टँकर', 'सातबारा', 'भेगा', 'बुजगावणं']},
+  {id: 'kacheri', n: 'कचेरी-फाईल', core: ['फाईल', 'खुर्ची', 'कचेरी'], kin: ['सही', 'शिक्का', 'लिफ्ट', 'हजेरी', 'मीटिंग', 'ई-मेल', 'रजा', 'पगार', 'रांग', 'टोकन', 'अर्ज', 'स्टेपलर', 'पेपरवेट']},
+  {id: 'akash', n: 'आकाश-यंत्र', core: ['तारा', 'चंद्र', 'आकाश'], kin: ['उपग्रह', 'दुर्बीण', 'प्रकाशवर्ष', 'कक्षा', 'ग्रहण', 'धूमकेतू', 'रडार', 'अँटेना', 'शून्य', 'गुरुत्व', 'कृष्णविवर']},
+  {id: 'bazar', n: 'बाजार-पैसा', core: ['बाजार', 'पैसा', 'भाव'], kin: ['तराजू', 'सुट्टे', 'पावती', 'उधारी', 'हप्ता', 'QR', 'ATM', 'चिल्लर', 'घासाघीस', 'सवलत', 'हिशेब', 'व्याज']}
+];
+/* a word need not be written when enough of its family is already in the line */
+const IMPLY = {
+  'कुंभार': ['चाक', 'माती', 'घडा', 'भट्टी', 'आवा', 'पणती'], 'झाड': ['फांदी', 'फळ', 'पालवी', 'मुळं', 'ढोली', 'पानगळ', 'पान', 'खोड'], 'शजर': ['फांदी', 'फळ', 'पान'],
+  'पक्षी': ['पंख', 'घरटं', 'चिमणी', 'पाखरू', 'दाणा', 'चोच'], 'दिवा': ['वात', 'तेल', 'ज्योत', 'काजळी'], 'समुद्र': ['लाट', 'शिंपला', 'दीपगृह', 'भरती', 'ओहोटी'],
+  'नदी': ['पूल', 'भोवरा', 'गाळ', 'काठ'], 'नाव': ['वल्हं', 'खलाशी', 'नांगर'], 'लोकल': ['फलाट', 'रूळ', 'डबा', 'हँडल', 'पास'], 'ट्रेन': ['फलाट', 'रूळ', 'डबा', 'हँडल'],
+  'फोन': ['स्क्रीन', 'चार्जर', 'बॅटरी', 'सेल्फी', 'नेटवर्क', 'मिस्ड कॉल'], 'मोबाईल': ['स्क्रीन', 'चार्जर', 'बॅटरी', 'नेटवर्क'],
+  'दवाखाना': ['सलाईन', 'वॉर्ड', 'नर्स', 'थर्मामीटर', 'टाके'], 'डॉक्टर': ['सलाईन', 'नाडी', 'थर्मामीटर', 'रिपोर्ट'], 'स्वयंपाकघर': ['चूल', 'तवा', 'फोडणी', 'कढई', 'लाटणं'],
+  'शेतकरी': ['नांगर', 'बैल', 'बियाणं', 'सातबारा', 'ढेकूळ'], 'माळी': ['बाग', 'कुंपण', 'रोप', 'पालवी'], 'कचेरी': ['फाईल', 'सही', 'शिक्का', 'टोकन'], 'ऑफिस': ['फाईल', 'हजेरी', 'मीटिंग', 'लिफ्ट'],
+  'आकाश': ['तारा', 'चंद्र', 'ढग', 'उपग्रह'], 'पाऊस': ['ढग', 'सर', 'थेंब'], 'रात्र': ['चंद्र', 'तारे', 'काजवे'], 'शरीर': ['रक्त', 'श्वास', 'हाडं', 'नस', 'कातडी'], 'देह': ['रक्त', 'श्वास', 'हाडं', 'नस', 'कातडी']
+};
+const FILL = new Set(['खूप', 'फार', 'अगदी', 'अतिशय', 'खरोखर', 'खरंच', 'अत्यंत', 'फारच', 'उगाच', 'नुसते', 'नुसता', 'बहुत', 'सचमुच', 'बिलकुल']);
+const OLDW = new Set(FAMS_S.filter(f => f.old).flatMap(f => f.core));
+/* link questions; A, B, C come from the chosen words */
+const DQ = [
+  ['साखळी', 'एकासाठी उचललेला हात दुसऱ्याला लागतो: «A» साठी केलेलं काही «B» ला लागलं तर?'],
+  ['आधीच', '«A» अजून तयारही झालं नाही, आणि «B» आधीच त्याची वाट पाहत बसलंय.'],
+  ['मनातलं', '«A» घडत असताना «B» च्या मनात काय चाललं असेल?'],
+  ['अदलाबदल', 'एक दिवस «A» चं काम «B» ने केलं, तर काय बिघडेल, काय सुधारेल?'],
+  ['साक्षीदार', '«A» आणि «B» मध्ये जे घडलं ते फक्त «C» ने पाहिलं. काय पाहिलं?'],
+  ['उलटी भीती', 'सगळे म्हणतात «B» ला «A» ची भीती; खरं तर «A» ला «B» ची आहे. का?'],
+  ['गैरहजर', '«A» आहे, «B» आहे; ज्याचं नाव घेतलं नाही, तो कोण? त्यालाच शेरात आणा, न लिहिता.'],
+  ['किंमत', '«A» मिळवायला «B» गमवावं लागलं. हिशेब कोण ठेवतोय?'],
+  ['एक क्षण', '«A» आणि «B» एकाच क्षणी: तो क्षण कोणता, आणि त्या क्षणानंतर काय बदललं?'],
+  ['नातं', '«A» हा «B» चा कोण लागतो? भाऊ, शत्रू, जुना प्रियकर, कर्जदार?'],
+  ['खुसरो', 'सगळे शब्द एका छोट्या प्रसंगात: कुणी मन लावून काही केलं, आणि शेवटी ते भलत्यानेच खाल्लं (खीर, चरखा, कुत्रा, ढोल).'],
+  ['आजचं', '«A» ला आजच्या शहरात आणा: ते लोकलमध्ये, रांगेत किंवा फोनवर काय करेल? «B» तिथे कुठे भेटेल?'],
+  ['उलटा काळ', '«A» जुनं आहे आणि «B» नवं. दोघं भेटले तर कोण कोणाला काय शिकवेल?'],
+  ['लहान-मोठं', '«A» एवढंसं करा आणि «B» प्रचंड. आता ते दृश्य कसं दिसतं?']
+];
+const SS = 'bk.sher.s';
+let SR = (() => { try { return Object.assign({mode: 'kut', fam: 'diva', tray: [], kh: '', m1: '', m2: '', src: 'thos'}, JSON.parse(LS.get(SS) || '{}')); } catch(e){ return {mode: 'kut', fam: 'diva', tray: [], kh: '', m1: '', m2: '', src: 'thos'}; } })();
+if (!Array.isArray(SR.tray)) SR.tray = [];
+let SR_PAN = [], SR_Q = 0, SR_SUG = [];
+const srKeep = () => LS.set(SS, JSON.stringify(SR));
+const kut = () => { VAHI.kut = VAHI.kut && typeof VAHI.kut === 'object' ? VAHI.kut : {}; VAHI.kut.add = VAHI.kut.add || {}; VAHI.kut.own = VAHI.kut.own || []; return VAHI.kut; };
+const allFams = () => FAMS_S.concat((kut().own || []).map(o => ({id: o.id, n: o.n, own: 1, core: [], kin: o.ws || []})));
+const famById = id => allFams().find(f => f.id === id) || FAMS_S[1];
+const famWordsS = f => [...new Set([...f.core, ...f.kin, ...((kut().add[f.id]) || [])])];
+const srW = w => String(w || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+
+/* does a line use this word (allowing Marathi endings: घरट्यात, चाकावर, फांदीवरचा) */
+function uses(line, w){
+  if (!w) return false;
+  if (w.includes(' ')) return line.includes(w);
+  const stem = w.replace(/[ंािीुूेैोौ]$/, '');
+  return line.split(TOK).some(t => t && (t === w || (variants(t) || []).includes(w) || (stem.length >= 3 && t.startsWith(stem) && t.length <= w.length + 6)));
+}
+function meterOf(line){
+  const ws = String(line).split(TOK).filter(w => /[ऀ-ॿ]/.test(w));
+  let m = 0, n = 0; const pat = [];
+  for (const w of ws){ const g = guruList(aks(w)); n += g.length; m += g.reduce((a, x) => a + (x ? 2 : 1), 0); pat.push(g.map(x => x ? '२' : '१').join('')); }
+  return {m, n, pat: pat.join(' ')};
+}
+
+function srMode(m){
+  SR.mode = m; srKeep();
+  document.querySelectorAll('#srModes [data-srm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.srm === m));
+  $('srKut').hidden = m !== 'kut'; $('srDice').hidden = m !== 'dice'; $('srPan').hidden = m !== 'pan';
+}
+function famsBar(){
+  $('srFams').innerHTML = allFams().map(f => `<button class="chip${f.old ? ' srold' : ''}" data-srf="${esc(f.id)}" aria-pressed="${SR.fam === f.id}">${esc(f.n)}</button>`).join('') + `<button class="chip" data-srf="+new">+ स्वतःचं कुटुंब</button>`;
+}
+function famView(){
+  const f = famById(SR.fam), mine = kut().add[f.id] || [];
+  const pick = new Set(SR.tray.map(t => t.w));
+  const chip = (w, cls) => `<button class="chip srw ${cls}" data-srp="${esc(w)}" aria-pressed="${pick.has(w)}">${esc(w)}</button>`;
+  let h = `<div class="srfam">`;
+  if (f.old) h += `<p class="srwarn">जुना गट${f.src ? ` (${esc(f.src)})` : ''}: यावर हजारो शेर आधीच आहेत, त्यामुळे फक्त गाभ्याचे शब्द घेतले तर तुमचा शेर कुणाच्या तरी शेराशी टकरेल. गाभ्यातला एक आणि नवा नातेवाईक एक, असं घ्या.</p>`;
+  else if (!f.own) h += `<p class="vs">आजच्या जगातलं कुटुंब: कमी वापरलेलं, म्हणून ताजं. त्याला जुन्या कुटुंबातला एखादा शब्द भिडवून पाहा.</p>`;
+  if (f.core.length) h += `<div class="srrow"><small>गाभा${f.old ? ' (रूढ)' : ''}</small><div class="srws">${f.core.map(w => chip(w, f.old ? 'core old' : 'core')).join('')}</div></div>`;
+  h += `<div class="srrow"><small>${f.own ? 'शब्द' : 'नवे नातेवाईक'}</small><div class="srws">${f.kin.map(w => chip(w, 'kin')).join('')}</div></div>`;
+  if (mine.length) h += `<div class="srrow"><small>तुम्ही जोडलेले</small><div class="srws">${mine.map(w => chip(w, 'mine')).join('')}</div></div>`;
+  if (SR_SUG.length && SR_SUG[0] === f.id) h += `<div class="srrow"><small>${esc(SR_SUG[2])}</small><div class="srws">${SR_SUG[1].map(x => `<span class="srsug">${chip(x.w, 'sug')}${x.m ? `<small class="gl">${esc(x.m)}</small>` : ''}<button class="x" data-srk="${esc(x.w)}" aria-label="कुटुंबात ठेवा" title="कुटुंबात ठेवा">+</button></span>`).join('')}</div></div>`;
+  h += `<div class="vrow"><input class="inp" id="srAddW" placeholder="या कुटुंबात तुमचा शब्द" autocomplete="off" style="flex:1 1 140px;width:auto"><button class="chip" id="srAddWGo">जोडा</button></div>`;
+  h += `<div class="vrow"><button class="chip" id="srKosh">कोशातून आणखी नातेवाईक</button><button class="chip" id="srKinAI">यंत्राकडून नातेवाईक</button>${f.own ? `<button class="chip" id="srDelFam">हे कुटुंब काढा</button>` : ''}</div><div id="srKinOut"></div></div>`;
+  $('srFam').innerHTML = h;
+}
+function trayView(){
+  $('srTray').innerHTML = SR.tray.length ? SR.tray.map((t, k) => `<span class="srt${t.lock ? ' lk' : ''}"><button class="srtw" data-srv="${esc(t.w)}">${esc(t.w)}</button><button class="srtl" data-srl="${k}" aria-label="${t.lock ? 'कुलूप काढा' : 'कुलूप लावा'}">${t.lock ? '🔒' : '🔓'}</button><button class="x" data-srx="${k}" aria-label="काढा">×</button><span class="tg" data-tg="${esc(t.w)}"></span></span>`).join('') : '<p class="vs">अजून काही नाही. वरून शब्दांवर टिचकी मारा, किंवा फासे टाका.</p>';
+  glossFill($('srTray'));
+  const ws = SR.tray.map(t => t.w), imp = Object.entries(IMPLY).filter(([x, ks]) => !ws.includes(x) && ks.filter(k => ws.includes(k)).length >= 2).map(([x]) => x);
+  $('srImply').innerHTML = imp.length ? `हे शब्द न लिहिताही पोचतील: <b>${imp.map(esc).join(', ')}</b>. त्यांना शेरात आणू नका; वाचक स्वतः तिथे पोचेल.` : '';
+  if (SR.mode === 'kut') famView();
+  remind();
+  qView(); check();
+}
+function remind(){
+  $('srRemind').innerHTML = SR.tray.length ? 'शब्द: ' + SR.tray.map(t => `<b>${esc(t.w)}</b>`).join(' · ') + ($('srKh').value.trim() ? ' — ख़्याल: ' + esc($('srKh').value.trim().slice(0, 90)) : '') : '';
+}
+function addTray(w){
+  w = srW(w); if (!w) return;
+  const i = SR.tray.findIndex(t => t.w === w);
+  if (i >= 0) SR.tray.splice(i, 1);
+  else { if (SR.tray.length >= 4){ const j = SR.tray.findIndex(t => !t.lock); if (j < 0) return; SR.tray.splice(j, 1); } SR.tray.push({w, lock: false}); }
+  srKeep(); trayView();
+}
+function qView(){
+  const ws = SR.tray.map(t => t.w);
+  if (ws.length < 2){ $('srQs').innerHTML = '<p class="vs">दोन शब्द निवडले की इथे प्रश्न येतील.</p>'; return; }
+  const out = [];
+  for (let k = 0; k < 3; k++){
+    const [name, q] = DQ[(SR_Q + k * 5) % DQ.length];
+    const r = ws.slice((SR_Q + k) % ws.length).concat(ws.slice(0, (SR_Q + k) % ws.length));
+    const fill = q.replace(/«A»/g, `<b>${esc(r[0])}</b>`).replace(/«B»/g, `<b>${esc(r[1])}</b>`).replace(/«C»/g, `<b>${esc(r[2] || 'कुणी तिसऱ्या')}</b>`);
+    out.push(`<div class="srq"><small>${esc(name)}</small><p>${fill}</p></div>`);
+  }
+  $('srQs').innerHTML = out.join('');
+}
+function roll(){
+  const src = $('srSrc').value; SR.src = src;
+  const pool = s => {
+    if (s === 'vahi') return (VAHI.words || []).filter(w => !w.includes(' '));
+    if (s === 'kut') return allFams().flatMap(famWordsS);
+    const out = [];
+    for (let i = 0; i < WORDS.length; i++){
+      const x = WORDS[i]; if (!single(i) || !good(i)) continue;
+      if (s === 'thos' && !(FAMS[x[4]][1] === 'mat' && x[1] === 0)) continue;
+      if (s === 'mol' && !isMol(i)) continue;
+      if (s === 'kosh' && x[1] > 2) continue;
+      out.push(x[0]);
+    }
+    return out;
+  };
+  const srcs = src === 'mix' ? ['thos', 'kosh', 'mol', 'vahi', 'kut'] : [src];
+  const keep = SR.tray.filter(t => t.lock), have = new Set(keep.map(t => t.w)), fresh = [];
+  const cache = {};
+  for (let n = 0; keep.length + fresh.length < 4 && n < 60; n++){
+    const s = srcs[n % srcs.length], p = cache[s] || (cache[s] = pool(s)); if (!p.length) continue;
+    const w = p[Math.floor(Math.random() * p.length)]; if (!have.has(w)){ have.add(w); fresh.push({w, lock: false}); }
+  }
+  if (!fresh.length && !keep.length){ $('srTray').innerHTML = '<p class="note">इथे अजून शब्द नाहीत; दुसरी जागा निवडा.</p>'; return; }
+  SR.tray = keep.concat(fresh); SR_Q = Math.floor(Math.random() * DQ.length); srKeep(); trayView();
+}
+function check(){
+  const l1 = $('srM1').value.trim(), l2 = $('srM2').value.trim();
+  const a = meterOf(l1), b = meterOf(l2);
+  $('srMt1').innerHTML = l1 ? `<span>${a.m} मात्रा · ${a.n} अक्षरं</span><span class="srpat">${esc(a.pat)}</span>` : '';
+  $('srMt2').innerHTML = l2 ? `<span>${b.m} मात्रा · ${b.n} अक्षरं</span><span class="srpat">${esc(b.pat)}</span>` : '';
+  if (!l1 && !l2){ $('srChk').innerHTML = ''; return; }
+  const f = SR.mode === 'kut' ? famById(SR.fam) : null;
+  const cand = [...new Set([...SR.tray.map(t => t.w), ...(f ? famWordsS(f) : []), ...Object.keys(IMPLY)])];
+  const in1 = cand.filter(w => uses(l1, w)), in2 = cand.filter(w => uses(l2, w)), used = [...new Set([...in1, ...in2])];
+  const imgs = used.filter(w => !Object.keys(IMPLY).includes(w) || SR.tray.some(t => t.w === w) || (f && famWordsS(f).includes(w)));
+  const li = [];
+  const row = (ok, t) => li.push(`<li class="${ok === 1 ? 'ok' : ok === 0 ? 'warn' : 'info'}">${ok === 1 ? '✓' : ok === 0 ? '!' : '·'} ${t}</li>`);
+  row(imgs.length >= 2 ? 1 : 0, imgs.length ? `रूपकं: <b>${imgs.map(esc).join(', ')}</b>${imgs.length < 2 ? ' — किमान दोन हवीत' : ''}` : 'अजून एकही रूपक ओळींत आलेलं नाही; निवडलेले शब्द वापरा');
+  if (l1 && l2) row(in1.length && in2.length ? 1 : 2, in1.length && in2.length ? 'दोन्ही ओळींत रूपक: शेर जास्त अर्थवाही होतो' : 'रूपक एकाच ओळीत. दुसऱ्या ओळीतही एक आणलं तर शेर अधिक अर्थवाही होतो');
+  if (l1 && l2) row(a.m === b.m ? 1 : 0, a.m === b.m ? `दोन्ही ओळी ${a.m} मात्रांच्या` : `मात्रा: पहिली ${a.m}, दुसरी ${b.m} — ${Math.abs(a.m - b.m)} चा फरक`);
+  const both = l1 + ' ' + l2;
+  const extra = Object.entries(IMPLY).filter(([x, ks]) => uses(both, x) && ks.filter(k => uses(both, k)).length >= 2).map(([x]) => x);
+  if (extra.length) row(0, `<b>${extra.map(esc).join(', ')}</b>: बाकीचे शब्द हे आधीच सुचवतात. हा शब्द काढून ती जागा दुसऱ्या कशाला द्या; एक फालतू शब्दही शेर बिघडवतो`);
+  const fill = both.split(TOK).filter(t => FILL.has(t));
+  if (fill.length) row(0, `<b>${[...new Set(fill)].map(esc).join(', ')}</b>: भरतीचा शब्द वाटतो; खरंच हवा आहे का?`);
+  if (imgs.length){
+    const worn = imgs.filter(w => OLDW.has(w));
+    if (worn.length === imgs.length) row(0, 'सगळे शब्द जुन्या गटाच्या गाभ्यातले: असा शेर कुणाच्या तरी जुन्या शेराशी टकरेल. एक नवा नातेवाईक आणा');
+    else if (worn.length) row(1, `परंपरा (${worn.map(esc).join(', ')}) आणि नवेपण (${imgs.filter(w => !OLDW.has(w)).map(esc).join(', ')}) दोन्ही`);
+    else row(1, 'ताजे शब्द: जुन्या शेरांशी टक्कर होण्याची शक्यता कमी');
+  }
+  $('srChk').innerHTML = li.join('');
+}
+function pendView(){
+  const ks = Array.isArray(VAHI.khyal) ? VAHI.khyal : [];
+  $('srPendN').textContent = ks.length ? '· ' + ks.length : '';
+  $('srPend').innerHTML = ks.length ? ks.map((k, i) => `<div class="srpend"><p>${esc(k.t)}</p>${(k.ws || []).length ? `<small>${k.ws.map(esc).join(' · ')}</small>` : ''}<div class="vrow"><button class="chip" data-srback="${i}">परत घ्या</button><button class="chip" data-srdel="${i}">काढा</button></div></div>`).join('') : '<p class="vs">अटपटा वाटलेला ख़्याल टाकून देऊ नका; इथे ठेवा, पुढे कधी तरी जमतो.</p>';
+}
+async function aiAsk(kind){
+  const out = kind === 'kin' ? $('srKinOut') : $('srAI');
+  let p;
+  if (kind === 'kin'){
+    const f = famById(SR.fam), ws = famWordsS(f);
+    p = `I am a Marathi poet using Amir Khusrau's method: metaphors come in families (like nest, lightning, tree, cage, garden), and fresh couplets come from adding new members to a family and finding natural links between them. Family «${f.n}» has: ${ws.join(', ')}. Suggest 16 NEW concrete Marathi words (things, actions, sounds, also from today's city and technology) that belong to this family's world, avoiding the clichés already listed. Each with a 2-5 word Marathi gloss. Never write lines of poetry. Reply only JSON: {"words":[{"w":"","m":""}]}`;
+  } else {
+    const ws = SR.tray.map(t => t.w); if (ws.length < 2){ out.innerHTML = '<p class="note">आधी दोन शब्द निवडा.</p>'; return; }
+    p = `I am a Marathi poet using Amir Khusrau's method: take words from one family of metaphors (or unrelated words, as in his कह-मुकरनी), find a natural link between them, and that link becomes the idea (ख़्याल) of a couplet. Example: words चाक, माती, वारा, दिवा → idea: "while the potter is still shaping the clay lamp on the wheel, the winds have already come and sat near it" (the potter need not be named; the wheel and clay imply him). Words now: ${ws.join(', ')}. Give 6 different ideas, each one plain Marathi prose sentence (a small situation, paradox or reversal), and for each the word that can be left unsaid because the others imply it (or empty). Never write lines of poetry or couplets. Reply only JSON: {"ideas":[{"k":"","omit":""}]}`;
+  }
+  if (!SAMPLE){
+    out.innerHTML = `<p class="vs">यंत्राची किल्ली नाही (वही → ‘यंत्र’). तोपर्यंत प्रश्न कॉपी करून मोफत Claude किंवा ChatGPT मध्ये उघडा.</p><div class="vrow"><button class="chip" data-srext="claude">Claude मध्ये उघडा</button><button class="chip" data-srext="chatgpt">ChatGPT मध्ये उघडा</button></div>`;
+    SR_EXT = p.replace(/ Reply only JSON:[\s\S]*$/, ' Answer in Marathi, as a plain numbered list.'); return;
+  }
+  out.innerHTML = '<p class="vs">यंत्राला विचारत आहे…</p>';
+  try {
+    const d = await SAMPLE.json(p, {modelTier: 'default'});
+    if (kind === 'kin'){
+      const l = (d.words || []).filter(x => x && typeof x.w === 'string' && x.w.trim()).map(x => ({w: srW(x.w), m: String(x.m || '').slice(0, 60)}));
+      SR_SUG = [SR.fam, l, 'यंत्राकडून (+ ने कुटुंबात)']; famView();
+    } else {
+      const l = (d.ideas || []).filter(x => x && x.k);
+      out.innerHTML = l.length ? l.map(x => `<div class="srq ai"><p>${esc(x.k)}</p>${x.omit ? `<small>न लिहिता: ${esc(x.omit)}</small>` : ''}<div class="vrow"><button class="chip" data-srtake="${esc(x.k)}">ख़्याल म्हणून घ्या</button></div></div>`).join('') + '<p class="src">हे फक्त दुवे आहेत; ओळी तुमच्या.</p>' : '<p class="note">उत्तर आलं नाही.</p>';
+    }
+  } catch(e){ out.innerHTML = `<p class="note">${esc(errText(e))}</p>`; }
+}
+let SR_EXT = '';
+async function koshKin(){
+  $('srKinOut').innerHTML = '<p class="vs">कोशात शोधत आहे…</p>';
+  await ensureAll(); corpus();
+  const f = famById(SR.fam), fam = famWordsS(f).filter(w => !w.includes(' ')), have = new Set(fam);
+  /* a word belongs when its own meaning or example names two or more of the family */
+  const stem = w => w.replace(/[ंािीुूेैोौ]$/, ''), stems = [...new Set(fam.map(w => stem(w).length >= 3 ? stem(w) : w))];
+  const SX = [...new Set([...SUF, '्या', '्यात', '्याचा', '्याची', '्याचे', '्याच्या', '्याला', '्यावर', '्याने', '्यांचा', '्यांनी', '्यातून', 'ांत', 'ाळ'])].sort((a, b) => b.length - a.length);
+  const q = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp('(?:^|[\\s,.;:()।-])(' + [...new Set([...fam, ...stems])].map(q).sort((a, b) => b.length - a.length).join('|') + ')(?:' + SX.map(q).join('|') + ')?(?=$|[\\s,.;:()।-])', 'g');
+  const score = new Map();
+  for (let i = 0; i < WORDS.length; i++){
+    const t = (GL[i] || '') + ' ' + (EXS[i] || ''); if (t.length < 3) continue;
+    const x = WORDS[i][0]; if (have.has(x) || !single(i) || !good(i)) continue;
+    const hit = new Set(); for (const m of t.matchAll(rx)) hit.add(m[1]);
+    if (hit.size) score.set(x, Math.max(score.get(x) || 0, hit.size * 2 + (GL[i] && [...hit].some(h => GL[i].includes(h)) ? 1 : 0) + (isHand(i) ? 0.5 : 0)));
+  }
+  let l = [...score.entries()].filter(([, v]) => v >= 4).sort((a, b) => b[1] - a[1]);
+  if (l.length < 6) l = l.concat([...score.entries()].filter(([, v]) => v < 4 && v >= 2.5).sort((a, b) => b[1] - a[1]));
+  l = shuffle(l.slice(0, 60)).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([w]) => ({w, m: ''}));
+  SR_SUG = [SR.fam, l, 'कोशातून (+ ने कुटुंबात)']; famView();
+  $('srKinOut').innerHTML = l.length ? '' : '<p class="note">कोशात याच्याशी जुळणारे शब्द सापडले नाहीत; यंत्राला विचारा.</p>';
+}
+function srSave(){
+  const l1 = $('srM1').value.trim(), l2 = $('srM2').value.trim();
+  if (!l1 || !l2){ $('srMsg').textContent = 'आधी दोन्ही ओळी लिहा.'; return; }
+  const ws = SR.tray.map(t => t.w);
+  addToDraft(l1 + '\n' + l2 + (ws.length ? '\n— ' + ws.join(' · ') : ''));
+  SR.m1 = SR.m2 = SR.kh = ''; $('srM1').value = $('srM2').value = $('srKh').value = ''; srKeep(); check();
+  $('srMsg').textContent = 'शेर वहीच्या मसुद्यात गेला ✓ (Google Doc जोडलेलं असेल तर तिथेही जाईल).';
+}
+function srOpen(){
+  famsBar(); srMode(SR.mode); $('srSrc').value = SR.src || 'thos';
+  $('srKh').value = SR.kh || ''; $('srM1').value = SR.m1 || ''; $('srM2').value = SR.m2 || '';
+  trayView(); pendView(); $('srMsg').textContent = '';
+  if (SR.rollNow){ delete SR.rollNow; if (!SR.tray.some(t => t.lock)) roll(); }
+}
+
+document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('[data-srgo]'); if (g){ SR.mode = g.dataset.srgo; SR.rollNow = 1; } }, true);
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest || !t.closest('#p-sher')) return;
+  const hit = (sel, fn) => { const el = t.closest(sel); if (el){ e.stopImmediatePropagation(); e.preventDefault(); fn(el); return true; } return false; };
+  if (hit('[data-srm]', el => { srMode(el.dataset.srm); if (el.dataset.srm === 'kut') famView(); })) return;
+  if (hit('[data-srf]', el => {
+    if (el.dataset.srf === '+new'){ famsBar(); $('srFam').innerHTML = `<div class="srfam"><p class="vs">तुमचं स्वतःचं कुटुंब: एकाच जगातले शब्द (उदा. शाळा: फळा, खडू, घंटा, डबा, हजेरी).</p><input class="inp" id="srNewN" placeholder="कुटुंबाचं नाव" autocomplete="off" style="width:100%;box-sizing:border-box"><textarea id="srNewW" rows="3" placeholder="शब्द: स्वल्पविराम, ओळ, जागा कशानेही वेगळे"></textarea><div class="vrow"><button class="btn solid" id="srNewGo">कुटुंब बनवा</button></div></div>`; $('srNewN').focus(); return; }
+    SR.fam = el.dataset.srf; SR_SUG = []; srKeep(); famsBar(); famView();
+  })) return;
+  if (hit('[data-srk]', el => { const w = el.dataset.srk, a = kut().add[SR.fam] = kut().add[SR.fam] || []; if (!a.includes(w)) a.push(w); SR_SUG[1] = SR_SUG[1].filter(x => x.w !== w); scheduleSave('vahi'); famView(); })) return;
+  if (hit('[data-srp]', el => addTray(el.dataset.srp))) return;
+  if (hit('[data-srv]', el => { openPanel('assoc'); $('aq').value = el.dataset.srv; openWorld(el.dataset.srv, 'bimb'); })) return;
+  if (hit('[data-srl]', el => { const x = SR.tray[+el.dataset.srl]; if (x){ x.lock = !x.lock; srKeep(); trayView(); } })) return;
+  if (hit('[data-srx]', el => { SR.tray.splice(+el.dataset.srx, 1); srKeep(); trayView(); })) return;
+  if (hit('[data-srtake]', el => { $('srKh').value = el.dataset.srtake; SR.kh = el.dataset.srtake; srKeep(); remind(); $('srKh').scrollIntoView({block: 'center'}); })) return;
+  if (hit('[data-srext]', el => extOpen(el.dataset.srext, SR_EXT))) return;
+  if (hit('[data-srback]', el => { const k = VAHI.khyal[+el.dataset.srback]; if (!k) return; $('srKh').value = SR.kh = k.t; if ((k.ws || []).length) SR.tray = k.ws.map(w => ({w, lock: false})); srKeep(); trayView(); $('srKh').scrollIntoView({block: 'center'}); })) return;
+  if (hit('[data-srdel]', el => { VAHI.khyal.splice(+el.dataset.srdel, 1); scheduleSave('vahi'); pendView(); })) return;
+  const id = t.id;
+  const act = {
+    srRoll: roll,
+    srPanAdd: () => { const w = srW($('srPanIn').value); if (!w) return; SR_PAN.push(w); $('srPanIn').value = ''; $('srPanN').textContent = `${SR_PAN.length} शब्द जमले. फोन पुढच्याकडे द्या.`; $('srPanIn').focus(); },
+    srPanShow: () => { if (!SR_PAN.length){ $('srPanN').textContent = 'अजून एकही शब्द नाही.'; return; } SR.tray = SR_PAN.slice(0, 4).map(w => ({w, lock: false})); SR_PAN = []; $('srPanN').textContent = 'हे आले शब्द! आता यांना जोडणारा ख़्याल शोधा, खुसरोसारखा.'; SR_Q = DQ.findIndex(d => d[0] === 'खुसरो'); srKeep(); trayView(); },
+    srMoreQ: () => { SR_Q = (SR_Q + 1) % DQ.length; qView(); },
+    srAskAI: () => aiAsk('khyal'), srKinAI: () => aiAsk('kin'), srKosh: koshKin,
+    srAddWGo: () => { const w = srW($('srAddW').value); if (!w) return; const f = famById(SR.fam); if (f.own){ const o = kut().own.find(x => x.id === f.id); if (o && !o.ws.includes(w)) o.ws.push(w); } else { const a = kut().add[f.id] = kut().add[f.id] || []; if (!a.includes(w)) a.push(w); } scheduleSave('vahi'); famView(); },
+    srNewGo: () => { const n = ($('srNewN').value || '').trim().slice(0, 30), ws = [...new Set(($('srNewW').value || '').split(/[,،;\n]+|\s{2,}/).map(srW).filter(Boolean))].slice(0, 60); if (!n || !ws.length){ $('srNewN').placeholder = 'नाव आणि किमान एक शब्द हवा'; return; } const id = 'u' + Date.now().toString(36); kut().own.push({id, n, ws}); SR.fam = id; SR_SUG = []; scheduleSave('vahi'); srKeep(); famsBar(); famView(); },
+    srDelFam: () => { const b = $('srDelFam'); if (!b.dataset.sure){ b.dataset.sure = '1'; b.textContent = 'नक्की? पुन्हा दाबा'; return; } kut().own = kut().own.filter(x => x.id !== SR.fam); SR.fam = 'diva'; scheduleSave('vahi'); srKeep(); famsBar(); famView(); },
+    srKeep: () => { const k = $('srKh').value.trim(); if (!k){ $('srMsg').textContent = ''; return; } VAHI.khyal = Array.isArray(VAHI.khyal) ? VAHI.khyal : []; VAHI.khyal.unshift({t: k.slice(0, 600), ws: SR.tray.map(x => x.w), at: new Date().toISOString()}); VAHI.khyal = VAHI.khyal.slice(0, 300); $('srKh').value = SR.kh = ''; srKeep(); scheduleSave('vahi'); pendView(); $('srPendBox').open = true; },
+    srSave, srNew: () => { SR.m1 = SR.m2 = SR.kh = ''; SR.tray = SR.tray.filter(x => x.lock); $('srM1').value = $('srM2').value = $('srKh').value = ''; srKeep(); trayView(); $('srMsg').textContent = ''; },
+    srLay: () => { $('lText').value = [$('srM1').value, $('srM2').value].filter(s => s.trim()).join('\n'); openPanel('lay'); layView(); }
+  };
+  if (act[id]){ e.stopImmediatePropagation(); act[id](); }
+}, true);
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.closest || !el.closest('#p-sher')) return;
+  if (el.id === 'srM1' || el.id === 'srM2'){ SR[el.id === 'srM1' ? 'm1' : 'm2'] = el.value; srKeep(); check(); }
+  if (el.id === 'srKh'){ SR.kh = el.value; srKeep(); remind(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'srPanIn'){ e.preventDefault(); $('srPanAdd').click(); }
+  if (e.target.id === 'srAddW'){ e.preventDefault(); $('srAddWGo').click(); }
+  if (e.target.id === 'srM1'){ e.preventDefault(); $('srM2').focus(); }
+});
+const _open1 = openPanel;
+openPanel = function(name){ _open1(name); if (name === 'sher'){ srOpen(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } };
+window.BK_SHER = {fams: FAMS_S, uses, meterOf};
 }
 
 }
