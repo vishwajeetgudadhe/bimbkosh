@@ -1,0 +1,22 @@
+name: Build word neighbours (MahaFT)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  maha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy gdown
+      - run: python3 maha.py
+      - run: |
+          rm -f mahaft.vec
+          git config user.name "maha"
+          git config user.email "maha@users.noreply.github.com"
+          git add maha
+          git diff --cached --quiet || (git commit -m "Word neighbours from MahaFT" && git push)
