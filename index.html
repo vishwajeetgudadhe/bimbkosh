@@ -105,6 +105,7 @@ body[data-hub=kosh] .band.head :is(h1,.lead){display:none}body[data-hub=kosh] .b
 .srchk{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.srchk li{font-size:14.5px;line-height:1.45;padding:6px 10px;border-radius:10px;background:var(--lead)}
 .srchk li.ok{color:#1b6b52}.srchk li.warn{color:#8a4b08;background:color-mix(in srgb,#f0b35a 14%,transparent)}.srchk li.info{color:var(--muted)}
 .srremind{font-size:13px;color:var(--muted);margin:4px 2px}.srremind b{color:var(--acc);font-weight:600}
+.mhr{font-size:11px;padding:1px 7px;border-radius:9px;margin:0 3px;white-space:nowrap;background:var(--lead)}.mhr.worn{color:#8a4b08;background:color-mix(in srgb,#f0b35a 18%,transparent)}.mhr.fresh,.mhr.rare{color:#1b6b52;background:color-mix(in srgb,#1b6b52 12%,transparent)}.srt .mhr{flex-basis:auto}.srpairs:empty{display:none}.maha{margin:14px 0}.maha .chips{flex-wrap:wrap}
 .srpend{border-bottom:1px solid var(--line);padding:6px 0}.srpend p{margin:2px 0;font-size:16px}.srpend small{color:var(--muted)}
 </style></head><body>
 <title>बिंबकोश</title>
@@ -2602,6 +2603,55 @@ pickFrom = function(test, preferHand){
 }
 
 
+/* ============ MahaFT: neighbours, frequency and pair surprise from ~752M words of real Marathi writing ============
+   Files maha/<shard>.json, built on GitHub by maha.py (workflow “Build word neighbours”). Until they exist,
+   nothing here shows. Data: L3Cube MahaFT, CC BY-NC-SA 4.0. */
+const MH = {meta: undefined, sh: {}, c: new Map()};
+function mhMeta(){ return MH.meta !== undefined ? Promise.resolve(MH.meta) : (MH.metaP = MH.metaP || fetch('maha/meta.json').then(r => r.ok ? r.json() : null).catch(() => null).then(m => (MH.meta = m && m.v ? m : null))); }
+function mhShard(w){ const m = String(w).match(/^[ऄ-औॠॡॲ-ॷ]|^[क-हक़-य़ॸ-ॿ]़?/); const c = m ? m[0] : String(w)[0] || ''; return c.charCodeAt(0).toString(16) + (c.length > 1 ? 'n' : ''); }
+async function mhGet(w){
+  w = String(w || '').trim(); if (!w || w.includes(' ')) return null;
+  if (MH.c.has(w)) return MH.c.get(w);
+  const m = await mhMeta(); if (!m){ MH.c.set(w, null); return null; }
+  const look = async x => { const k = mhShard(x); if (!m.shards.includes(k)) return null; const d = await (MH.sh[k] = MH.sh[k] || fetch('maha/' + k + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); return d[x] || null; };
+  let e = await look(w);
+  if (!e) for (const v of (typeof variants === 'function' ? variants(w) : [])) if (v !== w && (e = await look(v))) break;
+  MH.c.set(w, e); return e;
+}
+const mhNow = w => MH.c.get(w);
+async function mhMany(ws){ await Promise.all([...new Set(ws)].map(mhGet)); }
+function mhRank(e){
+  if (!e) return null; const r = e.r;
+  if (!r) return {t: 'लेखनात जवळजवळ नाही', k: 'rare'};
+  if (r <= 3000) return {t: 'खूप वापरातला', k: 'worn'};
+  if (r <= 20000) return {t: 'रोजचा', k: 'common'};
+  if (r <= 80000) return {t: 'कमी वापरातला', k: 'fresh'};
+  return {t: 'दुर्मीळ', k: 'rare'};
+}
+function mhVec(e){ if (!e || !e.v) return null; if (e._v) return e._v; const b = atob(e.v), v = new Int8Array(b.length); for (let i = 0; i < b.length; i++) v[i] = b.charCodeAt(i) << 24 >> 24; return (e._v = v); }
+function mhSim(a, b){ const x = mhVec(a), y = mhVec(b); if (!x || !y) return null; let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * y[i]; return s / (127 * 127); }
+function mhPair(s){ return s == null ? null : s >= 0.5 ? {t: 'नेहमीची जोडी', k: 'worn'} : s >= 0.22 ? {t: 'जवळची जोडी', k: 'common'} : {t: 'अनपेक्षित जोडी', k: 'fresh'}; }
+
+/* the word world (बिंब lens): “neighbours in real Marathi writing” under the associations */
+{
+  const _ow = openWorld;
+  openWorld = async function(q, lens){
+    const r = await _ow.apply(this, arguments);
+    try {
+      let box = $('mahaOut');
+      if (!box){ box = document.createElement('div'); box.id = 'mahaOut'; box.className = 'maha'; const a = $('aOut'); a.parentNode.insertBefore(box, a.nextSibling); }
+      if (W.lens !== 'bimb'){ box.hidden = true; return r; }
+      const w = String(q || '').trim(), e = await mhGet(w);
+      if (W.q !== q) return r;
+      const rk = mhRank(e);
+      box.hidden = !e;
+      box.innerHTML = e ? `<h3 class="vh3">मराठी लेखनात याचे शेजारी</h3><p class="vs">७५ कोटी शब्दांच्या मराठी लेखनात «${esc(w)}» ज्या संदर्भांत येतो, तिथेच येणारे शब्द${rk ? ` · हा शब्द <span class="mhr ${rk.k}">${esc(rk.t)}</span>` : ''}.</p>${(e.n || []).length ? `<div class="chips mhn">${e.n.map(x => `<button class="vchip ww" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}<p class="src">आधार: L3Cube MahaFT (CC BY-NC-SA 4.0)</p>` : '';
+    } catch (err) {}
+    return r;
+  };
+}
+
+
 /* =================== शेर-शाळा: Amir Khusrau's method, brought up to date ===================
    Families of metaphors (old ones marked worn, new ones from today's life, and the poet's own),
    Khusrau's dice and the pass-the-phone पनघट, link questions, a held-back list of ideas,
@@ -2702,6 +2752,7 @@ function trayView(){
   $('srTray').innerHTML = SR.tray.length ? SR.tray.map((t, k) => `<span class="srt${t.lock ? ' lk' : ''}"><button class="srtw" data-srv="${esc(t.w)}">${esc(t.w)}</button><button class="srtl" data-srl="${k}" aria-label="${t.lock ? 'कुलूप काढा' : 'कुलूप लावा'}">${t.lock ? '🔒' : '🔓'}</button><button class="x" data-srx="${k}" aria-label="काढा">×</button><span class="tg" data-tg="${esc(t.w)}"></span></span>`).join('') : '<p class="vs">अजून काही नाही. वरून शब्दांवर टिचकी मारा, किंवा फासे टाका.</p>';
   glossFill($('srTray'));
   const ws = SR.tray.map(t => t.w), imp = Object.entries(IMPLY).filter(([x, ks]) => !ws.includes(x) && ks.filter(k => ws.includes(k)).length >= 2).map(([x]) => x);
+  mhMany(ws).then(() => { if (SR.tray.map(t => t.w).join('|') === ws.join('|')){ trayUse(); check(); } });
   $('srImply').innerHTML = imp.length ? `हे शब्द न लिहिताही पोचतील: <b>${imp.map(esc).join(', ')}</b>. त्यांना शेरात आणू नका; वाचक स्वतः तिथे पोचेल.` : '';
   if (SR.mode === 'kut') famView();
   remind();
@@ -2709,6 +2760,14 @@ function trayView(){
 }
 function remind(){
   $('srRemind').innerHTML = SR.tray.length ? 'शब्द: ' + SR.tray.map(t => `<b>${esc(t.w)}</b>`).join(' · ') + ($('srKh').value.trim() ? ' — ख़्याल: ' + esc($('srKh').value.trim().slice(0, 90)) : '') : '';
+}
+function trayUse(){
+  const ws = SR.tray.map(t => t.w);
+  document.querySelectorAll('#srTray .srt').forEach((el, k) => { const r = mhRank(mhNow(ws[k])); let b = el.querySelector('.mhr'); if (r){ if (!b){ b = document.createElement('span'); el.insertBefore(b, el.querySelector('.tg')); } b.className = 'mhr ' + r.k; b.textContent = r.t; } });
+  const prs = [];
+  for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++){ const p = mhPair(mhSim(mhNow(ws[i]), mhNow(ws[j]))); if (p) prs.push(`${esc(ws[i])}–${esc(ws[j])}: <span class="mhr ${p.k}">${p.t}</span>`); }
+  let box = $('srPairs'); if (!box){ box = document.createElement('p'); box.id = 'srPairs'; box.className = 'vs srpairs'; $('srImply').after(box); }
+  box.innerHTML = prs.length ? 'मराठी लेखनात या जोड्या: ' + prs.join(' · ') + '. अनपेक्षित जोडी जोडणारा सहज दुवा सापडला, तर शेर ताजा होतो.' : '';
 }
 function addTray(w){
   w = srW(w); if (!w) return;
@@ -2779,6 +2838,9 @@ function check(){
     if (worn.length === imgs.length) row(0, 'सगळे शब्द जुन्या गटाच्या गाभ्यातले: असा शेर कुणाच्या तरी जुन्या शेराशी टकरेल. एक नवा नातेवाईक आणा');
     else if (worn.length) row(1, `परंपरा (${worn.map(esc).join(', ')}) आणि नवेपण (${imgs.filter(w => !OLDW.has(w)).map(esc).join(', ')}) दोन्ही`);
     else row(1, 'ताजे शब्द: जुन्या शेरांशी टक्कर होण्याची शक्यता कमी');
+    const us = imgs.map(w => [w, mhRank(mhNow(w))]).filter(x => x[1]);
+    if (us.length){ const wn = us.filter(x => x[1].k === 'worn').length; row(wn === us.length ? 0 : 2, 'मराठी लेखनातला वापर: ' + us.map(([w, r]) => `${esc(w)} <span class="mhr ${r.k}">${esc(r.t)}</span>`).join(', ') + (wn === us.length ? ' — सगळे खूप वापरलेले; एक कमी वापरातला शब्द आणा' : '')); }
+    else mhMany(imgs).then(() => { if (imgs.some(w => mhNow(w))) check(); });
   }
   $('srChk').innerHTML = li.join('');
 }
@@ -2830,10 +2892,15 @@ async function koshKin(){
     const hit = new Set(); for (const m of t.matchAll(rx)) hit.add(m[1]);
     if (hit.size) score.set(x, Math.max(score.get(x) || 0, hit.size * 2 + (GL[i] && [...hit].some(h => GL[i].includes(h)) ? 1 : 0) + (isHand(i) ? 0.5 : 0)));
   }
+  /* neighbours in real Marathi writing (MahaFT), when built: a word several family members share comes first */
+  const near = new Map(); await mhMany(fam.slice(0, 40));
+  fam.slice(0, 40).forEach(w => { const e = mhNow(w); (e && e.n || []).forEach((x, k) => { if (!have.has(x)) near.set(x, (near.get(x) || 0) + 1 / (k + 3)); }); });
+  const nl = [...near.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([w]) => ({w, m: ''}));
   let l = [...score.entries()].filter(([, v]) => v >= 4).sort((a, b) => b[1] - a[1]);
   if (l.length < 6) l = l.concat([...score.entries()].filter(([, v]) => v < 4 && v >= 2.5).sort((a, b) => b[1] - a[1]));
   l = shuffle(l.slice(0, 60)).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([w]) => ({w, m: ''}));
-  SR_SUG = [SR.fam, l, 'कोशातून (+ ने कुटुंबात)']; famView();
+  const seen = new Set(nl.map(x => x.w)); l = nl.concat(l.filter(x => !seen.has(x.w))).slice(0, 30);
+  SR_SUG = [SR.fam, l, nl.length ? 'मराठी लेखनातून आणि कोशातून (+ ने कुटुंबात)' : 'कोशातून (+ ने कुटुंबात)']; famView();
   $('srKinOut').innerHTML = l.length ? '' : '<p class="note">कोशात याच्याशी जुळणारे शब्द सापडले नाहीत; यंत्राला विचारा.</p>';
 }
 function srSave(){
