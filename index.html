@@ -2162,7 +2162,9 @@ function molFmt(t, head){
   h = h.replace(/[ऀ-ॿ][ऀ-ॿ‌‍]*(?:\s[ऀ-ॿ][ऀ-ॿ‌‍]*)*/g, m => `<span class="md" data-w="${m}">${m}</span>`);
   return h;
 }
-const dsalLinks = q => `<a href="${dsalU(q, true)}" target="_blank" rel="noopener">मोल्सवर्थमध्ये (DSAL) शब्द ↗</a> · <a href="${dsalU(q, false)}" target="_blank" rel="noopener">संपूर्ण मजकुरात ↗</a>`;
+const dsalLinks = q => `<a href="${dsalU(q, true)}" target="_blank" rel="noopener">मोल्सवर्थमध्ये (DSAL) शब्द ↗</a> · <a href="${dsalU(q, false)}" target="_blank" rel="noopener">संपूर्ण मजकुरात ↗</a> · <a href="https://bruhadkosh.org/" target="_blank" rel="noopener" data-bruhad="${esc(q)}">बृहद्कोशात ↗</a>`;
+/* बृहद्कोश (Date-Karve, Vaze, Molesworth and more): its search has no link of its own, so the word is copied for pasting */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-bruhad]'); if (!a) return; try { navigator.clipboard.writeText(a.dataset.bruhad); } catch (x) {} const t = document.createElement('div'); t.textContent = '«' + a.dataset.bruhad + '» कॉपी झाला: बृहद्कोशाच्या शोधात चिकटवा'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:9999;font-size:15px'; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }, true);
 function dsalBox(q){ return `<div class="dsalbox"><p class="vs"><b>मोल्सवर्थचा मूळ कोश</b> (DSAL, शिकागो विद्यापीठ): ${dsalLinks(q)} · <button class="chip" data-dsal="${esc(q)}">इथेच आणून पाहा</button></p><div class="dsalout"></div></div>`; }
 /* the same reading of DSAL's pages that the GitHub job uses, for a live look-up from the app */
 function dsalParse(html){
