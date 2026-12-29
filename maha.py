@@ -2,7 +2,7 @@
 """Word neighbours and word frequency from L3Cube's MahaFT (fastText vectors trained on ~752M words of Marathi).
 
 For every word Bimbkosh knows (the कोश, Molesworth, the Marathi–English list and the शेर-शाळा families) this writes:
-  n : the 14 words used in the most similar contexts in real Marathi writing (inflected forms of the same word removed)
+  n : the 40 words used in the most similar contexts in real Marathi writing (inflected forms of the same word removed)
   r : the word's frequency rank in the corpus (1 = most common); absent when the corpus doesn't have it
   v : a 64-number fingerprint (PCA, int8, base64) so the app can tell an expected pair of words from a surprising one
 Output: maha/<shard>.json, sharded by first letter so the phone fetches only what it needs, and maha/meta.json.
@@ -16,7 +16,7 @@ import numpy as np
 VEC_ID = '1-2rCOsgxKgTigonta4FvA4WBWIaXVX73'      # MahaFT .vec on Google Drive (from the MarathiNLP README)
 OUT = 'maha'
 CAND = 120000          # neighbours are chosen among the 120k most frequent words
-KEEP_N, DIM = 14, 64
+KEEP_N, DIM = 40, 64   # 40 neighbours per word (was 14; 29 Dec 2026)
 DEV = re.compile(r'^[ऀ-ॿ]+$')
 SUF = sorted(['ाचा', 'ाची', 'ाचे', 'ाच्या', 'ाला', 'ात', 'ाने', 'ानं', 'ांनी', 'ांचा', 'ांची', 'ांचे', 'ांच्या', 'ांना', 'ांत', 'ावर', 'ांवर', 'ामध्ये', 'ांमध्ये', 'ातून', 'ांतून', 'ापासून', 'ाकडे', 'ाशी', 'ांशी', 'ासाठी', 'ांसाठी', 'ापर्यंत',
               'चा', 'ची', 'चे', 'च्या', 'ला', 'ना', 'त', 'ने', 'नी', 'वर', 'मध्ये', 'तून', 'पासून', 'कडे', 'शी', 'साठी', 'पर्यंत', 'ही', 'च',
@@ -110,7 +110,7 @@ def main():
     B = 512
     for s in range(0, len(found), B):
         qs = found[s:s + B]; S = V[[idx[w] for w in qs]] @ C.T
-        top = np.argpartition(-S, 80, axis=1)[:, :80]
+        top = np.argpartition(-S, 160, axis=1)[:, :160]   # room for 40 after inflected forms are dropped
         for k, w in enumerate(qs):
             order = top[k][np.argsort(-S[k, top[k]])]; nn = []
             for j in order:
