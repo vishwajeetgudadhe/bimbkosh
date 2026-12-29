@@ -1,2 +1,32 @@
-{"name": "बिंबकोश", "short_name": "बिंबकोश", "description": "मराठी कवीसाठी बिंबांचा कोश: कप्पे, शब्दविश्व, नाद, टक्कर, लय, बोली आणि वही.", "lang": "mr", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#c4301a",
- "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+  "name": "साहित्य OS",
+  "short_name": "साहित्य OS",
+  "description": "भेटींची वही: a Marathi writer's notebook of encounters with literature, with a library of veterans, works, lectures, reading trails and a year's plan.",
+  "lang": "mr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4eedf",
+  "theme_color": "#f4eedf",
+  "categories": [
+    "books",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
