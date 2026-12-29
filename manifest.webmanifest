@@ -1,21 +1,14 @@
 {
-  "name": "साहित्य OS",
-  "short_name": "साहित्य OS",
-  "description": "भेटींची वही: a Marathi writer's notebook of encounters with literature, with a library of veterans, works, lectures, reading trails and a year's plan.",
+  "name": "बिंबकोश",
+  "short_name": "बिंबकोश",
+  "description": "मराठी कवीसाठी बिंबांचा कोश: कप्पे, शब्दविश्व, नाद, टक्कर, लय, बोली आणि वही.",
   "lang": "mr",
-  "dir": "ltr",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f4eedf",
-  "theme_color": "#f4eedf",
-  "categories": [
-    "books",
-    "education",
-    "productivity"
-  ],
+  "background_color": "#161616",
+  "theme_color": "#161616",
   "icons": [
     {
       "src": "icon-512.png",
