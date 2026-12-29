@@ -113,7 +113,7 @@ body[data-hub=kosh] .band.head :is(h1,.lead){display:none}body[data-hub=kosh] .b
 .inp.kvn{width:94px;flex:1 1 80px}
 .kvd{margin:8px 0}.kvd>summary{cursor:pointer;color:var(--acc);font-weight:600;padding:4px 0}
 .kvtitle{width:100%;box-sizing:border-box;font-size:20px;font-weight:600;margin:6px 0}
-textarea.kvpoem,#p-shastra textarea,#p-thar textarea,#p-maun textarea,#p-sangh textarea,#p-bije textarea,#p-alank textarea,#p-sanved textarea,#bvNote{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.55;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea.kvpoem,#p-shastra textarea,#p-thar textarea,#p-maun textarea,#p-sangh textarea,#p-bije textarea,#p-alank textarea,#p-sanved textarea,#bvNote,#p-jod textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.55;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--s1);color:var(--ink)}
 textarea.kvpoem{font-family:'Tiro Devanagari Marathi',serif;font-size:19px;min-height:220px}
 .kvtabs{flex-wrap:wrap;margin:12px 0 6px}.kvlinks{flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 #psEd.kvempty #psTabs,#psEd.kvempty #psPane{display:none}
@@ -123,7 +123,7 @@ textarea.kvpoem{font-family:'Tiro Devanagari Marathi',serif;font-size:19px;min-h
 .kvsh-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.kvsh-h b{font-family:'Tiro Devanagari Marathi',serif;font-size:30px;color:var(--acc)}
 .kvsh-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .kvws{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.kvchip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg);overflow:hidden}
+.kvchip{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:var(--s1);overflow:hidden}
 .kvchip .kw{all:unset;cursor:pointer;padding:5px 4px 5px 12px;font-size:17px;font-family:'Tiro Devanagari Marathi',serif}
 .kvchip .ki{all:unset;cursor:pointer;padding:5px 9px 5px 5px;font-size:12px;color:var(--muted)}
 .kvchip.mo .kw::after{content:'मो';font-size:9.5px;vertical-align:super;margin-left:2px;color:var(--acc);opacity:.8}
@@ -175,6 +175,46 @@ textarea.kvpoem{font-family:'Tiro Devanagari Marathi',serif;font-size:19px;min-h
 .kvx{all:unset;cursor:pointer;color:var(--muted);padding:0 6px}
 .alrow{border-bottom:1px solid var(--line);padding:4px 0}.alrow p{margin:0;font-size:17px;line-height:1.55}.alrow small{color:var(--acc);font-size:12px}.alrow u{text-decoration-color:var(--acc);text-decoration-thickness:2px}
 .alrow mark{background:var(--accsoft);color:var(--acc)}
+/* the word page, जोडशब्द and अनेक आवाज (29 Dec 2026) */
+.wphead{margin:8px 0 4px}
+.wphead .wpm{margin:0 0 6px;font:500 15px/1.5 Mukta,sans-serif;color:var(--muted)}
+.wpb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wpb .mhr{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:600 12.5px/1.3 Mukta,sans-serif;border:0}
+button.mhr{cursor:pointer}
+.wpauto{margin-top:18px;padding-top:6px;border-top:1px solid var(--line)}
+.wpsec{margin:14px 0 4px}
+.wpsh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.wpsh b{font:600 16px/1.3 Mukta,sans-serif}
+.wpsh .wpmore{margin-left:auto}
+.wpline{margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wpk{font:600 12.5px/1.3 Mukta,sans-serif;color:var(--ink3);min-width:4.5em}
+.wpask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px;padding:10px 12px;border:1px dashed var(--line2);border-radius:16px}
+.jods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0}
+.jodc{padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.jodw{display:flex;align-items:center;gap:8px;font:400 26px/1.25 "Tiro Devanagari Marathi",serif;color:var(--ink);overflow-wrap:anywhere}
+.jodw .x{margin-left:auto}
+.jodalt{margin:4px 0 2px;font:500 13.5px/1.5 Mukta,sans-serif;color:var(--muted)}
+.jodalt span{font-family:"Tiro Devanagari Marathi",serif;color:var(--ink);font-size:15px}
+.jodn{margin:4px 0 6px;font:500 13px/1.5 Mukta,sans-serif;color:var(--ink3)}
+.aw{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.aw li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.aw li.on{border-color:var(--brass)}
+.aw li .ww{font:400 19px/1.3 "Tiro Devanagari Marathi",serif;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+.aw li small{font:500 13px/1.4 Mukta,sans-serif;color:var(--muted);flex:1 1 180px}
+.wpq{margin:0 0 14px;padding:14px;border:1px solid var(--line2);border-radius:20px;background:var(--s1)}
+.wpqh{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.wpqh b{font:400 28px/1.2 "Tiro Devanagari Marathi",serif}
+.wpqh .btn{margin-left:auto}
+.wpqn{margin:8px 0 0}
+.shq{display:block;margin:0 0 16px;padding:16px;border:1px solid var(--line2);border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,var(--s1) 0%,var(--s2) 70%)}
+.shql{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}
+.shql b{font:600 20px/1.2 "Baloo 2",Mukta,sans-serif}
+.shql span{font:500 13.5px/1.4 Mukta,sans-serif;color:var(--muted)}
+.srrh{margin:4px 0 8px}
+.srrh .chip{font-family:"Tiro Devanagari Marathi",serif}
+#thSrc{width:100%;box-sizing:border-box;font:400 17px/1.6 "Tiro Devanagari Marathi",serif;margin:6px 0}
+
+.wpq.slim{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px}.wpq.slim .btn{min-height:36px}.wpq.slim small{font-size:12px}
 </style></head><body>
 <title>बिंबकोश</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -185,8 +225,8 @@ textarea.kvpoem{font-family:'Tiro Devanagari Marathi',serif;font-size:19px;min-h
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="बिंबकोश">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#161616">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#edf1f4">
 <script>window.BK_PWA = 1;</script>
 <style>
 /* VOICE everyday tool for a working poet
@@ -524,29 +564,37 @@ h1{color:var(--ink)}
 /* the top bar already keeps clear of the iPhone status bar; the page itself need not as well (no double gap) */
 :root{padding-top:0!important}
 
-/* ================= Bimbkosh: charcoal and saffron (29 Dec 2026, chosen by you) =================
-   a slate and chalk, bold and plain: charcoal, off-white, saffron only for the main button and the active tab;
+/* ================= Bimbkosh: mist and saffron (29 Dec 2026, chosen by you; the charcoal was hard on the eyes) =================
+   cool light grey-blue paper, deep ink, saffron only for the main button and the active tab;
    soft rounded cards and pill buttons; bold rounded drawings; Baloo 2 for headings and words, Tiro kept for poems.
-   (Sahitya OS has its own look: ivory paper.) */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
-  --bg:#161616;--ink:#f2ede4;--muted:#bbb4a8;--ink3:#8f897f;--line:rgba(242,237,228,.12);--line2:rgba(242,237,228,.22);
-  --acc:#f0a030;--accsoft:rgba(240,160,48,.12);--lead:#1f1f1f;--leadink:#d8d2c6;--fill:#2e2e2e;--shade:rgba(0,0,0,.66);--ok:#a8d4b4;--blue:#f3bd6a;
-  --s1:#1f1f1f;--s2:#282828;--s3:#343434;--brass:#f0a030;--brass2:#f6b650;--brassink:#1a1205;
-  --sc-line:#f2ede4;--sc-dim:rgba(242,237,228,.42);--sc-fill:#262626;--sc-fill2:rgba(240,160,48,.32);--sc-glow:rgba(240,160,48,.07);
-  --head:"Baloo 2",Mukta,sans-serif}
+   (Sahitya OS has its own look: ivory paper and deep green.) */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+  --bg:#edf1f4;--ink:#1b2531;--muted:#485767;--ink3:#788695;--line:rgba(27,37,49,0.12);--line2:rgba(27,37,49,0.22);
+  --acc:#b45a16;--accsoft:rgba(180,90,22,0.1);--lead:#ffffff;--leadink:#485767;--fill:#d5dde5;--shade:rgba(27,37,49,0.28);--ok:#2d6a43;--blue:#1f5c94;
+  --s1:#ffffff;--s2:#e2e8ee;--s3:#d5dde5;--brass:#b45a16;--brass2:#c4661c;--brassink:#ffffff;
+  --sc-line:#1b2531;--sc-dim:rgba(27,37,49,0.38);--sc-fill:#e2e8ee;--sc-fill2:rgba(180,90,22,0.22);--sc-glow:rgba(180,90,22,0.06)}
 html,body{background:var(--bg)}
-::selection{background:rgba(240,160,48,.32)}
-.topbar{background:rgba(22,22,22,.92)}
-.tools{background:rgba(22,22,22,.95)}
-.hubnav{background:rgba(14,14,14,.96)}
-.tile.big{background:radial-gradient(120% 90% at 100% 0%,#2d2d2d 0%,#1d1d1d 60%)}
-.panel{background:#1a1a1a}
-.why{background:rgba(242,237,228,.05)}
-.ajhero{background:radial-gradient(120% 90% at 100% 0%,#2b2b2b 0%,#1e1e1e 55%,#181818 100%)}
-.ajart,.ajmood .scene{background:#1c1c1c}
-.mbar{background:#0f0f0f}
-.vxtoast{background:#f2ede4;color:#1a1205}
-.shimg{background:rgba(0,0,0,.88)}
+::selection{background:rgba(180,90,22,0.2)}
+.topbar{background:rgba(237,241,244,0.92)}
+.tools{background:rgba(237,241,244,0.92)}
+.hubnav{background:rgba(255,255,255,0.96)}
+.tile.big{background:radial-gradient(120% 90% at 100% 0%,#ffffff 0%,#e2e8ee 70%)}
+.panel{background:#f7f9fb}
+.why{background:rgba(27,37,49,0.045)}
+.ajhero{background:radial-gradient(120% 90% at 100% 0%,#ffffff 0%,#e2e8ee 60%,#d5dde5 100%)}
+.ajart,.ajmood .scene{background:#e2e8ee}
+.mbar{background:#ffffff}
+.vxtoast{background:#1b2531;color:#edf1f4}.vxtoast button{color:#edf1f4;border-color:rgba(237,241,244,0.35)}
+.shimg{background:rgba(0,0,0,.6)}
+.kc.c0 .ww{color:#a3402c}.kc.c1 .ww{color:#24598f}.kc.c2 .ww{color:#2d6a43}.kc.c3 .ww{color:#6b5e3b}.kc.c4 .ww{color:#9a5a07}.kc.c5 .ww{color:#1c6a64}.kc.c6 .ww{color:#a0522d}
+.srwarn,.srchk li.warn,.mhr.worn{color:#9a5a07;background:rgba(154,90,7,0.1)}
+.srchk li.ok,.mhr.fresh,.mhr.rare{color:#2d6a43;background:rgba(45,106,67,0.1)}
+.kvwarn{color:#9a5a07}
+.topbar{border-bottom:1px solid var(--line)}
+.hubnav{border-top:1px solid var(--line2);box-shadow:0 -6px 18px rgba(27,37,49,.05)}
+.tile,.card,.ajwc,.ajmood,.ajtool,.vpeek{box-shadow:0 1px 2px rgba(27,37,49,.05)}
+.btn.solid,.btn.pri,button.solid{color:#fff}
+.vxtoast{box-shadow:0 10px 30px rgba(27,37,49,.25)}
 /* headings and words in Baloo 2; poems and drafts stay in Tiro */
 h1,h2,h3,.hh,.topbar .bw,.tile b,.ajsec h2,.ajwh .w,.ajmood b,.ajtool b,.vpeekh b,.vxw,.vxbr b,.w,.vw,.big,.lens,.sl,.sep b,.mode .mt b,.vh h2,.vh3,.vxsug .syn,.ajchip{font-family:var(--head)!important;font-weight:600!important;letter-spacing:0}
 .hh h1,.hh{line-height:1.15}
@@ -559,6 +607,9 @@ textarea{border-radius:20px!important}
 /* bold, rounded lines */
 .bi{stroke-width:2.25}
 .scene .sc-l{stroke-width:2.4}.scene .sc-d{stroke-width:1.9}
+
+/* swipe back: a small arrow follows the thumb from the left edge (29 Dec 2026) */
+.swback{position:fixed;left:6px;top:50%;z-index:9999;width:42px;height:42px;margin-top:-21px;border-radius:50%;display:grid;place-items:center;background:var(--s1,#fff);color:var(--ink,#222);box-shadow:0 4px 16px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
 </style>
 
 <header class="topbar"><button class="brand" type="button" data-hubgo="aaj"><span class="bw">बिंबकोश</span><span class="bd">कवीची शब्दशाळा</span></button><div class="tools2"><button class="ib" type="button" data-hubgo="shabd" data-jump="q" aria-label="शब्द शोधा"><i data-ic="search"></i></button></div></header>
@@ -587,10 +638,10 @@ textarea{border-radius:20px!important}
     <p class="hl">एका शब्दातून जग उघडा, दूरच्या जगांना एकमेकांवर आदळा, नजरेला कॅमेरा बनवा.</p>
     <form class="hq" data-go="assoc"><input class="inp" placeholder="एक शब्द, उदा. उंबरा" autocomplete="off"><button class="btn solid">विश्व उघडा</button></form>
     <div class="tiles">
-      <button class="tile big" data-open="assoc"><b>शब्दविश्व</b><span>नऊ भिंगांतून एक शब्द: नाद, अर्थ, इंद्रियं, क्रिया, दूरचं जग, यंत्र</span></button>
+      <button class="tile big" data-open="assoc"><b>शब्दविश्व</b><span>एक शब्द, सगळं एकत्र: बिंब, चित्र देणारे शब्द, बिंबविश्व, संवेदना, जोडशब्द, अनेक आवाज</span></button>
       <button class="tile big" data-open="bvish"><b>बिंबविश्व</b><span>एक संकल्पना, नऊ जगं: उघड, मधले, धाडसी दुवे; फलक तुमचा</span></button>
       <button class="tile" data-open="sanved"><b>संवेदनाकोश</b><span>भावना न सांगता: शरीर, आवाज, स्पर्श</span></button>
-      <button class="tile" data-open="sangh"><b>प्रतिमांचा संघर्ष</b><span>ऊब–गारठा, घर–निर्वासन</span></button>
+      <button class="tile" data-open="jod"><b>जोडशब्द</b><span>घरगल्लीगाव, जवळदूरची: कारणासकट जोड</span></button><button class="tile" data-open="aawaj"><b>अनेक आवाज</b><span>मुबारक, सदिच्छा, सलाम, जयभीम</span></button>
       <button class="tile" data-open="sanyog"><b>शब्दसंयोग</b><span>नाम + क्रियापद + विशेषण: आढळलेले आणि अनपेक्षित</span></button>
       <button class="tile" data-open="takkar"><b>टक्कर</b><span>दोन-तीन-पाच जगं एकत्र</span></button>
       <button class="tile" data-open="dola"><b>कोलटकरी डोळा</b><span>जागा द्या, शॉट-लिस्ट घ्या</span></button>
@@ -606,6 +657,7 @@ textarea{border-radius:20px!important}
     <p class="kicker">बिंबकोश · शब्द</p>
     <h1 class="hh">शब्दझरा</h1>
     <p class="hl">दर काही सेकंदांनी एक कामाचा शब्द. आवडला तर ठेवा, अडला तर थांबा.</p>
+    <form class="shq" data-go="shodh"><label class="shql" for="shqIn"><b>काव्यात्मक शब्दशोध</b><span>अर्थ, मूळ, स्वभाव, शेवट, लांबी: सगळ्या अटी एकत्र</span></label><div class="vrow"><input class="inp" id="shqIn" placeholder="अर्थ किंवा भावना, उदा. गारठा, ओढ" autocomplete="off" style="flex:1 1 180px;width:auto"><button class="btn solid">शोधा</button></div></form>
     <button class="startz" data-open="zhara"><span><i data-ic="tri"></i></span> झरा सुरू करा</button>
     <div class="tiles">
       <button class="tile" data-open="shika"><b>शब्दसराव</b><span>रोज थोडे शब्द, लक्षात राहतील असे</span></button>
@@ -638,12 +690,10 @@ textarea{border-radius:20px!important}
   <div class="wrap">
     <p class="kicker">वही · कार्यशाळा</p>
     <h1 class="hh">कार्यशाळा</h1>
-    <p class="hl">कविता घडवण्याची जागा: ओळ-ओळ घासणे, अर्थाचे थर, मौन, अलंकार आणि बीजे. तुमचा शब्द शेवटचा; यंत्र कविता लिहीत नाही.</p>
+    <p class="hl">कविता घडवण्याची जागा: अर्थाचे थर, अलंकार आणि बीजे. तुमचा शब्द शेवटचा; यंत्र कविता लिहीत नाही.</p>
     <div class="tiles">
-      <button class="tile big" data-open="shastra"><b>कवितेची शस्त्रक्रिया</b><span>प्रत्येक बदल जपलेला, पर्यायी आणि नाकारलेल्या ओळी, दोन आवृत्त्यांची तुलना</span></button>
       <button class="tile" data-open="bije"><b>कवितेची बीजे</b><span>निरीक्षणं टिपा, बीज मिळवा</span></button>
-      <button class="tile" data-open="thar"><b>अर्थाचे थर</b><span>शब्दशः ते तात्त्विक</span></button>
-      <button class="tile" data-open="maun"><b>मौनाचे व्याकरण</b><span>विराम, थांबे, ओळ-तोड</span></button>
+      <button class="tile big" data-open="thar"><b>अर्थाचे थर</b><span>लेखकाने भाषा कशी हाताळली? तुमचा मजकूर Claude किंवा ChatGPT मध्ये, नव्या प्रश्नावलीसह</span></button>
       <button class="tile" data-open="alank"><b>अलंकार प्रयोगशाळा</b><span>अलंकार साधनासारखे</span></button>
     </div>
   </div>
@@ -773,7 +823,7 @@ textarea{border-radius:20px!important}
 
 <aside class="panel wide" id="p-assoc" hidden aria-label="जुळणारे शब्द">
   <div class="vh"><h2>शब्दविश्व</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">एक शब्द, नऊ भिंगं: बिंब, नाद, अर्थ, इंद्रियं, क्रिया, दूरचं जग, झिजलेलं, तुमची वही आणि यंत्र. कोणत्याही शब्दावर टिचकी मारली की त्याचं विश्व उघडतं; + ने वहीत.</p>
+  <p class="vs">एक शब्द, सगळं एकत्र: बिंब, चित्र देणारे शब्द, अर्थ, नाद, इंद्रियं, क्रिया, दूरचं जग, जोडशब्द, अनेक आवाज, बिंबविश्व आणि संवेदना. कोणत्याही शब्दावर टिचकी मारली की त्याचं विश्व उघडतं; + ने वहीत.</p>
   <div class="vrow"><input class="inp" id="aq" type="search" placeholder="शब्द किंवा शब्दसमूह" autocomplete="off" style="flex:1 1 220px;width:auto"><button class="btn solid" id="aGo">शोधा</button></div>
   <div class="chips lensbar" id="wLens"></div><div id="wMol"></div><div class="vrow" id="aTopics"></div><div id="wOut" hidden></div>
   <div id="aOut"></div><div id="aMol"></div>
@@ -871,7 +921,7 @@ textarea{border-radius:20px!important}
   <h3 class="vh3"><span class="srn">२</span> दुवा शोधा</h3>
   <p class="vs">या शब्दांमध्ये नैसर्गिक नातं कुठे आहे? खालचे प्रश्न फक्त दिशा देतात; उत्तर तुमचं.</p>
   <div id="srQs"></div>
-  <div class="vrow"><button class="chip" id="srMoreQ">आणखी प्रश्न</button><button class="chip" id="srAskAI">यंत्राकडून ख़्याल सुचवा</button></div>
+  <div class="vrow"><button class="chip" id="srMoreQ">आणखी प्रश्न</button><button class="chip" id="srAskAI">Claude / ChatGPT कडून ख़्याल</button></div>
   <div id="srAI"></div>
 
   <h3 class="vh3"><span class="srn">३</span> ख़्याल</h3>
@@ -954,22 +1004,6 @@ textarea{border-radius:20px!important}
   <div id="sySaved"></div>
 </aside>
 
-<aside class="panel wide" id="p-shastra" hidden aria-label="कवितेची शस्त्रक्रिया">
-  <div class="vh"><h2>कवितेची शस्त्रक्रिया</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">ओळ-ओळ घासून पाहण्याची जागा. प्रत्येक बदल आपोआप जपला जातो; जुनी आवृत्ती कधीही परत आणता येते. पर्यायी ओळी, नाकारलेल्या ओळी आणि दोन आवृत्त्यांची तुलना. यंत्र तुमची कविता कधीच बदलत नाही.</p>
-  <div class="vrow"><select class="sel" id="psSel" aria-label="कविता" style="flex:1 1 200px"></select><button class="btn" id="psNew">+ नवी कविता</button></div>
-  <div id="psEd">
-    <input class="inp kvtitle" id="psT" placeholder="शीर्षक" autocomplete="off">
-    <textarea id="psText" class="kvpoem" rows="10" placeholder="कविता इथे लिहा" spellcheck="false"></textarea>
-    <div class="vrow"><button class="btn solid" id="psSave">आवृत्ती जतन करा</button><span class="vs" id="psMsg"></span></div>
-    <details class="kvd"><summary>टीप / बीज</summary><textarea id="psNote" rows="2" placeholder="ही कविता कुठून आली, काय शोधते आहे"></textarea></details>
-    <div class="chips kvtabs" id="psTabs"><button class="chip" data-pst="lines" aria-pressed="true">ओळी</button><button class="chip" data-pst="vers" aria-pressed="false">आवृत्त्या</button><button class="chip" data-pst="cmp" aria-pressed="false">तुलना</button><button class="chip" data-pst="rej" aria-pressed="false">नाकारलेल्या</button></div>
-    <div id="psPane"></div>
-    <div class="vrow kvlinks"><button class="chip" data-kvopen="thar">अर्थाचे थर</button><button class="chip" data-kvopen="maun">मौनाचे व्याकरण</button><button class="chip" data-kvopen="alank">अलंकार तपासा</button><button class="chip" id="psFromDraft">वहीतला मसुदा इथे आणा</button><button class="chip" id="psTrash">कचरापेटीत टाका</button></div>
-  </div>
-  <details class="kvd" id="psBin"><summary>कचरापेटी</summary><div id="psBinOut"></div></details>
-</aside>
-
 <aside class="panel wide" id="p-sanved" hidden aria-label="संवेदनाकोश">
   <div class="vh"><h2>संवेदनाकोश</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">अक्षरक्रमाने नव्हे, अनुभवाने. भावनेचं नाव न घेता ती शरीरातून, वस्तूंतून, आवाजातून दाखवण्यासाठी.</p>
@@ -999,36 +1033,15 @@ textarea{border-radius:20px!important}
 
 <aside class="panel wide" id="p-thar" hidden aria-label="अर्थाचे थर">
   <div class="vh"><h2>अर्थाचे थर</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">एकाच कवितेची शब्दशः, प्रतीकात्मक, राजकीय-सामाजिक आणि तात्त्विक वाचनं. ओळीवर टिचकी मारून त्या ओळीपुरती टीप. यंत्राचं वाचन ऐच्छिक; निर्णय तुमचा.</p>
-  <div class="vrow"><select class="sel" id="thSel" aria-label="कविता" style="flex:1 1 200px"></select></div>
+  <p class="vs">मुख्य प्रश्न: लेखकाने भाषा कशी हाताळली आहे? शब्द कसे निवडले, कुठे ठेवले, जोडले, वाकवले, पुन्हा आणले किंवा मुद्दाम राखून ठेवले. कविता, कडवं, तुकडा किंवा गद्य उतारा द्या; तुमची प्रश्नावली आणि मजकूर Claude किंवा ChatGPT मध्ये उघडतो. ओळीवर टिचकी मारून तुमची टीप, आणि थरांच्या टिपा इथेच.</p>
+  <textarea id="thSrc" rows="5" placeholder="मजकूर इथे चिकटवा, मूळ ओळी आणि मोकळ्या जागांसकट"></textarea>
+  <div class="vrow"><button class="btn solid" id="thClaude">Claude मध्ये वाचन</button><button class="btn" id="thGpt">ChatGPT मध्ये वाचन</button><button class="chip" id="thTake">हा मजकूर इथे जपा</button></div>
+  <p class="vs" id="thMsg">प्रश्नावली आणि मजकूर कॉपीही होतो; तिथे आपोआप भरला नाही तर फक्त चिकटवा.</p>
+  <div class="vrow"><select class="sel" id="thSel" aria-label="जपलेला मजकूर" style="flex:1 1 200px"></select></div>
   <div id="thPoem" class="kvpoemview"></div>
   <div id="thLine"></div>
   <div id="thLayers"></div>
   <div class="vrow"><input class="inp" id="thNewL" placeholder="नवा थर, उदा. आत्मचरित्रात्मक" style="flex:1 1 160px;width:auto"><button class="chip" id="thAddL">थर जोडा</button></div>
-</aside>
-
-<aside class="panel wide" id="p-maun" hidden aria-label="मौनाचे व्याकरण">
-  <div class="vh"><h2>मौनाचे व्याकरण</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">विरामचिन्हं, थांबे, रिकामी जागा आणि ओळ कुठे तुटते यांचे प्रयोग. दोन शब्दांमधल्या खुणेवर टिचकी मारली की ती बदलते: काहीच नाही → ओळ → कडवं → थांबा → — → … → , .</p>
-  <div class="vrow"><select class="sel" id="mnSel" aria-label="कविता" style="flex:1 1 200px"></select><button class="chip" id="mnPaste">दुसरा मजकूर</button></div>
-  <textarea id="mnSrc" rows="3" hidden placeholder="मजकूर इथे"></textarea>
-  <div id="mnEd" class="kvgaps"></div>
-  <div class="vrow"><button class="chip" id="mnSay">थांब्यांसह ऐका</button><button class="chip" id="mnReset">मूळ रूप</button><button class="btn solid" id="mnKeep">कवितेची नवी आवृत्ती म्हणून ठेवा</button></div>
-  <p class="vs" id="mnMsg"></p>
-  <div id="mnPrev"></div>
-  <h3 class="vh3">याच मजकुराची वेगळी रूपं</h3>
-  <div id="mnVar"></div>
-</aside>
-
-<aside class="panel wide" id="p-sangh" hidden aria-label="प्रतिमांचा संघर्ष">
-  <div class="vh"><h2>प्रतिमांचा संघर्ष</h2><button class="btn" data-close>बंद करा</button></div>
-  <p class="vs">विरोधी प्रतिमा एकमेकांवर घासल्या की ठिणगी. दोन टोकं निवडा; प्रत्येक टोकाचे शब्द आणि मधली, दोघांना जोडणारी जागा येईल.</p>
-  <div class="chips" id="sgPairs"></div>
-  <div class="vrow"><input class="inp" id="sgA" placeholder="एक टोक, उदा. ऊब" style="flex:1 1 110px;width:auto"><span class="vs">–</span><input class="inp" id="sgB" placeholder="दुसरं, उदा. गारठा" style="flex:1 1 110px;width:auto"><button class="btn solid" id="sgGo">घासा</button></div>
-  <div id="sgOut"></div>
-  <textarea id="sgLine" rows="2" placeholder="दोन्ही प्रतिमा एका ओळीत किंवा दोन ओळींत"></textarea>
-  <div class="vrow"><button class="btn" id="sgSave">जतन करा</button><span class="vs" id="sgMsg"></span></div>
-  <div id="sgSaved"></div>
 </aside>
 
 <aside class="panel wide" id="p-bije" hidden aria-label="कवितेची बीजे">
@@ -1044,6 +1057,22 @@ textarea{border-radius:20px!important}
 </aside>
 
 <div class="kvsheet" id="kvSheet" hidden role="dialog" aria-label="शब्द"><div class="kvsh-in"><div class="kvsh-h"><b id="kvShW"></b><button class="btn" id="kvShX" aria-label="बंद करा">✕</button></div><div id="kvShBody"></div><div class="kvsh-acts" id="kvShActs"></div></div></div>
+
+<aside class="panel wide" id="p-jod" hidden aria-label="जोडशब्द">
+  <div class="vh"><h2>जोडशब्द</h2><button class="btn" data-close>बंद करा</button></div>
+  <p class="vs">दोन-तीन शब्द जोडले की ते एका श्वासात येतात. पण प्रत्येक जोडाचं कारण वेगळं: वाढतं वर्तुळ (घरगल्लीगाव), विरोध एका शब्दात (जवळदूरची), नादाची भर (अर्भाटअफाट), दोन शब्दसंग्रह (दुआप्रार्थनेतून). एक शब्द लिहा, किंवा जोडायचे दोन-तीन शब्द.</p>
+  <div class="vrow"><input class="inp" id="jdQ" type="search" placeholder="उदा. घर, किंवा ‘घर गल्ली गाव’" autocomplete="off" style="flex:1 1 200px;width:auto"><button class="btn solid" id="jdGo">जोड पाहा</button></div>
+  <p class="vs">विरोधी जोड्या:</p><div class="chips kvsense" id="jdPairs"></div>
+  <div id="jdOut"></div>
+  <div id="jdSaved"></div>
+</aside>
+
+<aside class="panel wide" id="p-aawaj" hidden aria-label="अनेक आवाज">
+  <div class="vh"><h2>अनेक आवाज</h2><button class="btn" data-close>बंद करा</button></div>
+  <p class="vs">एकच गोष्ट वेगवेगळे लोक वेगवेगळ्या शब्दांत म्हणतात. ‘सर्वांनी शुभेच्छा दिल्या’ असं सांगण्याऐवजी ‘मुबारकां शुभेच्छा सदिच्छा सलाम जयभीम!’ लिहिलं, की गर्दीचं वर्णन न होता गर्दी ऐकू येते. प्रत्येक शब्दासोबत: कोण म्हणतो, कोणत्या प्रसंगी.</p>
+  <div class="vrow"><input class="inp" id="awQ" type="search" placeholder="उदा. शुभेच्छा, आई, घर, प्रार्थना" autocomplete="off" style="flex:1 1 200px;width:auto"><button class="btn solid" id="awGo">आवाज पाहा</button></div>
+  <div id="awOut"></div>
+</aside>
 <aside class="panel wide" id="p-shika" hidden aria-label="शब्दसराव">
   <div class="vh"><h2>शब्दसराव</h2><button class="btn" data-close>बंद करा</button></div>
   <div class="stats" id="shStats"></div>
@@ -2429,7 +2458,7 @@ document.addEventListener('input', e => {
 });
 $('aGo').addEventListener('click', e => { e.stopImmediatePropagation(); openWorld($('aq').value, W.lens); }, true);
 $('aq').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopImmediatePropagation(); openWorld($('aq').value, W.lens); } }, true);
-$('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}"${(k === 0 && v === 'dev') || (k === 1 && v === 'vastu') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('');
+$('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('');
 $('bR').innerHTML = REGIONS.map(r => `<option>${r}</option>`).join('');
 function keyView(){ const k = LS.get(GEMK); $('kState').textContent = k ? `मोफत Gemini किल्ली जतन आहे (…${k.slice(-4)}).` : 'किल्ली नाही — तरीही Claude / ChatGPT दुवे चालतात.'; }
 keyView(); lensBar();
@@ -2674,7 +2703,7 @@ function appendMol(d){
 }
 function worldOptions(){
   $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
-  $('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}"${(k === 0 && v === 'dev') || (k === 1 && v === 'vastu') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`).join('');
+  $('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('');
 }
 function figsUpdate(){
   const f = document.querySelectorAll('#figs .fig'); if (f.length < 4) return;
@@ -3317,7 +3346,7 @@ function famView(){
   if (mine.length) h += `<div class="srrow"><small>तुम्ही जोडलेले</small><div class="srws">${mine.map(w => chip(w, 'mine')).join('')}</div></div>`;
   if (SR_SUG.length && SR_SUG[0] === f.id) h += `<div class="srrow"><small>${esc(SR_SUG[2])}</small><div class="srws">${SR_SUG[1].map(x => `<span class="srsug">${chip(x.w, 'sug')}${x.m ? `<small class="gl">${esc(x.m)}</small>` : ''}<button class="x" data-srk="${esc(x.w)}" aria-label="कुटुंबात ठेवा" title="कुटुंबात ठेवा">+</button></span>`).join('')}</div></div>`;
   h += `<div class="vrow"><input class="inp" id="srAddW" placeholder="या कुटुंबात तुमचा शब्द" autocomplete="off" style="flex:1 1 140px;width:auto"><button class="chip" id="srAddWGo">जोडा</button></div>`;
-  h += `<div class="vrow"><button class="chip" id="srKosh">कोशातून आणखी नातेवाईक</button><button class="chip" id="srKinAI">यंत्राकडून नातेवाईक</button>${f.own ? `<button class="chip" id="srDelFam">हे कुटुंब काढा</button>` : ''}</div><div id="srKinOut"></div></div>`;
+  h += `<div class="vrow"><button class="chip" id="srKosh">कोशातून आणखी नातेवाईक</button><button class="chip" id="srKinAI">Claude / ChatGPT कडून नातेवाईक</button>${f.own ? `<button class="chip" id="srDelFam">हे कुटुंब काढा</button>` : ''}</div><div id="srKinOut"></div></div>`;
   $('srFam').innerHTML = h;
 }
 function trayView(){
@@ -3440,7 +3469,7 @@ async function aiAsk(kind){
     const d = await SAMPLE.json(p, {modelTier: 'default'});
     if (kind === 'kin'){
       const l = (d.words || []).filter(x => x && typeof x.w === 'string' && x.w.trim()).map(x => ({w: srW(x.w), m: String(x.m || '').slice(0, 60)}));
-      SR_SUG = [SR.fam, l, 'यंत्राकडून (+ ने कुटुंबात)']; famView();
+      SR_SUG = [SR.fam, l, 'Claude / Gemini कडून (+ ने कुटुंबात)']; famView();
     } else {
       const l = (d.ideas || []).filter(x => x && x.k);
       out.innerHTML = l.length ? l.map(x => `<div class="srq ai"><p>${esc(x.k)}</p>${x.omit ? `<small>न लिहिता: ${esc(x.omit)}</small>` : ''}<div class="vrow"><button class="chip" data-srtake="${esc(x.k)}">ख़्याल म्हणून घ्या</button></div></div>`).join('') + '<p class="src">हे फक्त दुवे आहेत; ओळी तुमच्या.</p>' : '<p class="note">उत्तर आलं नाही.</p>';
@@ -4395,12 +4424,12 @@ const TH = {id: '', line: -1};
 const thOf = id => K.thar[id] = K.thar[id] || {layers: {}, order: TH0.slice(), lines: [], up: ''};
 function thView(){
   poemOptions($('thSel'), TH.id); const p = poemById(TH.id) || livePoems()[0]; TH.id = p ? p.id : '';
-  if (!p){ $('thPoem').innerHTML = '<p class="vs">आधी ‘कवितेची शस्त्रक्रिया’मध्ये कविता लिहा किंवा आणा.</p>'; $('thLayers').innerHTML = ''; $('thLine').innerHTML = ''; return; }
+  if (!p){ $('thPoem').innerHTML = '<p class="vs">वर मजकूर चिकटवा आणि ‘हा मजकूर इथे जपा’ दाबा; मग ओळींवर टिपा आणि थर.</p>'; $('thLayers').innerHTML = ''; $('thLine').innerHTML = ''; return; }
   const T = thOf(p.id);
   $('thPoem').innerHTML = p.text.split('\n').map((l, k) => l.trim() ? `<button class="thl${TH.line === k ? ' on' : ''}${T.lines.some(x => x.line === l) ? ' has' : ''}" data-thl="${k}">${esc(l)}</button>` : '<div class="thgap"></div>').join('');
   const L = p.text.split('\n')[TH.line];
   $('thLine').innerHTML = L !== undefined && L.trim() ? `<div class="kvboard"><b>${esc(L)}</b>${T.lines.filter(x => x.line === L).map(x => `<p class="vs"><small>${esc(x.layer)}</small> ${esc(x.note)}</p>`).join('')}<div class="vrow"><select class="sel" id="thLL">${T.order.map(n => `<option>${esc(n)}</option>`).join('')}</select><input class="inp" id="thLN" placeholder="या ओळीवर टीप" style="flex:1 1 160px;width:auto"><button class="chip" id="thLAdd">जोडा</button></div></div>` : '';
-  $('thLayers').innerHTML = T.order.map(n => `<div class="thlay"><div class="bvh"><b>${esc(n)}</b><button class="chip" data-thai="${esc(n)}">यंत्राचं वाचन</button></div><textarea data-thlay="${esc(n)}" rows="3" placeholder="${esc(n)} वाचन">${esc(T.layers[n] || '')}</textarea>${T.lines.filter(x => x.layer === n).map(x => `<p class="vs">«${esc(x.line.slice(0, 50))}» — ${esc(x.note)}</p>`).join('')}<div class="thai" data-thaibox="${esc(n)}"></div></div>`).join('');
+  $('thLayers').innerHTML = T.order.map(n => `<div class="thlay"><div class="bvh"><b>${esc(n)}</b></div><textarea data-thlay="${esc(n)}" rows="3" placeholder="${esc(n)} वाचन">${esc(T.layers[n] || '')}</textarea>${T.lines.filter(x => x.layer === n).map(x => `<p class="vs">«${esc(x.line.slice(0, 50))}» — ${esc(x.note)}</p>`).join('')}<div class="thai" data-thaibox="${esc(n)}"></div></div>`).join('');
 }
 function thDoc(id){ const p = poemById(id), T = K.thar[id]; if (!p || !T) return; T.up = kvNow(); kvSave(); kvDoc({id: 'kv_thar_' + id, sec: 'अर्थाचे थर', title: p.t || (p.text.split('\n').find(Boolean) || '').slice(0, 60), lines: T.order.filter(n => (T.layers[n] || '').trim()).map(n => n + ': ' + T.layers[n]).concat(T.lines.map(x => `«${x.line}» (${x.layer}): ${x.note}`), ['अर्थाचे थर'])}, true); }
 document.addEventListener('click', e => {
@@ -4664,10 +4693,10 @@ function seedKeep(){
 }
 const seedText = s => [...s.obs, s.w].filter(Boolean).join(' + ') + (s.q ? '\n' + s.q : '') + (s.note ? '\n' + s.note : '');
 function bjView(){
-  $('bjSeeds').innerHTML = K.seeds.length ? K.seeds.slice(0, 100).map(s => `<div class="psalt"><span>${esc(seedText(s)).replace(/\n/g, '<br>')}</span><small>${kvDay(s.at)}</small><button class="chip" data-bjpoem="${esc(s.id)}">कविता सुरू करा</button></div>`).join('') : '<p class="vs">अजून नाही.</p>';
+  $('bjSeeds').innerHTML = K.seeds.length ? K.seeds.slice(0, 100).map(s => `<div class="psalt"><span>${esc(seedText(s)).replace(/\n/g, '<br>')}</span><small>${kvDay(s.at)}</small><button class="chip" data-bjpoem="${esc(s.id)}">मसुद्यात सुरू करा</button></div>`).join('') : '<p class="vs">अजून नाही.</p>';
   $('bjObs').innerHTML = K.obs.length ? K.obs.slice(0, 300).map(o => `<p class="kvline"><small>${esc(OBST[o.tag] || '')} · ${kvDay(o.at)}${o.used ? ' · बीजात ' + o.used : ''}</small> ${esc(o.t)} <button class="kvx" data-bjdel="${esc(o.id)}" aria-label="काढा">×</button></p>`).join('') : '<p class="vs">अजून निरीक्षणं नाहीत.</p>';
 }
-function seedPoem(s){ const p = poemNew('', 'बीज: ' + (s.obs[0] || '').slice(0, 30), seedText(s)); PS.id = p.id; LS.set('bk.ps', p.id); openPanel('shastra'); }
+function seedPoem(s){ addToDraft('बीज: ' + seedText(s)); openPanel('vahi'); setTimeout(() => { const d = $('draft'); if (d){ d.scrollIntoView({block: 'center'}); d.focus(); } }, 150); }
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest || !t.closest('#p-bije')) return;
   if (t.id === 'bjAdd'){ const v = $('bjT').value.trim(); if (!v){ $('bjMsg').textContent = 'आधी लिहा.'; return; } obsAdd(v, chipVal('bjtag') || 'paha'); $('bjT').value = ''; $('bjMsg').textContent = 'टिपलं. आतापर्यंत ' + K.obs.length; bjView(); return; }
@@ -4710,7 +4739,7 @@ function alView(){
     chetan: `<div class="vrow">${inp('alA', 'निर्जीव नाम, उदा. खिडकी, जिना, घड्याळ')}<button class="btn solid" data-algo="chetan">माणसाच्या क्रिया</button></div>`,
     anupras: `<div class="vrow">${inp('alA', 'व्यंजन, उदा. ख, झ, स')}<button class="btn solid" data-algo="anupras">त्या नादाचे शब्द</button></div>`,
     shlesh: `<div class="vrow">${inp('alA', 'शब्द, उदा. वार, कळ, हार')}<button class="btn solid" data-algo="shlesh">याचे अर्थ</button><button class="chip" data-algo="shleshR">दोन अर्थांचे शब्द दाखवा</button></div>`,
-    virodh: `<p class="vs">विरोधी जोड्या: ${PAIRS.slice(0, 14).map(p => `<button class="chip" data-alput="${esc(p.replace('|', ' – '))}">${esc(p.replace('|', '–'))}</button>`).join(' ')}</p><button class="chip" data-open="sangh">प्रतिमांचा संघर्ष उघडा</button>`,
+    virodh: `<p class="vs">विरोधी जोड्या: ${PAIRS.slice(0, 14).map(p => `<button class="chip" data-alput="${esc(p.replace('|', ' – '))}">${esc(p.replace('|', '–'))}</button>`).join(' ')}</p><button class="chip" data-open="jod">जोडशब्द: विरोध एका शब्दात</button>`,
     vyatirek: `<div class="vrow">${inp('alA', 'उपमेय, उदा. तिचं हसू')}<button class="btn solid" data-algo="upma">उपमान सुचवा</button></div><p class="vs">चौकट: <button class="chip" data-alput="…पेक्षाही">…पेक्षाही …</button> <button class="chip" data-alput="… हरलं">… पुढे … हरलं</button></p>`,
     ati: `<div class="vrow"><button class="btn solid" data-algo="ati">प्रमाणाचे शब्द</button></div>`,
     anyokti: `<div class="vrow"><button class="btn solid" data-algo="anyokti">एक वस्तू, एक प्रसंग</button></div>`,
@@ -4881,6 +4910,511 @@ function kvDocAll(){
 }
 document.addEventListener('click', e => { if (e.target && e.target.id === 'gdGo') setTimeout(() => { if (GDOK()) kvDocAll(); }, 500); });
 
+/* =================== the word page (29 Dec 2026, from your notes) ===================
+   Searching a word opens one page: its world (शब्दविश्व) with बिंबविश्व and संवेदना already run for it, words that give it a
+   picture (खूप → सुकाळ), joined words (घरगल्लीगाव, जवळदूरची, अर्भाटअफाट, दुआप्रार्थना) and its many voices
+   (मुबारक / शुभेच्छा / सदिच्छा / सलाम / जयभीम). Ask Claude or ChatGPT at the end of every lens.
+   The word lists below were written for this app; they suggest, the poet decides. */
+
+/* ---------- words that give a flat word a picture: a few fields each ---------- */
+const PICT = [
+  ['खूप फार भरपूर पुष्कळ बरेच अतिशय अनेक अपार अमाप विपुल कितीतरी पुष्कळसे', [
+    ['ऋतू आणि शेत', 'सुकाळ, सुगी, बहर, बरकत, सुबत्ता, रास, कणगी'],
+    ['पाणी', 'पूर, महापूर, भरती, उधाण, लोंढा, ओघ, वर्षाव, ओसंडणं, तुडुंब'],
+    ['गर्दी', 'रेलचेल, मांदियाळी, जत्रा, झुंबड, थवा, दाटी, वर्दळ, गजबज'],
+    ['भरणं', 'गच्च, खचाखच, ओतप्रोत, भरभरून, उदंड, लयलूट, ओंजळभर']]],
+  ['थोडं थोडा थोडी थोडे कमी जरा जरासं किंचित अल्प', [
+    ['पाणी', 'थेंब, शिंतोडा, पाझर, झिरप, ओलावा'],
+    ['दाणा', 'कण, दाणा, चिमूटभर, घास, कणभर, तीळभर'],
+    ['उजेड', 'कवडसा, ठिणगी, तिरीप, किरण'],
+    ['काळ', 'क्षण, पळ, निमिष, घटका']]],
+  ['मोठा मोठं मोठी मोठे प्रचंड विशाल अवाढव्य भव्य', [
+    ['निसर्ग', 'डोंगर, आभाळ, सागर, वटवृक्ष, कडा'],
+    ['बांधकाम', 'बुरूज, घुमट, तट, कळस, गोपुर'],
+    ['जीव', 'हत्ती, देवमासा']]],
+  ['लहान छोटा छोटं छोटी छोटे चिमुकला इवला इवलासा', [
+    ['बीज', 'कण, दाणा, अंकुर, कळी, कोंब'],
+    ['खुणा', 'ठिपका, टिंब, तीळ'],
+    ['जीव', 'मुंगी, काजवा, चिमणी, फुलपाखरू']]],
+  ['सुंदर छान देखणं देखणा देखणी सुरेख मनोहर', [
+    ['फूल', 'बहर, पाकळी, मोगरा, प्राजक्त, कळी'],
+    ['उजेड', 'झळाळी, लकाकी, तेज, चांदणं, सोनेरी'],
+    ['पाणी', 'नितळ, झरा, दवबिंदू']]],
+  ['दुःख दु:ख वेदना उदासी उदास खिन्न शोक', [
+    ['शरीर', 'सल, कळ, ठसठस, घाव, व्रण, गाठ, हुंदका'],
+    ['आभाळ', 'मळभ, कुंद, ढगाळ, शिशिर'],
+    ['घर', 'विझलेली चूल, बंद दार, रिकामं अंगण, धूळ'],
+    ['पाणी', 'ओहोटी, आटलेली विहीर, कोरडी नदी']]],
+  ['आनंद सुख हर्ष खुशी', [
+    ['ऋतू', 'वसंत, बहर, पालवी, सुगी, पहिला पाऊस'],
+    ['उजेड', 'पहाट, कोवळं ऊन, चांदणं'],
+    ['आवाज', 'किलबिल, खळखळ, गलका, किणकिण']]],
+  ['राग संताप क्रोध चीड', [
+    ['आग', 'ठिणगी, धग, वणवा, निखारा, उकळी'],
+    ['आभाळ', 'वादळ, गडगडाट, वीज, झंझावात'],
+    ['शरीर', 'धुमसणं, फणफणणं, तापणं']]],
+  ['भीती भय धास्ती', [
+    ['अंधार', 'काळोख, सावली, अमावस्या'],
+    ['आवाज', 'चाहूल, करकर, शुकशुकाट, कडकडाट'],
+    ['थंडी', 'शहारा, गारठा, काटा, कापरं']]],
+  ['प्रेम माया ओढ जिव्हाळा प्रीती प्रीत स्नेह', [
+    ['ऊब', 'ऊब, गोधडी, पदर, शाल'],
+    ['घर', 'चूल, अंगण, समई, पणती, उंबरठा'],
+    ['पाणी', 'पाझर, झरा, ओल, ओलावा']]],
+  ['एकटा एकटी एकटं एकटे एकटेपणा एकाकी एकांत', [
+    ['जागा', 'ओस गाव, ओसाड माळ, सुनं घर, रिकामा फलाट'],
+    ['आवाज', 'शुकशुकाट, पोकळी, टिकटिक'],
+    ['रात्र', 'मध्यरात्र, निर्जन रस्ता, विझलेला दिवा']]],
+  ['आठवण स्मृती याद', [
+    ['वस्तू', 'पेटी, जुनी वही, वाळलेलं फूल, गंजलेली चावी'],
+    ['वास', 'कापूर, उदबत्ती, ओली माती'],
+    ['खुणा', 'व्रण, ठसा, पाऊलखुणा, घडी']]],
+  ['थकवा थकलेला थकलेली शीण', [
+    ['शरीर', 'ओझं, मरगळ, जडपणा, गळाठा'],
+    ['निसर्ग', 'सुकलेलं पान, कोमेजणं, मावळती']]],
+  ['शांत शांतता स्तब्ध निवांत', [
+    ['पाणी', 'डोह, तळं, निवळ, संथ'],
+    ['काळ', 'पहाट, दुपार, सांजवेळ'],
+    ['आवाज', 'नीरव, कुजबुज, सळसळ']]],
+  ['गोंधळ गडबड गोंगाट', [
+    ['आवाज', 'कोलाहल, कलकलाट, गजबजाट, गलका'],
+    ['जागा', 'जत्रा, बाजार, चौक']]],
+  ['जुना जुनं जुनी जुने', [
+    ['काळाच्या खुणा', 'जीर्ण, जुनाट, गंज, वाळवी, पोपडे, शेवाळ, खपली'],
+    ['वस्तू', 'पेटी, वाडा, चिरा']]],
+  ['नवा नवं नवी नवे ताजा ताजं', [
+    ['उगवणं', 'पालवी, कोंब, अंकुर, कोवळीक'],
+    ['सुरुवात', 'पहाट, कोरा कागद, पहिला पाऊस']]],
+  ['वेग वेगाने लवकर पटकन झटपट', [
+    ['निसर्ग', 'वीज, लोंढा, वावटळ'],
+    ['हालचाल', 'सुसाट, बाण, झेप']]],
+  ['हळू हळूहळू सावकाश', [
+    ['पाणी', 'झिरपणं, ठिबक, पाझर'],
+    ['हालचाल', 'रेंगाळणं, रांगणं, गोगलगाय']]],
+  ['उजेड प्रकाश', [['प्रकाश', 'कवडसा, तिरीप, किरण, लख्ख, झळाळी, उजाडणं']]],
+  ['अंधार काळोख', [['रात्र', 'मिट्ट, अमावस्या, गडद, काजळी']]],
+  ['आशा उमेद', [['उगवणं', 'अंकुर, पालवी, कोंब'], ['उजेड', 'पहाट, कवडसा, पणती']]],
+  ['मरण मृत्यू', [['निसर्ग', 'पानगळ, मावळती, विझणं'], ['घर', 'रिकामी खुर्ची, विझलेली समई']]],
+  ['गरिबी दारिद्र्य', [['घर', 'गळकं छप्पर, फाटकी गोधडी, रिकामी कणगी'], ['शेत', 'दुष्काळ, कोरडी विहीर']]]
+].map(([k, f]) => ({keys: k.split(' '), f}));
+/* ---------- joined words: four kinds of logic ---------- */
+const SCALES = [
+  ['जागा', 'खोली, घर, अंगण, गल्ली, वस्ती, गाव, शहर, देश, जग'],
+  ['माणसं', 'मी, घर, कुटुंब, गाव, समाज, जग'],
+  ['काळ', 'क्षण, दिवस, ऋतू, वर्ष, जन्म, युग'],
+  ['पाणी', 'थेंब, ओहोळ, ओढा, नदी, समुद्र'],
+  ['झाड', 'बी, अंकुर, रोप, झाड, वन'],
+  ['शरीर', 'बोट, तळहात, हात, खांदा, अंग'],
+  ['आवाज', 'कुजबुज, बोलणं, हाक, आरोळी, गर्जना'],
+  ['उजेड', 'ठिणगी, पणती, दिवा, ऊन, सूर्य'],
+  ['उंबऱ्यापासून', 'उंबरा, ओसरी, अंगण, वेस'],
+  ['वाट', 'पायवाट, वाट, रस्ता, महामार्ग']
+].map(([n, l]) => [n, l.split(', ')]);
+const OPP = [...new Set(['जवळ|दूर', 'ऊन|सावली', 'दिवस|रात्र', 'जुनं|नवं', 'आत|बाहेर', 'हसू|आसू', 'जन्म|मरण', 'ये|जा', 'चढ|उतार', 'सुख|दुःख', 'उजेड|अंधार', 'भरती|ओहोटी', 'थंड|गरम', 'गोड|कडू', 'लहान|मोठं', 'आपला|परका', 'देणं|घेणं', 'उगवणं|मावळणं', 'गर्दी|एकांत', 'घर|प्रवास'].concat(typeof PAIRS !== 'undefined' && Array.isArray(PAIRS) ? PAIRS : []))].map(p => p.split('|'));
+const VOC2 = 'दुआ|प्रार्थना इश्क़|प्रेम ख़्वाब|स्वप्न दिल|मन दर्द|वेदना ग़म|दुःख ख़ुशी|आनंद याद|आठवण सफ़र|प्रवास इंतज़ार|प्रतीक्षा आसमान|आभाळ ज़मीन|धरती रोशनी|उजेड दुनिया|जग दोस्त|मित्र शुक्रिया|आभार मुबारक|शुभेच्छा ख़ुदा|देव इबादत|उपासना आईना|आरसा शायर|कवी नूर|तेज सलाम|नमस्कार मोहब्बत|माया बहार|वसंत दरिया|नदी रात|रजनी'.split(' ').map(p => p.split('|'));
+/* ---------- many voices: one thing said in different vocabularies, and who says it ---------- */
+const VOICES = [
+  ['अभिवादन आणि शुभेच्छा', [['शुभेच्छा', 'सर्वसाधारण; लेखी आणि बोलण्यात'], ['सदिच्छा', 'थोडं औपचारिक, मनापासूनचं'], ['मुबारक / मुबारकां', 'उर्दूतून; ईद, लग्न, यश; पंजाबीतही ‘मुबारकां’'], ['सलाम', 'उर्दू-अरबीतून; आदराचं अभिवादन'], ['आदाब', 'उर्दू शिष्टाचारातलं अभिवादन'], ['जयभीम', 'आंबेडकरी चळवळीतलं अभिवादन; डॉ. बाबासाहेब आंबेडकरांचं नाव, ओळख आणि बांधिलकी'], ['राम राम', 'गावाकडचं, रोजचं अभिवादन'], ['जय हरी', 'वारकरी अभिवादन'], ['नमस्कार', 'औपचारिक, सगळीकडे चालणारं'], ['जय महाराष्ट्र', 'प्रादेशिक-राजकीय अभिवादन'], ['सत श्री अकाल', 'शीख अभिवादन']]],
+  ['आभार', [['धन्यवाद', 'औपचारिक'], ['आभार', 'लेखी, भाषणांत'], ['शुक्रिया', 'उर्दू'], ['मेहेरबानी', 'उर्दू-फारसी; जुनी शिष्टता'], ['थँक्यू', 'शहरी बोलणं'], ['उपकार', 'ऋण मानणं; जड शब्द']]],
+  ['प्रार्थना', [['प्रार्थना', 'संस्कृत'], ['दुआ', 'उर्दू-अरबी'], ['इबादत', 'उर्दू; उपासना'], ['अरदास', 'शीख प्रार्थना'], ['विनवणी', 'आर्त विनंती, घरगुती'], ['मागणं', 'देवाकडे मागणं; बोलीत'], ['नवस', 'गावाकडची श्रद्धा; अट घालून मागणं'], ['आराधना', 'भक्तिभाव']]],
+  ['देव', [['देव', 'सर्वसाधारण'], ['ईश्वर / परमेश्वर', 'संस्कृत, औपचारिक'], ['विठ्ठल / पांडुरंग', 'वारकरी'], ['अल्ला / ख़ुदा', 'मुस्लिम'], ['प्रभू', 'ख्रिस्ती आणि भक्ती परंपरेत'], ['वाहेगुरू', 'शीख'], ['देवबाप्पा', 'लहान मुलांचं, घरगुती']]],
+  ['प्रेम', [['प्रेम', 'सर्वसाधारण'], ['माया', 'आईची, घरातली'], ['जिव्हाळा', 'स्नेह'], ['प्रीत', 'गाण्यांतली, जुनी'], ['इश्क़', 'उर्दू; उत्कट'], ['मोहब्बत', 'उर्दू; कोमल'], ['लव्ह', 'शहरी बोलणं'], ['ओढ', 'आतुरता']]],
+  ['मित्र', [['मित्र', 'सर्वसाधारण'], ['दोस्त', 'उर्दू; बोलण्यात रुळलेला'], ['सवंगडी', 'बालपणीचा, गावाकडचा'], ['सखा / सखी', 'काव्यात्म, जुने'], ['यार', 'बोलणं, जवळीक'], ['भिडू', 'खेळातला; मुंबईची बोली'], ['जिवलग', 'अगदी जवळचा']]],
+  ['आई', [['आई', 'सर्वसाधारण'], ['माय', 'गावाकडे, कष्टकरी घरांत'], ['माता', 'संस्कृत; पूज्यभाव'], ['माऊली', 'वारकरी; ज्ञानेश्वरांना आणि आईला'], ['अम्मी', 'उर्दू'], ['मम्मी / मॉम', 'शहरी'], ['आय / आऊ', 'बोलीत']]],
+  ['घर', [['घर', 'सर्वसाधारण'], ['सदन', 'औपचारिक'], ['वाडा', 'मोठं, जुनं, गावाकडचं'], ['खोपटं / झोपडी', 'गरिबाचं'], ['मकान', 'उर्दू-हिंदी; इमारत म्हणून'], ['बंगला', 'सुखवस्तू'], ['फ्लॅट', 'शहरी']]],
+  ['आकाश', [['आकाश', 'सर्वसाधारण'], ['आभाळ', 'देशी मराठी, रोजचं'], ['नभ', 'काव्यात्म'], ['गगन', 'संस्कृत'], ['आसमान', 'उर्दू'], ['अंबर', 'काव्यात्म']]],
+  ['पाणी', [['पाणी', 'सर्वसाधारण'], ['जल', 'संस्कृत'], ['नीर', 'काव्यात्म'], ['उदक', 'धार्मिक विधीत'], ['आब', 'फारसी; ‘आबदार’मध्ये']]],
+  ['दुःख', [['दुःख', 'सर्वसाधारण'], ['ग़म', 'उर्दू'], ['वेदना', 'संस्कृत'], ['सल', 'मनात खुपणारं'], ['दर्द', 'उर्दू'], ['यातना', 'तीव्र'], ['कष्ट', 'श्रमाचं']]],
+  ['स्वप्न', [['स्वप्न', 'सर्वसाधारण'], ['ख़्वाब', 'उर्दू'], ['सपान', 'गावाकडची बोली'], ['ड्रीम', 'शहरी'], ['मनोरथ', 'संस्कृत; इच्छा']]],
+  ['आठवण', [['आठवण', 'सर्वसाधारण'], ['याद', 'उर्दू'], ['स्मृती', 'संस्कृत'], ['सय', 'गावाकडची, काव्यात्म: ‘सय येणे’'], ['हुरहूर', 'आठवणीतली अस्वस्थता']]],
+  ['निरोप', [['निरोप', 'सर्वसाधारण'], ['अलविदा', 'उर्दू'], ['ख़ुदा हाफ़िज़', 'उर्दू'], ['येतो', 'मराठी रीत: ‘जातो’ न म्हणता'], ['बाय / टाटा', 'शहरी'], ['राम राम', 'गावाकडचं']]],
+  ['रात्र', [['रात्र', 'सर्वसाधारण'], ['रजनी', 'संस्कृत, काव्य'], ['निशा', 'काव्य'], ['रात', 'उर्दू-हिंदी'], ['शब', 'फारसी']]],
+  ['प्रवास', [['प्रवास', 'सर्वसाधारण'], ['सफ़र', 'उर्दू'], ['वारी', 'वारकरी; पंढरपूरची'], ['यात्रा', 'तीर्थाची'], ['भटकंती', 'मोकळी'], ['मुसाफ़िरी', 'उर्दू']]],
+  ['मृत्यू', [['मृत्यू / मरण', 'सर्वसाधारण'], ['निधन', 'औपचारिक'], ['देवाघरी जाणे', 'घरगुती, सौम्य'], ['वैकुंठवास', 'वारकरी'], ['इंतकाल', 'उर्दू']]],
+  ['अन्न', [['अन्न', 'सर्वसाधारण'], ['भाकरी', 'रोजची, गावाकडची'], ['रोटी', 'हिंदी-उर्दू'], ['जेवण', 'घरातलं'], ['खाना', 'उर्दू-हिंदी'], ['प्रसाद', 'देवाचं']]]
+].map(([t, items]) => ({t, items, keys: new Set(items.flatMap(x => x[0].split(' / ')).concat([t]))}));
+
+/* ---------- small helpers ---------- */
+const wpT = q => lastTok(String(q || '').trim());
+const wpVars = t => [t, ...variants(t)];
+const wpChips = ws => `<div class="vwords">${ws.map(vchip).join('')}</div>`;
+const wpSec = (t, body, lens, note) => body ? `<section class="wpsec"><div class="wpsh"><b>${esc(t)}</b>${note ? `<small class="gn">${esc(note)}</small>` : ''}${lens ? `<button class="chip wpmore" data-lens="${lens}">सगळे →</button>` : ''}</div>${body}</section>` : '';
+function wpPict(t){ const vs = new Set(wpVars(t)); return PICT.find(p => p.keys.some(k => vs.has(k))) || null; }
+function wpVoices(t){ const vs = wpVars(t); return VOICES.filter(g => vs.some(v => g.keys.has(v))); }
+/* "instead of खूप, one precise word": dictionary words whose whole meaning is a short phrase with the word in it
+   (जीर्ण: खूप जुना; महानगर: खूप मोठे शहर); grouped by that phrase. An index is built once, so a search stays quick. */
+const PREC = {n: -1, gl: null, m: null};
+const precToks = g => g.split(/[;,।(]/)[0].trim().split(/\s+/).filter(Boolean);
+function precIndex(){
+  if (PREC.m && PREC.gl === GL && PREC.n === WORDS.length) return PREC.m;
+  const m = new Map();
+  for (let i = 0; i < WORDS.length; i++){
+    const g0 = GL[i]; if (!g0) continue;
+    const toks = precToks(g0); if (toks.length < 2 || toks.length > 5) continue;
+    for (let k = 0; k < toks.length - 1; k++){ let a = m.get(toks[k]); if (!a) m.set(toks[k], a = []); a.push(i); }
+  }
+  PREC.m = m; PREC.gl = GL; PREC.n = WORDS.length; return m;
+}
+function wpPrecise(t){
+  if (!GL) return [];
+  const vs = new Set(wpVars(t)), groups = new Map(), m = precIndex(), seen = new Set();
+  for (const v of vs) for (const i of m.get(v) || []){
+    if (seen.has(i) || !single(i)) continue; seen.add(i);
+    if (vs.has(WORDS[i][0])) continue;
+    const toks = precToks(GL[i]), k = toks.findIndex(x => vs.has(x)); if (k < 0 || k === toks.length - 1) continue;
+    const phrase = toks.slice(k, Math.min(toks.length, k + 4)).join(' ');
+    if (!groups.has(phrase)) groups.set(phrase, []);
+    groups.get(phrase).push(i);
+  }
+  return [...groups.entries()].map(([k, l]) => [k, rankIdx(l, 10)]).sort((a, b) => b[1].length - a[1].length || a[0].length - b[0].length).slice(0, 10);
+}
+/* ask Claude or ChatGPT: at the end of every lens, with a question that fits it */
+const WPASK = {
+  chitra: q => `मी मराठी कवी आहे. ‘${q}’ हा शब्द सपाट वाटतो. उदाहरण: ‘खूप शुभेच्छा’ऐवजी ‘शुभेच्छांचा सुकाळ’ म्हटलं की संख्या एका ऋतूसारखी, भरभराटीसारखी दिसते. तसे ‘${q}’ला चित्र देणारे २०-२५ मराठी शब्द सुचवा: ऋतू, पाणी, शेत, घर, शरीर, गर्दी अशा ठोस क्षेत्रांतून, क्षेत्रवार. प्रत्येकासोबत २-५ शब्दांचा अर्थ आणि एक छोटी वाक्यजोड. माझ्यासाठी कविता लिहू नका.`,
+  jod: q => `मी मराठी कवी आहे. ‘${q}’ भोवती जोडशब्द हवे आहेत, कारणासकट: (१) वाढतं वर्तुळ, उदा. घरगल्लीगाव; (२) विरोध एका शब्दात, उदा. जवळदूरची; (३) नादाची भर, उदा. अर्भाटअफाट; (४) दोन शब्दसंग्रह एकत्र, उदा. दुआप्रार्थनेतून. प्रत्येक प्रकारात ४-६ जोडशब्द द्या, आणि प्रत्येकाचा परिणाम एका ओळीत सांगा: सुटे लिहिले तर काय हरवतं, क्रम उलटला तर काय बदलतं.`,
+  aawaj: q => `मी मराठी कवी आहे. ‘${q}’ ही गोष्ट वेगवेगळे लोक वेगवेगळ्या शब्दांत कशी म्हणतात? संस्कृत-तत्सम, देशी मराठी, उर्दू-फारसी, हिंदी, इंग्रजीतून आलेले, बोलीतले आणि विशिष्ट समाज-परंपरांतले शब्द द्या. प्रत्येकासोबत: कोण वापरतं, कोणत्या प्रसंगी, आणि तो शब्द कोणती ओळख किंवा नातं सोबत आणतो. शब्द खरे आणि रूढ असावेत; खात्री नसेल तर सांगा.`,
+  door: q => `For a Marathi poet working in the line of Arun Kolatkar: take the Marathi word «${q}» and give 12 surprising but connectable bridges to distant worlds (science, law, money, medicine, machines, sport, astronomy, bureaucracy, cooking, religion, the city). Prefer bridges of meaning and use over bridges of sound. For each give the distant Marathi word and, in one short Marathi line, the hidden link a poet could use. Never write lines of poetry. Answer in Marathi.`,
+  nad: q => `Marathi word: «${q}». A Marathi poet wants rhymes and near-rhymes from Hindi and Urdu (in Devanagari) for this word's ending sound. Give real, common words only, each with a 2-4 word Marathi meaning, as a plain list. Leave out anything you are unsure exists.`,
+  arth: q => `मराठी शब्द: «${q}». त्याचे सगळे अर्थ, अर्थछटा, समानार्थी आणि जवळचे पण वेगळे शब्द द्या; प्रत्येकाचा वापर एका छोट्या वाक्यात. बोलीतले पर्यायही द्या.`,
+  indriya: q => `मराठी शब्द: «${q}». हा शब्द पाच इंद्रियांतून कसा जाणवेल? दृष्टी, आवाज, स्पर्श, गंध-चव, हालचाल: प्रत्येकासाठी ५-६ ठोस मराठी शब्द किंवा छोटे शब्दसमूह द्या. कविता लिहू नका.`,
+  kriya: q => `मराठी शब्द: «${q}». हा शब्द कर्ता म्हणून काय काय करू शकतो, आणि त्याच्यावर काय होतं? नेहमीची आणि अनपेक्षित, अशी २०-२५ मराठी क्रियापदं द्या, प्रत्येकासोबत एक छोटी जोड (उदा. ‘पाऊस गुंतवतो’).`,
+  bimb: q => `मराठी शब्द: «${q}». या शब्दाभोवती मराठी कवितेत वापरता येतील अशी ठोस बिंबं (वस्तू, जागा, ऋतू, आवाज, स्पर्श, माणसं, काम) द्या: २५-३० शब्द, गटवार. झिजलेले शब्द टाळा. कविता लिहू नका.`,
+  bvish: q => `मराठी संकल्पना: «${q}». नऊ जगांतून तिच्याशी जोडता येतील असे शब्द द्या: वस्तू, निसर्ग, शरीर, शहरी जीवन, ध्वनी, स्पर्श, स्मृती, काळ, सामाजिक वास्तव. प्रत्येक जगात ३ उघड आणि ३ धाडसी दुवे, प्रत्येकासोबत एका ओळीत धागा.`,
+  sanved: q => `मराठी शब्द किंवा भावना: «${q}». तो शब्द न वापरता ही भावना दाखवणारे शरीर, स्पर्श-तापमान, आवाज, वस्तू-परिसर आणि हालचालींचे ठोस तपशील द्या, प्रत्येकी ५-६. कविता लिहू नका.`
+};
+const wpAsk = (lens, q) => WPASK[lens] ? `<div class="wpask"><span class="vs">यापलीकडे हवं?</span><button class="chip" data-wpask="claude" data-wpl="${lens}" data-wpq="${esc(q)}">Claude मध्ये विचारा</button><button class="chip" data-wpask="chatgpt" data-wpl="${lens}" data-wpq="${esc(q)}">ChatGPT मध्ये विचारा</button></div>` : '';
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-wpask]'); if (!a) return;
+  const f = WPASK[a.dataset.wpl]; if (!f) return;
+  extOpen(a.dataset.wpask, f(a.dataset.wpq || W.q || ''));
+  a.textContent = 'प्रश्न कॉपी झाला; उघडत आहे…'; setTimeout(() => { a.textContent = a.dataset.wpask === 'claude' ? 'Claude मध्ये विचारा' : 'ChatGPT मध्ये विचारा'; }, 2600);
+});
+
+/* ---------- the lenses: picture words, joined words, many voices, बिंबविश्व, संवेदना ---------- */
+function chitraHTML(t, compact){
+  const P = wpPict(t), pr = wpPrecise(t);
+  let h = '';
+  if (pr.length) h += `<div class="grp"><b>‘${esc(t)}’ऐवजी एक नेमका शब्द <small class="gn">कोशातल्या अर्थांतून</small></b>${pr.slice(0, compact ? 3 : 10).map(([k, ws]) => `<p class="wpline"><span class="wpk">${esc(k)}</span> → ${ws.slice(0, compact ? 6 : 10).map(vchip).join('')}</p>`).join('')}</div>`;
+  if (P) h += `<div class="grp"><b>‘${esc(t)}’ला चित्र देणारे शब्द <small class="gn">उदा. ‘खूप शुभेच्छा’ → ‘शुभेच्छांचा सुकाळ’</small></b>${P.f.slice(0, compact ? 2 : 9).map(([n, l]) => `<p class="wpline"><span class="wpk">${esc(n)}</span> ${l.split(', ').map(w => vchip(w) + (CLICHE.has(w) ? '<small class="mhr worn">झिजलेला</small>' : '')).join('')}</p>`).join('')}</div>`;
+  if (!compact && !P) h += `<div id="wpConc"><p class="vs">अर्थाने जवळचे ठोस शब्द शोधत आहे…</p></div>`;
+  return h;
+}
+/* concrete words near the word in meaning (the meaning vectors), only from drawers of things, places, water, growth, sound */
+async function wpConcrete(t, n){
+  await kvBase(); await vecLoad(); if (!VEC.ok) return [];
+  const qv = await vecQ(t); if (!qv) return [];
+  const rows = [...new Set(['vastu', 'nisarg', 'sharir', 'shahar', 'dhvani', 'sparsh', 'kal'].flatMap(k => [...axPool(k)]))];
+  const d = VEC.d; let qn = 0; for (let k = 0; k < d; k++) qn += qv[k] * qv[k]; qn = Math.sqrt(qn) || 1;
+  const skip = new Set(wpVars(t));
+  return rows.map(r => { let x = 0; for (let k = 0; k < d; k++) x += qv[k] * VEC.a[r * d + k]; return [VEC.words[r], x / (qn * VEC.norm[r])]; }).filter(x => x[1] >= 0.38 && !skip.has(x[0])).sort((a, b) => b[1] - a[1]).slice(0, n || 24).map(x => x[0]);
+}
+function jodHTML(t, compact){
+  const out = [], vs = new Set(wpVars(t));
+  const card = (j, plain, rev, note, kind) => `<div class="jodc"><div class="jodw">${esc(j)}<button class="x" data-add="${esc(j)}" aria-label="${esc(j)} वहीत ठेवा">+</button></div><p class="jodalt">सुटं: <span>${esc(plain)}</span>${rev ? ` · उलट: <span>${esc(rev)}</span>` : ''}</p><p class="jodn">${esc(note)}</p><div class="vrow"><button class="chip" data-joddraft="${esc(j)}">मसुद्यात घ्या</button>${kind === 'opp' ? `<button class="chip" data-jodline="${esc(plain)}">या जोडीवर ओळ</button>` : ''}</div></div>`;
+  /* 1 an expanding circle */
+  for (const [name, L] of SCALES){
+    const i = L.findIndex(x => vs.has(x)); if (i < 0) continue;
+    const combos = [];
+    if (L[i + 2] && L[i + 4]) combos.push([L[i], L[i + 2], L[i + 4]]);
+    if (L[i + 1] && L[i + 2]) combos.push([L[i], L[i + 1], L[i + 2]]);
+    if (L[i + 1]) combos.push([L[i], L[i + 1]]);
+    if (i >= 2) combos.push([L[i - 2], L[i - 1], L[i]]);
+    for (const c of combos.slice(0, compact ? 1 : 3)) out.push(['scale', card(c.join(''), c.join(' '), c.slice().reverse().join(''), c[0] === L[i] ? `${name}: आतून बाहेर पसरतं; उलट वाचलं तर बाहेरून ‘${L[i]}’कडे परत येतं.` : `${name}: बाहेरून आत येतं, ‘${L[i]}’वर थांबतं.`)]);
+  }
+  /* 2 opposites in one word (प्रतिमांचा संघर्ष lives here now) */
+  for (const [a, b] of OPP){ if (!vs.has(a) && !vs.has(b)) continue; const j = a + b; out.push(['opp', card(j, a + ' आणि ' + b, b + a, `दोन टोकं एका शब्दात: फरक ऐकू येतो, पण तो गट तोडत नाही. ‘${a}ची आणि ${b}ची’ असं लिहिलं तर आधी दोन गट पडतात.`, 'opp')]); }
+  /* 3 an echo that adds weight: a near-synonym that sounds alike */
+  const syn = new Set(); for (const i of (lookup(t) || []).slice(0, 3)){ const r = meaningOf(i); if (r && r[2]) r[2].split(',').map(x => x.trim()).filter(Boolean).forEach(x => syn.add(x)); }
+  const P = wpPict(t); if (P) P.keys.forEach(k => syn.add(k));
+  const A = aks(t), f0 = firstSound(A[0] || ''), l0 = A[A.length - 1] || '';
+  const echo = [...syn].filter(x => x !== t && !x.includes(' ') && x.length >= 2).map(x => { const B = aks(x); return [x, (firstSound(B[0] || '') === f0 ? 2 : 0) + (B[B.length - 1] === l0 ? 1.5 : 0) + (vowelOf(B[B.length - 1] || '') === vowelOf(l0) ? 0.5 : 0)]; }).filter(x => x[1] >= 1.5).sort((p, q) => q[1] - p[1]).slice(0, compact ? 1 : 3);
+  for (const [x] of echo) out.push(['echo', card(t + x, t + ' ' + x, x + t, 'नादाची भर: जवळचा अर्थ, सारखा आवाज; दुसरा शब्द पहिल्याला आणखी एक लाट देतो.')]);
+  /* 4 two vocabularies */
+  for (const [u, s] of VOC2){ if (!vs.has(u) && !vs.has(s)) continue; out.push(['voc', card(u + s, u + ' आणि ' + s, s + u, `दोन शब्दसंग्रह एकाच व्याकरणी वाटेने: ‘${u}’ आणि ‘${s}’मधला फरक ऐकू येतो, पण कृती एकच. (उदा. दुआप्रार्थनेतून)`)]); }
+  if (!out.length) return '';
+  const head = {scale: 'वाढतं वर्तुळ', opp: 'विरोध एका शब्दात', echo: 'नादाची भर', voc: 'दोन शब्दसंग्रह'};
+  const by = {}; out.forEach(([k, h]) => (by[k] = by[k] || []).push(h));
+  return Object.keys(head).filter(k => by[k]).map(k => `<div class="grp"><b>${head[k]}</b><div class="jods">${by[k].slice(0, compact ? 2 : 6).join('')}</div></div>`).join('');
+}
+function aawajHTML(t, compact){
+  const G = wpVoices(t); if (!G.length) return '';
+  const vs = new Set(wpVars(t));
+  return G.map(g => `<div class="grp awg"><b>${esc(g.t)}</b><ul class="aw">${g.items.slice(0, compact ? 6 : 20).map(([w, n]) => `<li${w.split(' / ').some(x => vs.has(x)) ? ' class="on"' : ''}>${w.split(' / ').map(x => `<button class="ww" data-w="${esc(x)}">${esc(x)}</button>`).join(' / ')}<small>${esc(n)}</small></li>`).join('')}</ul></div>`).join('') +
+    (compact ? '' : `<p class="vs">एकाच गोष्टीचे वेगवेगळे शब्द वेगवेगळ्या माणसांचे आवाज घेऊन येतात. स्वल्पविराम न देता एकापाठोपाठ ठेवले, तर ते एकमेकांवर येऊन पडणाऱ्या हाकांसारखे वाटतात: ‘मुबारकां शुभेच्छा सदिच्छा सलाम जयभीम!’</p>`);
+}
+/* the query for the image lenses: a flat word (खूप, मोठा) has no images of its own, so its picture words stand in for it */
+async function wpQV(t){
+  const P = wpPict(t);
+  if (P){ const ws = [...new Set(P.f.flatMap(([, l]) => l.split(', ')))].filter(w => VEC.row.has(w)); if (ws.length >= 4) return {qv: await vecQ(ws.join(' ')), via: ws.slice(0, 4)}; }
+  return {qv: await vecQ(t), via: null};
+}
+/* only real neighbours: below this the "neighbour" is chance */
+function nearF(qv, rows, n, skip, floor){
+  const d = VEC.d; let qn = 0; for (let k = 0; k < d; k++) qn += qv[k] * qv[k]; qn = Math.sqrt(qn) || 1;
+  const out = [];
+  for (const r of rows){ const w = VEC.words[r]; if (skip && skip.has(w)) continue; let x = 0; for (let k = 0; k < d; k++) x += qv[k] * VEC.a[r * d + k]; x /= qn * VEC.norm[r]; if (x >= floor) out.push([w, x]); }
+  return out.sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
+}
+const wpVia = (t, via) => via ? `<p class="vs">‘${esc(t)}’ सपाट शब्द आहे; त्याची चित्रं त्याला चित्र देणाऱ्या शब्दांतून (${via.map(esc).join(', ')}…) शोधली.</p>` : '';
+async function bvishHTML(t, compact){
+  await kvBase(); await vecLoad(); if (!VEC.ok) return '<p class="note">अर्थ-सदिश मिळाले नाहीत.</p>';
+  const {qv, via} = await wpQV(t); if (!qv) return '<p class="note">हा शब्द मराठी लेखनात आणि कोशात सापडला नाही.</p>';
+  const skip = new Set(wpVars(t));
+  const rows = AXES.map(([key, name]) => { const ws = nearF(qv, [...axPool(key)], compact ? 4 : 8, skip, 0.3); return ws.length >= 2 ? `<p class="wpline"><span class="wpk">${esc(name)}</span> ${ws.map(vchip).join('')}</p>` : ''; }).join('');
+  if (!rows) return compact ? '' : '<p class="note">या शब्दाला ठोस जगांत अर्थाने जवळचे शेजारी सापडले नाहीत. ‘चित्र देणारे शब्द’ पाहा.</p>';
+  return (compact ? '' : wpVia(t, via)) + rows + (compact ? '' : `<div class="vrow"><button class="chip" data-wpbv="${esc(t)}">बिंबविश्वात फलक बनवा</button></div>`);
+}
+async function sanvedHTML(t, compact){
+  await kvBase(); await vecLoad();
+  const emo = Object.keys(EMO).find(k => k.split('-').some(x => wpVars(t).includes(x)));
+  let h = '';
+  if (emo){ const e = EMO[emo]; h += `<p class="vs">«${esc(emo)}» हा शब्द न लिहिता:</p>` + e.slice(0, compact ? 3 : 5).map((s, k) => `<p class="wpline"><span class="wpk">${esc(EMOC[k])}</span> ${s.split(', ').slice(0, compact ? 4 : 8).map(x => `<button class="chip" data-joddraft="${esc(x)}">${esc(x)}</button>`).join('')}</p>`).join(''); }
+  if (VEC.ok){ const {qv, via} = await wpQV(t); if (qv){ const rows = SENSES.map(([key, name]) => { const ws = nearF(qv, sensePool(key), compact ? 3 : 6, new Set(wpVars(t)), 0.28); return ws.length ? `<p class="wpline"><span class="wpk">${esc(name)}</span> ${ws.map(vchip).join('')}</p>` : ''; }).join(''); if (rows) h += (compact || emo ? '' : wpVia(t, via)) + rows; } }
+  return h;
+}
+/* the distant world: bridges of meaning first (gloss words, then the meaning vectors), a few left for you, sound last */
+function doorHTML(q){
+  const H = lookup(wpT(q)) || [], hf = H.length ? famOf(H[0]) : '', t = wpT(q), A = aks(t), l2 = A.slice(-2).join(''), fs = firstSound(A[0] || '');
+  const toks = new Set(); for (const i of H.slice(0, 3)){ const r = meaningOf(i); if (r) r[0].split(TOK).filter(x => x.length >= 3 && !STOP.has(x) && !NOISE.has(x)).forEach(x => toks.add(x)); }
+  const worlds = ['vidnyan', 'shasan', 'paisa', 'shiksha', 'arogya', 'dharma', 'ritu', 'kal', 'vyakti', 'sthal', 'amurta', 'mansa', 'vastra', 'anna'].filter(f => f !== hf && FK[f] !== undefined);
+  let html = '<p class="vs">वरवर न जुळणारे, दुसऱ्या जगांतले शब्द. आधी अर्थाचे पूल; काही पूल तुम्ही बांधायचे; नादाचा पूल क्वचितच.</p>';
+  for (const f of worlds){
+    const pool = famWords(f, false).filter(single);
+    const sense = toks.size ? pool.filter(i => { const g = GL[i] || ''; for (const x of toks) if (g.includes(x)) return true; return false; }) : [];
+    const sound = pool.filter(i => { const a = akInfo(i); return (l2 && a.last.slice(-2).join('') === l2) || firstSound(a.first[0]) === fs; });
+    const free = shuffle(pool.filter(good));
+    const pick = (arr, k) => shuffle(arr.slice()).slice(0, k), used = new Set();
+    const take = (arr, k, b) => pick(arr.filter(i => !used.has(i)), k).map(i => (used.add(i), [i, b]));
+    const rows = [...take(sense, 3, 'अर्थ')]; rows.push(...take(free, Math.max(2, 5 - rows.length), 'तुमचा पूल')); rows.push(...take(sound, 1, 'नाद'));
+    if (!rows.length) continue;
+    html += `<div class="grp" data-doorf="${esc(f)}"><b>${esc(FAMS[FK[f]][2])}</b><div class="vwords">${rows.slice(0, 6).map(([i, b]) => `<span class="vchip br"><button class="ww" data-w="${esc(WORDS[i][0])}">${esc(WORDS[i][0])}</button><small class="bridge b-${b === 'नाद' ? 'n' : b === 'अर्थ' ? 'a' : 't'}">${b}</small><button class="x" data-add="${esc(WORDS[i][0])}" aria-label="वहीत ठेवा">+</button></span>`).join('')}</div></div>`;
+  }
+  return html + `<div id="wpDoorV"></div><div class="vrow"><button class="btn" data-lens="door">पुन्हा, नवे शब्द</button><button class="chip" data-open="takkar">टक्कर: दोन जगांची</button></div>`;
+}
+/* the meaning vectors add one more bridge of meaning to each world */
+async function doorVec(q){
+  await kvBase(); await vecLoad(); if (!VEC.ok) return;
+  const qv = await vecQ(wpT(q)); if (!qv || W.q !== q || W.lens !== 'door') return;
+  document.querySelectorAll('#wOut [data-doorf]').forEach(g => {
+    const f = g.dataset.doorf, fi = FK[f]; if (fi === undefined) return;
+    const rows = []; for (const si of FAMS[fi][5]) for (const i of SUBW[si]){ const r = VEC.row.get(WORDS[i][0]); if (r !== undefined && single(i)) rows.push(r); }
+    const have = new Set([...g.querySelectorAll('.ww')].map(b => b.dataset.w));
+    const near = nearIn(qv, [...new Set(rows)], 6, new Set(wpVars(wpT(q)))).filter(w => !have.has(w)).slice(0, 2);
+    const box = g.querySelector('.vwords'); if (!box || !near.length) return;
+    box.insertAdjacentHTML('afterbegin', near.map(w => `<span class="vchip br"><button class="ww" data-w="${esc(w)}">${esc(w)}</button><small class="bridge b-a">अर्थ</small><button class="x" data-add="${esc(w)}" aria-label="वहीत ठेवा">+</button></span>`).join(''));
+    const extra = [...box.querySelectorAll('.vchip')]; for (const el of extra.slice(6)) if (el.querySelector('.b-n, .b-t')) el.remove();
+  });
+}
+/* the lenses, in order; three that were not useful are gone (झिजलेलं, तुमच्या वहीत, यंत्राकडून): their useful bits
+   live in the badges at the top, and asking Claude or ChatGPT closes every lens */
+LENSES.splice(0, LENSES.length, ['bimb', 'बिंब'], ['chitra', 'चित्र देणारे शब्द'], ['arth', 'अर्थ'], ['nad', 'नाद'], ['indriya', 'इंद्रियं'], ['kriya', 'क्रिया'], ['door', 'दूरचं जग'], ['jod', 'जोडशब्द'], ['aawaj', 'अनेक आवाज'], ['bvish', 'बिंबविश्व'], ['sanved', 'संवेदना']);
+if (!LENSES.some(l => l[0] === W.lens)) W.lens = 'bimb';
+lensBar();
+let WPN = 0;
+const wpLater = (lens, q, fn) => { const id = 'wpL' + (++WPN); setTimeout(async () => { let h = ''; try { h = await fn(); } catch (e) { console.error(e); } const el = document.getElementById(id); if (el && W.q === q && W.lens === lens) el.innerHTML = h || '<p class="note">या भिंगातून इथे काही सापडलं नाही.</p>'; }, 0); return `<div id="${id}"><p class="vs">शोधत आहे…</p></div>`; };
+LENS_FN.chitra = q => { const t = wpT(q); const h = chitraHTML(t, false); if (!h) return ''; if (!$('wpConc') && h.indexOf('wpConc') < 0) return h; setTimeout(async () => { const ws = await wpConcrete(t, 24).catch(() => []); const el = $('wpConc'); if (el && W.q === q && W.lens === 'chitra') el.innerHTML = ws.length ? `<div class="grp"><b>अर्थाने जवळचे ठोस शब्द <small class="gn">वस्तू, निसर्ग, शरीर, आवाज, स्पर्श, काळ</small></b>${wpChips(ws)}</div>` : ''; }, 0); return h; };
+LENS_FN.jod = q => jodHTML(wpT(q), false) || `<p class="note">‘${esc(wpT(q))}’साठी तयार जोड सापडले नाहीत. ‘जोडशब्द’ साधनात दोन-तीन शब्द लिहून स्वतः जोडून पाहा.</p><div class="vrow"><button class="chip" data-open="jod">जोडशब्द उघडा</button></div>`;
+LENS_FN.aawaj = q => aawajHTML(wpT(q), false) || `<p class="note">‘${esc(wpT(q))}’साठी अजून आवाजांचा गट नाही. खालून Claude किंवा ChatGPT ला विचारा.</p>`;
+LENS_FN.bvish = q => wpLater('bvish', q, () => bvishHTML(wpT(q), false));
+LENS_FN.sanved = q => wpLater('sanved', q, () => sanvedHTML(wpT(q), false));
+LENS_FN.door = q => { setTimeout(() => doorVec(q), 0); return doorHTML(q); };
+
+/* ---------- the top of the page: what the word is, and the badges ---------- */
+function wpHead(q){
+  let box = $('wpHead'); const lens = $('wLens'); if (!lens) return;
+  if (!box){ box = document.createElement('div'); box.id = 'wpHead'; box.className = 'wphead'; lens.parentNode.insertBefore(box, lens.nextSibling); }
+  const t = wpT(q); if (!t){ box.innerHTML = ''; return; }
+  const b = [];
+  if (CLICHE.has(t) || variants(t).some(v => CLICHE.has(v))) b.push(`<button class="mhr worn" data-lens="chitra">झिजलेला शब्द: पर्याय पाहा</button>`);
+  const f = typeof frOf === 'function' ? frOf(t) : 0; if (f && FRT[f]) b.push(`<span class="mhr ${FRK[f]}">${FRT[f]}</span>`);
+  const vs = new Set(wpVars(t)), n = VAHI.draft.split('\n').filter(l => l.split(TOK).some(w => vs.has(w))).length;
+  if (n) b.push(`<span class="mhr common">मसुद्यात ${fmt(n)} ओळींत${n >= 4 ? '; दुसरा शब्द शोधा' : ''}</span>`);
+  b.push(VSET.has(t) ? '<span class="mhr fresh">★ वहीत</span>' : `<button class="chip" data-add="${esc(t)}">+ वहीत ठेवा</button>`);
+  box.innerHTML = `<div class="wpb">${b.join('')}</div>`;
+}
+/* ---------- the overview under the बिंब lens: every other tool, already run for this word ---------- */
+let WPA = 0;
+async function wpAuto(q){
+  const me = ++WPA, t = wpT(q);
+  let box = $('wpAuto'); const panel = $('p-assoc'); if (!panel) return;
+  if (!box){ box = document.createElement('div'); box.id = 'wpAuto'; box.className = 'wpauto'; panel.appendChild(box); }
+  box.hidden = W.lens !== 'bimb' || !t; if (box.hidden) return;
+  try { await ensureAll(); corpus(); } catch (e) {}
+  if (me !== WPA) return;
+  let h = wpSec('चित्र देणारे शब्द', chitraHTML(t, true), 'chitra') + wpSec('जोडशब्द', jodHTML(t, true), 'jod') + wpSec('अनेक आवाज', aawajHTML(t, true), 'aawaj');
+  h += `<div id="wpAutoBv">${wpSec('बिंबविश्व', '<p class="vs">नऊ जगांत शोधत आहे…</p>', 'bvish')}</div><div id="wpAutoSv">${wpSec('संवेदना', '<p class="vs">शोधत आहे…</p>', 'sanved')}</div>`;
+  box.innerHTML = `<h3 class="vh3">याच शब्दाचं बाकी विश्व</h3>` + h + wpAsk('bimb', t);
+  const [bv, sv] = await Promise.all([bvishHTML(t, true).catch(() => ''), sanvedHTML(t, true).catch(() => '')]);
+  if (me !== WPA) return;
+  const a = $('wpAutoBv'), s = $('wpAutoSv');
+  if (a) a.innerHTML = wpSec('बिंबविश्व', bv, 'bvish'); if (s) s.innerHTML = wpSec('संवेदना', sv, 'sanved');
+}
+/* more neighbours in real Marathi writing: the meaning vectors add up to 30 beyond the 14 stored for each word */
+async function wpMoreNeighbours(q){
+  const t = wpT(q); if (W.lens !== 'bimb') return;
+  let box = $('mahaOut'); const own = !box || box.hidden;
+  if (own){ box = $('wpNb'); if (!box){ box = document.createElement('div'); box.id = 'wpNb'; box.className = 'maha'; const a0 = $('aOut'); if (!a0) return; a0.parentNode.insertBefore(box, a0.nextSibling); } box.innerHTML = ''; box.hidden = false; }
+  await kvBase(); await vecLoad(); if (!VEC.ok || W.q !== q) return;
+  const qv = await vecQ(t); if (!qv) return;
+  const have = new Set([...box.querySelectorAll('[data-w]')].map(b => b.dataset.w).concat(wpVars(t)));
+  const d = VEC.d, a = VEC.a; let qn = 0; for (let k = 0; k < d; k++) qn += qv[k] * qv[k]; qn = Math.sqrt(qn) || 1;
+  const best = [];
+  for (let r = 0; r < VEC.words.length; r++){
+    const w = VEC.words[r]; if (have.has(w) || w.length < 2 || !/^[\u0900-\u097F]+$/.test(w)) continue;
+    let s = 0; const o = r * d; for (let k = 0; k < d; k++) s += qv[k] * a[o + k]; s /= qn * VEC.norm[r];
+    if (best.length < 60 || s > best[best.length - 1][1]){ best.push([w, s]); best.sort((x, y) => y[1] - x[1]); if (best.length > 60) best.pop(); }
+  }
+  const stem = w => w.replace(/(ांच्या|ाच्या|च्या|ाला|ाने|ात|ांनी|ाचा|ाची|ाचे|ला|ने|त|चा|ची|चे)$/, '');
+  const seen = new Set([...have].map(stem)), out = [];
+  for (const [w] of best){ const s = stem(w); if (seen.has(s)) continue; seen.add(s); out.push(w); if (out.length >= 30) break; }
+  if (!out.length || W.q !== q) return;
+  const old = box.querySelector('.wpmore2'); if (old) old.remove();
+  box.insertAdjacentHTML('beforeend', own ? `<h3 class="vh3">मराठी लेखनात याचे शेजारी</h3><div class="grp wpmore2"><b>अर्थाने जवळचे <small class="gn">मराठी लेखनातून काढलेल्या अर्थ-सदिशांतून</small></b>${wpChips(out)}</div>` : `<div class="grp wpmore2"><b>आणखी शेजारी <small class="gn">अर्थ-सदिशांतून, अर्थाने जवळचे</small></b>${wpChips(out)}</div>`);
+}
+{
+  const _ow = openWorld;
+  openWorld = async function(q, lens){
+    const nb = $('wpNb'); if (nb) nb.hidden = true;
+    const r = await _ow.apply(this, arguments);
+    const s = String(q || '').trim();
+    try { wpHead(s); } catch (e) { console.error(e); }
+    try { const ao = $('aOut'); if (W.lens === 'bimb' && ao && wpPict(wpT(s)) && /जुळणारे शब्द सापडले नाहीत/.test(ao.textContent)) ao.innerHTML = `<p class="note">‘${esc(wpT(s))}’ सपाट शब्द आहे: त्याला स्वतःचं बिंब नाही. खाली त्याला चित्र देणारे शब्द आहेत; त्यांतला एक ‘${esc(wpT(s))}’च्या जागी ठेवून पाहा.</p>`; } catch (e) {}
+    try { const box = $('wpAuto'); if (box) box.hidden = W.lens !== 'bimb'; if (W.lens === 'bimb') wpAuto(s); } catch (e) { console.error(e); }
+    try { if (W.lens === 'bimb') setTimeout(() => wpMoreNeighbours(s), 300); } catch (e) {}
+    try { const out = $('wOut'); if (out && W.lens !== 'bimb' && !out.querySelector('.wpask')) out.insertAdjacentHTML('beforeend', wpAsk(W.lens, wpT(s))); } catch (e) {}
+    return r;
+  };
+}
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest) return;
+  const d = t.closest('[data-joddraft]'); if (d){ addToDraft(d.dataset.joddraft); d.textContent = 'मसुद्यात घेतलं'; return; }
+  const bv = t.closest('[data-wpbv]'); if (bv){ openPanel('bvish'); $('bvQ').value = bv.dataset.wpbv; bvish(); return; }
+  const ln = t.closest('[data-jodline]'); if (ln){ const [a, , b] = ln.dataset.jodline.split(' '); openPanel('jod'); $('jdQ').value = a + ' ' + b; jodRun(); setTimeout(() => { const el = $('jdLine'); if (el){ el.focus(); el.scrollIntoView({block: 'center'}); } }, 120); return; }
+  const op = t.closest('[data-wpopen]'); if (op){ const w = op.dataset.wpopen; openPanel('assoc'); $('aq').value = w; openWorld(w, 'bimb'); return; }
+});
+
+/* ---------- the main search: a single word gets its picture words at the top, and Enter opens its page ---------- */
+{
+  const _r = render;
+  render = function(){
+    _r.apply(this, arguments);
+    try {
+      const q = st.q.trim(), cards = $('cards'); if (!cards || !q || /\s/.test(q) || q.length < 2 || st.mode || st.only) return;
+      const P = wpPict(q), pr = wpPrecise(q);
+      const pics = P ? P.f.flatMap(f => f[1].split(', ')).slice(0, 10) : [], prec = pr.slice(0, 2).flatMap(([k, ws]) => ws.slice(0, 4));
+      cards.insertAdjacentHTML('afterbegin', pics.length || prec.length ? `<div class="wpq"><div class="wpqh"><b>${esc(q)}</b><button class="btn solid" data-wpopen="${esc(q)}">शब्दविश्व उघडा</button></div>${pics.length ? `<p class="vs">चित्र देणारे शब्द</p>${wpChips(pics)}` : ''}${prec.length ? `<p class="vs">‘${esc(q)}’ऐवजी नेमका शब्द</p>${wpChips(prec)}` : ''}<p class="vs wpqn">शब्दविश्वात बिंब, बिंबविश्व, संवेदना, जोडशब्द आणि आवाज एकत्र दिसतात.</p></div>` : `<div class="wpq slim"><button class="btn" data-wpopen="${esc(q)}">‘${esc(q)}’चं शब्दविश्व उघडा →</button><small class="vs">बिंब, संवेदना, जोडशब्द एकत्र · Enter दाबलं तरी उघडतं</small></div>`);
+    } catch (e) { console.error(e); }
+  };
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || e.target.id !== 'q') return;
+  const q = e.target.value.trim(); if (!q || /\s/.test(q)) return;
+  e.preventDefault(); e.target.blur(); openPanel('assoc'); $('aq').value = q; openWorld(q, 'bimb');
+});
+
+/* =================== जोडशब्द: the tool (one word, or two-three words to join) =================== */
+function jodRun(){
+  const v = ($('jdQ').value || '').trim(), out = $('jdOut'); if (!v){ out.innerHTML = ''; return; }
+  const ws = v.split(/[\s,+]+/).filter(Boolean).slice(0, 4);
+  let h = '';
+  if (ws.length >= 2){
+    const j = ws.join(''), rev = ws.slice().reverse().join('');
+    h += `<div class="grp"><b>तुमचा जोड</b><div class="jods"><div class="jodc"><div class="jodw">${esc(j)}<button class="x" data-add="${esc(j)}" aria-label="${esc(j)} वहीत ठेवा">+</button></div>
+      <p class="jodalt">सुटं: <span>${esc(ws.join(' '))}</span> · उलट: <span>${esc(rev)}</span>${ws.length === 2 ? ` · ‘आणि’ने: <span>${esc(ws[0] + ' आणि ' + ws[1])}</span>` : ''}</p>
+      <p class="jodn">तीन रूपं मोठ्याने वाचून पाहा: जोडलेलं एका श्वासात येतं; सुटं यादीसारखं वाटतं; उलट क्रमाने नजरेची दिशा बदलते. ${ws.length === 2 ? `शेवटी प्रत्यय लावून पाहा: ${['ची', 'चे', 'च्या', 'तून', 'ने'].map(s => esc(j + s)).join(', ')}.` : ''}</p>
+      <div class="vrow"><button class="chip" data-joddraft="${esc(j)}">मसुद्यात घ्या</button></div></div></div></div>`;
+    if (ws.length === 2) h += sgLineBox(ws[0], ws[1]);
+  }
+  for (const w of ws.slice(0, 2)) h += jodHTML(w, false);
+  out.innerHTML = h || `<p class="note">तयार जोड सापडले नाहीत. दोन-तीन शब्द लिहून स्वतः जोडून पाहा, उदा. ‘घर गल्ली गाव’.</p>`;
+  out.insertAdjacentHTML('beforeend', wpAsk('jod', ws.join(' ')));
+}
+/* a line for a pair of opposites: the old प्रतिमांचा संघर्ष, kept (and what you wrote there) */
+const sgLineBox = (a, b) => `<div class="grp"><b>या जोडीवर एक ओळ <small class="gn">${esc(a)} – ${esc(b)}</small></b><textarea id="jdLine" rows="2" placeholder="दोन्ही टोकं एकाच ओळीत, उदा. ‘${esc(a + b)}’ने सुरुवात करून"></textarea><div class="vrow"><button class="btn solid" id="jdSave" data-a1="${esc(a)}" data-b1="${esc(b)}">ओळ जपा</button><span class="vs" id="jdMsg"></span></div></div>`;
+function jodSaved(){ const box = $('jdSaved'); if (!box) return; box.innerHTML = K.sangh.length ? `<h3 class="vh3">जपलेल्या ओळी <small class="gn">प्रतिमांचा संघर्ष आणि जोडशब्द</small></h3>` + K.sangh.slice(0, 100).map(x => `<div class="psalt"><span><b>${esc(x.a)} – ${esc(x.b)}</b><br>${esc(x.line).replace(/\n/g, '<br>')}</span><small>${kvDay(x.at)}</small></div>`).join('') : ''; }
+function jodPairs(){ const box = $('jdPairs'); if (box) box.innerHTML = OPP.slice(0, 24).map(([a, b]) => `<button class="chip" data-jdp="${esc(a + ' ' + b)}">${esc(a + b)}</button>`).join(''); }
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest || !t.closest('#p-jod')) return;
+  if (t.id === 'jdGo'){ jodRun(); return; }
+  const p = t.closest('[data-jdp]'); if (p){ $('jdQ').value = p.dataset.jdp; jodRun(); return; }
+  if (t.id === 'jdSave'){
+    const line = ($('jdLine').value || '').trim(), a = t.dataset.a1 || '', b = t.dataset.b1 || ''; if (!line){ $('jdMsg').textContent = 'आधी ओळ लिहा.'; return; }
+    const it = {id: kvId('g'), a, b, line: line.slice(0, 2000), at: kvNow()}; K.sangh.unshift(it); kvSave();
+    kvDoc({id: 'kv_sg_' + it.id, sec: 'प्रतिमांचा संघर्ष', title: a + ' – ' + b, lines: [line, 'प्रतिमांचा संघर्ष']});
+    $('jdLine').value = ''; $('jdMsg').textContent = 'जपलं.'; jodSaved(); return;
+  }
+});
+/* =================== अनेक आवाज: the tool =================== */
+function awRun(){
+  const v = ($('awQ').value || '').trim(), out = $('awOut');
+  if (!v){ out.innerHTML = `<p class="vs">गट:</p><div class="chips kvsense">${VOICES.map(g => `<button class="chip" data-awg="${esc(g.t)}">${esc(g.t)}</button>`).join('')}</div>`; return; }
+  out.innerHTML = (aawajHTML(wpT(v), false) || `<p class="note">‘${esc(v)}’साठी अजून गट नाही.</p>`) + wpAsk('aawaj', wpT(v));
+}
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest || !t.closest('#p-aawaj')) return;
+  if (t.id === 'awGo'){ awRun(); return; }
+  const g = t.closest('[data-awg]'); if (g){ $('awQ').value = g.dataset.awg; awRun(); return; }
+});
+{
+  const _op = openPanel;
+  openPanel = function(name){
+    const r = _op.apply(this, arguments);
+    if (name === 'jod'){ jodPairs(); jodSaved(); }
+    if (name === 'aawaj' && !($('awQ').value || '').trim()) awRun();
+    if (name === 'assoc'){ const b = $('wpAuto'); if (b && !W.q) b.hidden = true; }
+    return r;
+  };
+}
+
+/* अर्थाचे थर: the close-reading questions you chose (29 Dec 2026), sent with your text to Claude or ChatGPT */
+const THAR_PROMPT = "Read each poem, stanza, fragment or prose passage I send as a practising writer teaching another writer. Treat each piece independently unless I ask for a comparison. If I send these instructions alone, wait for the text.\n\nMy central question is “लेखकाने भाषा कशी हाताळली आहे?” This is what I mean by भाषा को बरतना. How has the writer chosen, placed, joined, bent, repeated or withheld words to create an experience? What does the wording make me do as I read? Does it make me hurry, hesitate, look back, hold two meanings at once or supply something left unsaid? What can I learn from those choices for my own writing?\n\nGive me three sections in order. Write the close reading and brief notes in English, then the practical framework in Marathi. Keep quotations in their original language and script. Follow any language or length preference I specify.\n\n## 1. How the writing works\n\nOpen with the most revealing thing you noticed about the writer’s handling of language. Ground it in a short quotation. Keep plot and theme summaries to a minimum.\n\nOrganise the reading around the strongest discoveries. Give each a heading that makes a specific claim, such as “The sentence saves its quietest word for the end.” A two-line fragment may reward an entire discussion of one verb.\n\nDevelop each major observation in connected prose.\n\n1. Quote the exact words. Isolate the smallest unit doing interesting work, even if it is a suffix, a particle, a space or a pause.\n\n2. Explain the ordinary meaning or usual phrasing in the speaker’s register.\n\n3. Where useful, write a natural alternative in the original language. Label it as your comparison. Change one thing at a time. Move a word, substitute a near-synonym, remove a repetition or shift a line break.\n\n4. What do I expect halfway through the line? What do I discover at the end? Show precisely what the alternative loses, gains or leaves open.\n\n5. Where the text supports it, connect this small choice to a pattern elsewhere. Show how it changes my reading of the whole.\n\nFor example, compare “घरगल्लीगाव” with “घर गल्ली गाव”. Do the missing spaces encourage us to take in all three places in one breath? Now try “गावगल्लीघर”. The words stay joined, but the direction changes. The original moves outwards from home into the wider community. The reversal draws us home. These two comparisons separate the effect of spacing from the effect of order.\n\nApply the same precision to the whole piece. A speaker who begins by receiving शुभेच्छा and ends with “उरू दे”, “लाभोत” and “राहो” has begun giving wishes in return. The verbs reveal the turn.\n\nThese examples illustrate the method. Find fresh evidence in each new text.\n\n### What to listen and look for\n\nUse only the questions the text rewards.\n\n- Word choice and association. Why this ordinary word here? What does it bring from everyday speech, work, family, landscape, faith or public life? What would its closest synonym lose?\n\n- Neighbouring words. Which words rarely meet? How do they change each other? Notice compounds, opposites, near-synonyms and unexpected grammatical uses.\n\n- Verbs and small words. Who acts, who receives the action and what is left ongoing? Test tense, aspect, pronouns, auxiliaries, forms of address and small words such as च, ही, तरी, जरा and अजून.\n\n- Order and timing. What is named first? What is delayed? Where does a final word make me hear the preceding phrase differently? Does the sentence appear to discover its thought as it unfolds?\n\n- Sound and breath. Attend to metre where relevant, recurring sounds, pauses and changes of pace. Demonstrate the effect in this line. Avoid assigning fixed emotions to sounds.\n\n- Lines and silence. Where does a poetic line end in relation to the sentence? What can the reader believe for a moment before the next line arrives? In prose, examine clauses, punctuation and paragraph breaks in the same way. What has the writer trusted the reader to supply?\n\n- Voice and social texture. Listen for dialect, spoken contractions, borrowed words, changes of language and shifts between intimate, ceremonial, bureaucratic or political speech. Whose voice becomes audible? How does the distance between speaker and listener change?\n\n- Image and implication. How does an object, gesture or bodily action carry a feeling? Which precise word makes the image possible? Where might a plain statement do more than an elaborate image?\n\n- Movement across the piece. Trace echoes, shifts of address, contradictions and turning words. Does a word mean something different when it returns?\n\n### Standards for the reading\n\nPreserve original spelling, punctuation, word joins and line breaks in quotations. Keep invented comparisons separate. Treat dialect and informal usage on their own terms. If a reading depends on uncertain transcription, an unfamiliar regional expression or a possible formatting accident, say so briefly.\n\nDistinguish what is visible on the page from what you infer. Avoid guessing the writer’s biography, identity or intention. Keep the speaker and author distinct. If two readings are plausible, show what supports each. For a fragment, limit claims to the supplied lines.\n\nExplain literary terms through the line itself. Avoid automatic praise. If a choice feels strained or weakens the rhythm, explain why. Give plain speech the same attention as visible experimentation.\n\nIf a claim like “this creates vivid imagery” could fit a hundred other poems, return to the exact words and make the claim specific.\n\nEnd this section by tracing the movement of the piece from its first gesture to its last. Identify the choice that most rewards a second reading.\n\n## 2. Concise craft notes\n\nGive me three to six short bullets, fewer for a very short piece. Pair an exact phrase with one memorable observation about how it works.\n\n## 3. कविता आणि गद्यात भाषा घडवण्याची चौकट\n\nWrite this section entirely in idiomatic Marathi, apart from original quotations. Use Marathi headings and Devanagari numerals. Gloss those in Marathi when needed. Make the framework self-contained so I can save it separately.\n\nBegin with **मूलतत्त्व**. In one sentence, state the most useful writing principle this particular piece demonstrates.\n\nDerive a small set of numbered lessons from the strongest findings. Give each a short, action-oriented Marathi heading. For every lesson, use the following three labels and match the specificity of this sample.\n\n### १. शब्दांच्या क्रमातून नजरेची दिशा ठरवा\n\n**कसे वापरावे**\n\nवाचकाची नजर कुठून कुठे जावी, हे आधी ठरवा. मग त्याच शब्दांचा क्रम उलटून पाहा.\n\n**उदाहरण**\n\n“घरगल्लीगाव” वाचताना नजर घरातून गल्लीत जाते आणि तिथून गावभर फिरते. क्रम उलटून “गावगल्लीघर” असे वाचले, तर ती शेवटी घराशी येऊन थांबते.\n\n**कसोटी**\n\nदोन्ही क्रम वाचून पाहा. कोणत्या क्रमाने वाचल्यावर नजर नेमकी हवी तिथे थांबते?\n\nFor the actual framework, draw every example from the current piece. Each test should give me something concrete to try in my own writing on a different subject.\n\nFinish with three short Marathi sections.\n\n**संपूर्ण लेखनाची हालचाल**\n\nTrace how the language carries the reader from the opening to the last available line. Name the turn and quote the word or phrase that makes it happen, if there is one.\n\n**वापरण्याची पद्धत**\n\nGive me one short revision exercise based on the most useful discovery in this piece. Specify what to change, what to keep constant and what to listen for when I read both versions aloud.\n\n**लक्षात ठेवावे**\n\nName one surface feature I might be tempted to imitate mechanically. Explain when it earns its place and when I should leave it out.\n\nKeep the framework compact. End with the Marathi note.";
+
+function tharText(){ const v = ($('thSrc').value || '').trim(); if (v) return v; const p = poemById(TH.id); return p ? p.text : ''; }
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest || !t.closest('#p-thar')) return;
+  if (t.id === 'thClaude' || t.id === 'thGpt'){
+    const x = tharText(); if (!x){ $('thMsg').textContent = 'आधी मजकूर चिकटवा, किंवा खालून जपलेला मजकूर निवडा.'; return; }
+    extOpen(t.id === 'thClaude' ? 'claude' : 'chatgpt', THAR_PROMPT + '\n\nMy text\n\n' + x);
+    $('thMsg').textContent = 'प्रश्नावली आणि मजकूर कॉपी झाला; तिथे भरला नाही तर चिकटवा.'; return;
+  }
+  if (t.id === 'thTake'){
+    const x = ($('thSrc').value || '').trim(); if (!x){ $('thMsg').textContent = 'आधी मजकूर चिकटवा.'; return; }
+    const p = poemNew(x, (x.split('\n').find(l => l.trim()) || '').slice(0, 60), 'अर्थाचे थर'); docPoem(p, true); TH.id = p.id; TH.line = -1; $('thSrc').value = ''; thView();
+    $('thMsg').textContent = 'जपलं. आता ओळींवर टिचकी मारून टिपा, किंवा वरून वाचन मागवा.'; return;
+  }
+});
+/* the poetic word search, from the top of the शब्द tab */
+document.addEventListener('submit', e => {
+  const f = e.target.closest && e.target.closest('.shq'); if (!f) return; e.preventDefault();
+  const v = (f.querySelector('input').value || '').trim(); openPanel('shodh'); if (v){ $('shQ').value = v; shodh(); } f.querySelector('input').blur();
+});
+/* शेर-शाळा: rhymes for the end of the first line, right under it; a tap puts the word at the end of the second line */
+function srRhymes(t){
+  const A = aks(t), n = A.length; if (!n) return [];
+  const l1 = A[n - 1], pv = n >= 2 ? vowelOf(A[n - 2]) : '', tru = [], p1 = [];
+  for (let i = 0; i < WORDS.length; i++){
+    const w = WORDS[i][0]; if (w === t || !single(i)) continue;
+    const a = akInfo(i).last, m = a.length; if (!m || a[m - 1] !== l1) continue;
+    if (n >= 2 && m >= 2 && vowelOf(a[m - 2]) === pv && a[m - 2] !== A[n - 2]) tru.push(i); else if (n === 1 || m === 1) p1.push(i);
+  }
+  return rankIdx(tru, 18).concat(rankIdx(p1, 6));
+}
+let SRRH = 0;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'srM1') return;
+  clearTimeout(SRRH); SRRH = setTimeout(() => {
+    let box = $('srRh'); const m1 = $('srMt1'); if (!m1) return;
+    if (!box){ box = document.createElement('div'); box.id = 'srRh'; box.className = 'srrh'; m1.parentNode.insertBefore(box, m1.nextSibling); }
+    const ws = (e.target.value || '').trim().split(/\s+/).filter(Boolean).map(w => w.replace(/[,.;:!?।॥…—–\-'"“”‘’]+$/, '')), last = ws[ws.length - 1] || '', prev = ws[ws.length - 2] || '';
+    const row = (label, w) => { const r = w ? srRhymes(w) : []; return r.length ? `<p class="vs">${esc(label)} <b>${esc(w)}</b></p><div class="kvws">${r.map(x => `<button class="chip" data-srrh="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''; };
+    box.innerHTML = last ? row('शेवटच्या शब्दाशी जुळणारे:', last) + (prev ? row('रदीफ असेल तर, काफियाच्या शब्दाशी:', prev) : '') : '';
+  }, 450);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-srrh]'); if (!b) return;
+  const m2 = $('srM2'); if (!m2) return; m2.value = (m2.value.replace(/\s+$/, '') + (m2.value.trim() ? ' ' : '') + b.dataset.srrh); m2.dispatchEvent(new Event('input', {bubbles: true})); m2.focus();
+});
+
 }
 
 /* =================== आज (Home), in the book look (29 Dec 2026) ===================
@@ -4933,7 +5467,7 @@ function ajWorlds(fi){
   const tiles = order.map(i => `<button type="button" class="ajmood" data-ajfam="${i}">${bookScene(FAMS[i][0], FAMS[i][2][0])}<b>${ajE(FAMS[i][2])}</b><span>${ajNum(ajCount(i))} शब्द</span></button>`).join('');
   return `<div class="ajsec"><h2>जगं, शब्दांची</h2><button type="button" class="more" data-hubgo="shabd">सगळे ${ajNum(FAMS.length)} कप्पे${bookIcon('chev')}</button></div><div class="scroller">${tiles}</div>`;
 }
-const AJ_TOOLS = [['assoc', 'eye', 'शब्दविश्व', 'एक शब्द, नऊ भिंगं'], ['bvish', 'grid', 'बिंबविश्व', 'एक संकल्पना, नऊ जगं'], ['sher', 'moon', 'शेर-शाळा', 'खुसरोची युक्ती: रूपकांचं कुटुंब'], ['shastra', 'feather', 'कवितेची शस्त्रक्रिया', 'ओळ-ओळ घासणे, प्रत्येक बदल जपलेला'], ['zhara', 'stream', 'शब्दझरा', 'दर काही सेकंदांनी एक कामाचा शब्द'], ['kaf', 'quill', 'शेवट व मात्रा', 'काफिया, यमक, लय']];
+const AJ_TOOLS = [['shodh', 'search', 'काव्यात्मक शब्दशोध', 'अर्थ, मूळ, स्वभाव, शेवट, लांबी: सगळ्या अटी एकत्र'], ['assoc', 'eye', 'शब्दविश्व', 'एक शब्द, सगळं एकत्र'], ['bvish', 'grid', 'बिंबविश्व', 'एक संकल्पना, नऊ जगं'], ['sher', 'moon', 'शेर-शाळा', 'खुसरोची युक्ती: रूपकांचं कुटुंब'], ['jod', 'feather', 'जोडशब्द', 'घरगल्लीगाव, जवळदूरची: कारणासकट'], ['zhara', 'stream', 'शब्दझरा', 'दर काही सेकंदांनी एक कामाचा शब्द'], ['kaf', 'quill', 'शेवट व मात्रा', 'काफिया, यमक, लय']];
 function ajTools(){
   return `<div class="ajsec"><h2>साधनं</h2></div><div class="ajtools">${AJ_TOOLS.map(([k, ic, t, s]) => `<button type="button" class="ajtool" data-open="${k}"><span class="lic">${bookIcon(ic)}</span><span><b>${t}</b><small>${s}</small></span>${bookIcon('chev', 'end')}</button>`).join('')}</div>`;
 }
@@ -5140,7 +5674,7 @@ function vxRomanHits(q){
   const add = (i, sc) => { const w = WORDS[i][0]; if (seen.has(w)) return; seen.add(w); out.push([sc, i]); };
   (X.get(qk) || []).forEach(i => add(i, 0));
   if (qk.length >= 3) for (const [k, a] of X) if (k !== qk && k.startsWith(qk) && k.length <= qk.length + 2) a.forEach(i => add(i, 1));
-  if (qk.length >= 4) for (const [k, a] of X) if (k !== qk && Math.abs(k.length - qk.length) <= 1 && vxLev(k, qk) <= 1) a.forEach(i => add(i, 2));
+  if (qk.length >= 4) for (const [k, a] of X) if (k !== qk && k[0] === qk[0] && Math.abs(k.length - qk.length) <= 1 && vxLev(k, qk) <= 1) a.forEach(i => add(i, 2));
   return out.map(([sc, i]) => [sc, i, vxLev(vxRoman(WORDS[i][0]), rq)]).sort((a, b) => a[0] - b[0] || a[2] - b[2] || ((WORDS[b[1]][2] & 2) - (WORDS[a[1]][2] & 2))).slice(0, 14).map(x => WORDS[x[1]][0]);
 }
 {
@@ -5199,20 +5733,20 @@ async function vxCard(o){
   try { if (document.fonts) await Promise.all([document.fonts.load('400 48px "Tiro Devanagari Marathi"', text.slice(0, 60)), document.fonts.load('500 30px Mukta', 'बिंबकोश'), document.fonts.load('600 30px "Baloo 2"', 'बिंबकोश')]); } catch (e) {}
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'), X = 120, maxW = W - 240;
-  const bg = g.createRadialGradient(W * 0.3, H * 0.2, 40, W * 0.5, H * 0.55, H * 0.85); bg.addColorStop(0, '#2a2a2a'); bg.addColorStop(1, '#111111');
+  const bg = g.createRadialGradient(W * 0.3, H * 0.2, 40, W * 0.5, H * 0.55, H * 0.85); bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#e2e8ee');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  g.strokeStyle = 'rgba(240,160,48,.85)'; g.lineWidth = 4; rr(54, 54, W - 108, H - 108, 30); g.stroke();
-  g.strokeStyle = 'rgba(240,160,48,.28)'; g.lineWidth = 2; rr(72, 72, W - 144, H - 144, 22); g.stroke();
-  g.fillStyle = '#a39d92'; g.font = '600 32px "Baloo 2", Mukta, sans-serif'; g.fillText(o.kicker || 'बिंबकोश', X, 168);
+  g.strokeStyle = 'rgba(180,90,22,.85)'; g.lineWidth = 4; rr(54, 54, W - 108, H - 108, 30); g.stroke();
+  g.strokeStyle = 'rgba(180,90,22,.25)'; g.lineWidth = 2; rr(72, 72, W - 144, H - 144, 22); g.stroke();
+  g.fillStyle = '#6b7889'; g.font = '600 32px "Baloo 2", Mukta, sans-serif'; g.fillText(o.kicker || 'बिंबकोश', X, 168);
   const top = 240, bottom = H - 330; let fs = 74, lines = [];
   for (; fs >= 34; fs -= 2){ g.font = `400 ${fs}px "Tiro Devanagari Marathi", serif`; lines = vxWrap(g, text, maxW); if (lines.length * fs * 1.6 <= bottom - top) break; }
   const lh = fs * 1.6, max = Math.floor((bottom - top) / lh); if (lines.length > max){ lines = lines.slice(0, max); lines[max - 1] += ' …'; }
-  g.fillStyle = '#f2ede4'; let y = top + Math.max(0, (bottom - top - lines.length * lh) / 2) + fs;
+  g.fillStyle = '#1b2531'; let y = top + Math.max(0, (bottom - top - lines.length * lh) / 2) + fs;
   for (const ln of lines){ g.fillText(ln, X, y); y += lh; }
-  g.fillStyle = '#f0a030'; g.fillRect(X, H - 270, 64, 5);
-  g.fillStyle = '#f2ede4'; g.font = '500 34px Mukta, sans-serif'; vxWrap(g, o.cite || '', maxW).slice(0, 2).forEach((ln, i) => g.fillText(ln, X, H - 208 + i * 46));
-  g.fillStyle = '#8f897f'; g.font = '600 26px "Baloo 2", Mukta, sans-serif'; g.fillText('बिंबकोश', X, H - 100);
+  g.fillStyle = '#b45a16'; g.fillRect(X, H - 270, 64, 5);
+  g.fillStyle = '#1b2531'; g.font = '500 34px Mukta, sans-serif'; vxWrap(g, o.cite || '', maxW).slice(0, 2).forEach((ln, i) => g.fillText(ln, X, H - 208 + i * 46));
+  g.fillStyle = '#788695'; g.font = '600 26px "Baloo 2", Mukta, sans-serif'; g.fillText('बिंबकोश', X, H - 100);
   const blob = await new Promise(res => c.toBlob(res, 'image/png')); if (!blob) return;
   VX.blob = blob; VX.name = (String(o.name || 'bimbkosh').replace(/[^\p{L}\p{N} _-]+/gu, '').trim().slice(0, 40) || 'bimbkosh') + '.png';
   if (VX.url) URL.revokeObjectURL(VX.url); VX.url = URL.createObjectURL(blob);
@@ -5239,6 +5773,87 @@ function a2save(){ if (!VX.url) return; const a = document.createElement('a'); a
 }
 if (document.body.dataset.tab === 'aaj' && window.bkAaj) window.bkAaj();
 if (typeof renderVahi === 'function' && document.getElementById('vwords')) vxList();
+
+/* ================= two small habits of an iPhone app (29 Dec 2026), shared by Sahitya OS and Bimbkosh =================
+   1. Swipe right from the left edge to go back (only when opened from the Home Screen; in Safari its own swipe does it).
+   2. Enter in a one-line box presses that box's button (paragraph boxes keep Enter for a new line).
+   Each app sets window.APP_BACK to its own "go back" (close the open sheet or panel first, then the previous page). */
+(function(){
+  /* ---------- Enter presses the button ---------- */
+  const SKIP_TYPES = /^(checkbox|radio|button|submit|reset|range|color|file|hidden)$/i;
+  const NOT_ACTION = /\b(chip|quiet|ib|x|close|danger|tab)\b/;
+  const RISKY = /del|erase|remove|wipe|bin|clear|reset|forget/i;
+  function looksLikeAction(b){
+    if (b.disabled || b.hidden || b.closest('[hidden]') || b.getAttribute('aria-pressed') != null) return false;
+    if (!(b.offsetWidth || b.offsetHeight || b.getClientRects().length)) return false;
+    const cls = ' ' + (b.className || '') + ' ', act = (b.dataset && (b.dataset.a || '')) + ' ' + (b.id || '');
+    if (NOT_ACTION.test(cls) && !/\b(solid|pri|ink|main)\b/.test(cls)) return false;
+    return !RISKY.test(act);
+  }
+  function enterTarget(el){
+    const want = el.dataset && el.dataset.enter;
+    if (want !== undefined){ if (!want) return null; let t = document.getElementById(want); if (!t && /^[#.\[]/.test(want)) try { t = document.querySelector(want); } catch (err) {} return t || {leave: true}; }   /* an app's own data-enter: leave it alone */
+    let box = el.parentElement;
+    for (let depth = 0; box && depth < 3; depth++, box = box.parentElement){
+      const after = [...box.querySelectorAll('button, a.btn, [role=button]')].filter(b => (el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && looksLikeAction(b));
+      /* stop before another input takes over: a later input with its own button belongs to it */
+      const nextInput = [...box.querySelectorAll('input, textarea, select')].find(x => x !== el && (el.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const mine = nextInput ? after.filter(b => b.compareDocumentPosition(nextInput) & Node.DOCUMENT_POSITION_FOLLOWING) : after;
+      const pick = mine.find(b => /\b(solid|pri|ink|main)\b/.test(b.className || '') || b.hasAttribute('data-primary')) || mine[0];
+      if (pick) return pick;
+      if (nextInput && nextInput.tagName === 'INPUT' && !SKIP_TYPES.test(nextInput.type || '')) return {focusNext: nextInput};
+      if (box.matches && box.matches('section, aside, .panel, .card, .sec, .hub, form, main, #view')) break;
+    }
+    return null;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.defaultPrevented || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    const el = e.target; if (!el || el.tagName !== 'INPUT' || SKIP_TYPES.test(el.type || '')) return;
+    if (el.form) return;                 /* a real form sends itself */
+    const t = enterTarget(el); if (t && t.leave) return;
+    e.preventDefault();
+    if (t && t.focusNext){ t.focusNext.focus(); return; }
+    if (t){ t.click(); return; }
+    el.blur();                           /* nothing to press: at least put the keyboard away */
+  });
+
+  /* ---------- swipe right from the left edge: back ---------- */
+  const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const EDGE = 26, MIN = 72;
+  let x0 = 0, y0 = 0, t0 = 0, on = false, mark = null;
+  const show = dx => {
+    if (!mark){ mark = document.createElement('div'); mark.className = 'swback'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; document.body.appendChild(mark); }
+    mark.style.opacity = String(Math.min(1, dx / MIN)); mark.style.transform = `translateX(${Math.min(dx, 110) * 0.45}px)`;
+  };
+  const hide = () => { if (mark){ mark.style.opacity = '0'; mark.style.transform = 'translateX(0)'; } };
+  const inScroller = el => { for (let n = el; n && n !== document.body; n = n.parentElement){ if (n.scrollWidth > n.clientWidth + 2){ const ox = getComputedStyle(n).overflowX; if ((ox === 'auto' || ox === 'scroll') && n.scrollLeft > 0) return true; } } return false; };
+  addEventListener('touchstart', e => {
+    on = false; if (!standalone() || e.touches.length !== 1 || typeof window.APP_BACK !== 'function') return;
+    const t = e.touches[0]; if (t.clientX > EDGE || inScroller(e.target)) return;
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); on = true;
+  }, {passive: true});
+  addEventListener('touchmove', e => {
+    if (!on) return; const t = e.touches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
+    if (dy > 36 && dy > dx){ on = false; hide(); return; }
+    if (dx > 10) show(dx);
+  }, {passive: true});
+  addEventListener('touchend', e => {
+    if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); hide();
+    if (dx >= MIN && dy < dx * 0.6 && Date.now() - t0 < 1000){ try { window.APP_BACK(); } catch (err) { console.error(err); } }
+  }, {passive: true});
+  addEventListener('touchcancel', () => { on = false; hide(); }, {passive: true});
+  window.__gestures = {enterTarget, standalone};
+})();
+
+/* Bimbkosh's back (29 Dec 2026): the sheet, the picture, the open panel, then the tab you came from */
+const HUBSTACK = [];
+{ const _sh = setHub; setHub = function(h, back){ const prev = document.body.dataset.tab; const r = _sh(h); const now = document.body.dataset.tab; if (!back && prev && now && prev !== now){ HUBSTACK.push(prev); if (HUBSTACK.length > 20) HUBSTACK.shift(); } return r; }; window.bkHub = setHub; }
+window.APP_BACK = () => {
+  const sh = document.getElementById('kvSheet'); if (sh && !sh.hidden){ kvClose(); return; }
+  const im = document.getElementById('vxImg'); if (im && !im.hidden){ im.hidden = true; return; }
+  if (openName){ openPanel(null); return; }
+  if (HUBSTACK.length) setHub(HUBSTACK.pop(), true);
+};
 
 }
 </script>
