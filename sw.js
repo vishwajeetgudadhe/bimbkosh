@@ -1,5 +1,5 @@
 /* Bimbkosh: keeps the app usable without a connection. build.py fills in the version and the file list. */
-const V = 'bk-21d4d7917820';
+const V = 'bk-e8ddc7fc8f19';
 const SHELL = ["./", "index.html", "manifest.webmanifest", "fonts.css", "idx.json", "topics.txt", "shabdakosh.json", "molidx.json", "shala.json", "icon-512.png", "apple-touch-icon.png", "icon-maskable.png"];
 /* the poet's tools' data (meaning vectors and pairs, ~2 MB): kept across app updates, replaced only when it changes */
 const KV = 'bk-keep-kv-6e7e6f255a';
