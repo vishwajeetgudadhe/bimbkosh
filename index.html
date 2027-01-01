@@ -805,6 +805,11 @@ textarea{border-radius:20px!important}
 .mahe{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);font:400 15px/1.6 Mukta,sans-serif;color:var(--ink)}
 .mahe b{display:block;font-weight:600;font-size:13.5px;color:var(--acc)}
 .opth{margin:0 2px 4px;font:400 14.5px/1.5 Mukta,sans-serif;color:var(--muted)}.opth[hidden]{display:none}
+/* शब्दझरा: which kind of word, one joined row that always fits */
+.zseg{display:flex;gap:2px;max-width:520px;margin:10px 0 8px;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--s1)}
+.zseg button{all:unset;box-sizing:border-box;flex:1 1 auto;min-height:38px;padding:0 6px;display:grid;place-items:center;border-radius:999px;cursor:pointer;font:500 14px/1.2 Mukta,sans-serif;color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.zseg button[aria-pressed=true]{background:var(--s3);font-weight:600}
+.zseg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .rnext{order:99;margin-top:28px;padding-top:4px}.rnext h3{margin:0 0 8px;font-size:18px}
 /* tabs and lists: the line under a name is there to be read */
 .ajtool small{font-size:14px;line-height:1.46;color:var(--muted)}
@@ -1032,7 +1037,8 @@ textarea{border-radius:20px!important}
 <aside class="panel wide" id="p-zhara" hidden aria-label="शब्दझरा">
   <div class="vh"><h2>शब्दझरा</h2><button class="btn" data-close>बंद करा</button></div>
   <p class="vs">हाताने निवडलेले उपयोगी शब्द आणि मोल्सवर्थचे जुने शब्द, एकामागून एक. आवडला की ठेवा; थांबवा, मागे जा, किंवा त्याच कप्प्यातले आणखी. डावीकडे सरकवलं की पुढचा.</p>
-  <div class="chips" style="margin:8px 0"><button class="chip" data-zm="all" aria-pressed="true">सगळे उपयोगी</button><button class="chip" data-zm="thos" aria-pressed="false">ठोस वस्तू</button><button class="chip" data-zm="kriya" aria-pressed="false">क्रिया</button><button class="chip" data-zm="indriya" aria-pressed="false">इंद्रियं</button><button class="chip" data-zm="door" aria-pressed="false">दूरचे जग</button><button class="chip" data-zm="new" aria-pressed="false">वहीत नसलेले</button><button class="chip" data-zm="mol" aria-pressed="false">फक्त मोल्सवर्थ</button><button class="chip" id="zMol" aria-pressed="true">मोल्सवर्थही मिसळा</button></div>
+  <div class="chips" style="margin:8px 0" role="group" aria-label="कुठले शब्द"><button class="chip" data-zm="all" aria-pressed="true">सगळे उपयोगी</button><button class="chip" data-zm="thos" aria-pressed="false">ठोस वस्तू</button><button class="chip" data-zm="indriya" aria-pressed="false">इंद्रियं</button><button class="chip" data-zm="door" aria-pressed="false">दूरचे जग</button><button class="chip" data-zm="new" aria-pressed="false">वहीत नसलेले</button><button class="chip" data-zm="mol" aria-pressed="false">फक्त मोल्सवर्थ</button><button class="chip" id="zMol" aria-pressed="true">मोल्सवर्थही मिसळा</button></div>
+  <div class="zseg" id="zTypes" role="group" aria-label="शब्दप्रकार"><button type="button" data-zt="-1" aria-pressed="true">सगळे</button><button type="button" data-zt="0" aria-pressed="false">नाम</button><button type="button" data-zt="2" aria-pressed="false">विशेषण</button><button type="button" data-zt="1" aria-pressed="false">क्रियापद</button><button type="button" data-zt="3" aria-pressed="false">क्रियाविशेषण</button></div>
   <div class="zcard" id="zCard" aria-live="polite"><div class="zw ww" id="zWord" role="button" tabindex="0">…</div><div class="zm" id="zMeta"></div><div class="zg" id="zGloss"></div><div class="zg2" id="zMolG"></div></div>
   <div class="vrow zbar"><button class="btn" id="zPrev" aria-label="आधीचा"><i data-ic="prev"></i></button><button class="btn solid" id="zPlay" aria-pressed="false">चालू करा</button><button class="btn" id="zNext" aria-label="पुढचा"><i data-ic="next"></i></button><button class="btn solid2" id="zAdd">+ वहीत ठेवा</button></div>
   <div class="vrow"><label class="vs" for="zSec">वेग</label><input type="range" id="zSec" min="1" max="8" step="1" value="2" style="flex:1 1 120px"><span class="vs" id="zSecV">2 से.</span><select class="sel" id="zFam" aria-label="कप्पा"></select></div>
@@ -2690,18 +2696,24 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && windo
 if (window.BK_PWA){ $('backup').hidden = false; $('vahiS').textContent = 'ही वही या फोनवर राहते. अधूनमधून प्रत Files मध्ये ठेवा.'; const fs = $('footStore'); if (fs) fs.textContent = 'वही, मसुदा, शब्दसंग्रह, बोलीच्या नोंदी आणि सरावाची प्रगती या फोनवरच राहते. अधूनमधून वहीतून प्रत घ्या.'; }
 
 /* ---------- शब्दझरा: a stream of useful words, one every few seconds ---------- */
-const ZH = {timer: null, on: false, list: [], hist: [], cur: -1, sec: 2, mode: 'all', fam: -1, n: 0, mol: LS.get('bk.zmol') !== 'off'};
+const ZH = {timer: null, on: false, list: [], hist: [], cur: -1, sec: 2, mode: 'all', type: ['0', '1', '2', '3'].includes(LS.get('bk.ztype')) ? +LS.get('bk.ztype') : -1, fam: -1, n: 0, say: '', mol: LS.get('bk.zmol') !== 'off'};
 const SENSE_F = new Set(['nad', 'ujed', 'rang', 'pot', 'gandh', 'ol', 'jal', 'sparsh']);
+/* शब्दप्रकार. Molesworth puts conjunctions, pronouns, case-words and cries under the same mark as adverbs (ZNOT), and some headwords are only
+   parts of a phrase (जावयाचा): neither is a word to stop at, so the stream leaves them out. ZADJ: adjectives the sorted list keeps with the adverbs. */
+const ZT = ['नाम', 'क्रियापद', 'विशेषण', 'क्रियाविशेषण', 'वाक्प्रचार'], ZADJ = new Set('उकिडवा तिरका ओझरता उपडा पालथा तिरपा उलटा'.split(' '));
+const ZNOT = new Set('आपण बडेजाव ठाय पासून हो मी हा हां बरीक नको नये की कडून बाजत लागी देखीत पर्यंत सु अरे यद्यपि द्वारा तू अन तकट मारून फे हस्ते दा सकट प्रत्युत स्वस्ति झे मध्ये रामचर्चा जे प्रीत्यर्थ मुखे यद् पेक्षां किं शाने आदिकरून पैकी झ्या पोटी अस्मादिक तडबा संगे कटकटा इस्तकबीलतागायत इस्तकबील नेति साही दुरकी दिढे साती दुणे पांची दाही तिरकी त्रिकी एके छू शुक्क छुक् छुछु युयु हड्या हडि तिर थिर कुड कुर्र यू हुच हैक थैक दगे झाझा कुलुलु कू थू हूप शुत् हत् हुडुत्त हू मौजे ढुस्स मर्याद पे वेरी करवी जावत् कोणचा कवण्या कवण कायी जेका नो कारणे कन दिशी परंतु हून बिन विना वाचून बिगर वंत वरता अड कोहं सोहम् अथ वती दुर् यर्हि अथवा वेळां पढे नि नास्ति चि जर्द गत्या वत् अंगून अभि अप अव अनु त्राहि डसाण डाहण करून उपरि ती पां शके तोबातोबा हराशिवा हे धर्मास ऐता संगाती सगट धा तस्मात् डेहे अस्मत् त्वत् युष्मद् मप माते आम्ही तुम्ही ते तो जो या यद्वा वा नी आणि किंवा नातरि जै जरून जरकरता यदि जरींपण म्हणूनसाठी बलकी हायहाय अहाय छे फिश्श ऊंहुं हाया हंजी फेंफे जायगड्या अग ये लगे नका जाणऊ अपेक्षया बाबे करितां करीव लागुनी अजतरफ तागाईत पावेतों तहद् माझारी शिवाई काई कंचा एकोद्दरशे फुकी वांटचा काय होऊन कई दिगर सदरहू येर आपुला स्व शर्मा कोणी अस्तु ओम् तरी तथा तरच नाहींतरी सकळ मत् अण्णा कोणएक हंहं फुस्स वास्तु तथापि तदपि कश्चन गे माझा आमचा माजा मदीय अस्मदीय कोणेएक डुस झा शेनि शिने अहाहा गा घ्या भले भल्ला हंगे हिंगे हंगये म्यौ ट्याहां किर इस हैता लहाय लाय लाह्य अगगाई हंमा तथास्तु युष्मादिक एषादिक नमोनमः हुस्स पासी विषईं प्रभृति गिर्द एवं किंच तऱ्ही छिछि पिपि पप वांञ इतरञ अंतः बहिः नांवनिशीवार किमपि आदींचे पुढच्या तोंडचे हातचे मात्र हुर लहा बद्द निगता बसभाई बादजसलाम स्वस्तिक्षेम आमुते नित्रस आगस वज पस्त थत्त मिना तंत किण्ण अळग अलम्'.split(' '));
+const zType = x => x[1] === 3 && ZADJ.has(x[0]) ? 2 : x[1];
+const zWhole = x => !x[0].includes('-') && !(x[1] === 3 && (ZNOT.has(x[0]) || x[0].endsWith('चा'))) && !(x[1] === 1 && !x[0].endsWith('णे')) && !(x[1] === 0 && /[ािीुूेों]चा$/.test(x[0]));
 function zharaPool(){
   const out = [], mol = [];
   for (let i = 0; i < WORDS.length; i++){
     const x = WORDS[i], m = (x[2] & 32) && good(i);
     if (ZH.mode === 'mol' ? !m : !((x[2] & 2) || (m && ZH.mol))) continue;
-    if (x[0].includes(' ') || CLICHE.has(x[0]) || NOISE.has(x[0])) continue;
-    const f = FAMS[x[4]], band = f[1];
+    if (x[0].includes(' ') || CLICHE.has(x[0]) || NOISE.has(x[0]) || (m && !zWhole(x))) continue;
+    const f = FAMS[x[4]], band = f[1], p = zType(x);
+    if (ZH.type >= 0 && p !== ZH.type) continue;
     if (ZH.fam >= 0 && x[4] !== ZH.fam) continue;
-    if (ZH.mode === 'thos' && !(band === 'mat' && x[1] === 0)) continue;
-    if (ZH.mode === 'kriya' && x[1] !== 1) continue;
+    if (ZH.mode === 'thos' && !(band === 'mat' && (p === 0 || ZH.type >= 0))) continue;
     if (ZH.mode === 'indriya' && !SENSE_F.has(f[0])) continue;
     if (ZH.mode === 'door' && band !== 'info') continue;
     if (ZH.mode === 'new' && VSET.has(x[0])) continue;
@@ -2714,7 +2726,7 @@ function zharaShow(i){
   const x = WORDS[i], r = meaningOf(i), saved = VSET.has(x[0]);
   $('zWord').textContent = x[0];
   $('zWord').dataset.w = x[0];
-  $('zMeta').textContent = FAMS[x[4]][2] + ' · ' + SUBS[x[3]][2] + ' · ' + ['नाम', 'क्रियापद', 'विशेषण', 'क्रियाविशेषण', 'वाक्प्रचार'][x[1]] + (x[2] & 32 ? ' · मोल्सवर्थ' : '');
+  $('zMeta').textContent = FAMS[x[4]][2] + ' · ' + SUBS[x[3]][2] + ' · ' + ZT[zType(x)] + (x[2] & 32 ? ' · मोल्सवर्थ' : '');
   $('zGloss').textContent = r && x[5] >= 0 ? r[0] : '';
   $('zMolG').textContent = '';
   molShort(x[0]).then(g => { if (ZH.hist[ZH.cur] === i) $('zMolG').textContent = g ? (x[5] >= 0 ? 'मोल्सवर्थ: ' : '') + g : ''; });
@@ -2735,7 +2747,29 @@ function zharaPrev(){ if (ZH.cur > 0){ zharaStop(); ZH.cur--; zharaShow(ZH.hist[
 function zharaTick(){ clearInterval(ZH.timer); ZH.timer = setInterval(zharaNext, ZH.sec * 1000); }
 function zharaPlay(){ ZH.on = true; $('zPlay').textContent = 'थांबवा'; $('zPlay').setAttribute('aria-pressed', 'true'); zharaTick(); }
 function zharaStop(){ ZH.on = false; clearInterval(ZH.timer); if ($('zPlay')){ $('zPlay').textContent = 'चालू करा'; $('zPlay').setAttribute('aria-pressed', 'false'); } }
-function zharaRestart(){ ZH.list = zharaPool(); ZH.cur = ZH.hist.length - 1; zharaNext(); if (ZH.on) zharaTick(); }
+/* three filters work together: which words, which type, which family. The one just touched always holds; if nothing fits them all, another gives way and a line says so. */
+const ZF = {
+  mode: {on: () => ZH.mode !== 'all', off: () => { ZH.mode = 'all'; }, name: () => (document.querySelector(`[data-zm="${ZH.mode}"]`) || {textContent: ''}).textContent, keep: () => ZH.mode, back: v => { ZH.mode = v; }},
+  type: {on: () => ZH.type >= 0, off: () => { ZH.type = -1; }, name: () => ZT[ZH.type], keep: () => ZH.type, back: v => { ZH.type = v; }},
+  fam: {on: () => ZH.fam >= 0, off: () => { ZH.fam = -1; }, name: () => FAMS[ZH.fam][2], keep: () => ZH.fam, back: v => { ZH.fam = v; }}
+};
+function zharaRestart(by){
+  ZH.list = zharaPool(); ZH.say = '';
+  if (!ZH.list.length){
+    const L = ['mode', 'type', 'fam'].filter(k => k !== by && ZF[k].on()), me = by && ZF[by].on() ? ZF[by].name() : '', say = y => me ? `‘${me}’ आणि ‘${y}’ दोन्हींत बसणारा शब्द नाही, म्हणून ‘${y}’ काढलं.` : `‘${y}’ मध्ये आता एकही शब्द उरत नाही, म्हणून ते काढलं.`;
+    for (const k of L){ const v = ZF[k].keep(), y = ZF[k].name(); ZF[k].off(); ZH.list = zharaPool(); if (ZH.list.length){ ZH.say = say(y); break; } ZF[k].back(v); }
+    if (!ZH.list.length && L.length){ ZH.say = say(L.map(k => ZF[k].name()).join(', ')); L.forEach(k => ZF[k].off()); ZH.list = zharaPool(); }
+  }
+  if (by === 'type' || by === 'mode') ZH.by = by;
+  LS.set('bk.ztype', String(ZH.type)); zharaMarks();
+  ZH.cur = ZH.hist.length - 1; zharaNext(); if (ZH.on) zharaTick();
+}
+function zharaMarks(){
+  document.querySelectorAll('[data-zm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zm === ZH.mode)));
+  document.querySelectorAll('[data-zt]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.zt === ZH.type)));
+  if ($('zFam').value !== String(ZH.fam)) $('zFam').value = String(ZH.fam);
+  if (window.zharaHint) window.zharaHint();
+}
 function zharaSave(){
   const i = ZH.hist[ZH.cur]; if (i === undefined) return; const w = WORDS[i][0];
   addWord(w); VAHI.lex = VAHI.lex || {}; if (!VAHI.lex[w]) VAHI.lex[w] = {where: 'शब्दझरा', note: '', at: new Date().toISOString()};
@@ -2748,15 +2782,16 @@ document.addEventListener('click', e => {
   else if (t.id === 'zAdd') zharaSave();
   else if (t.id === 'zNext'){ zharaNext(); if (ZH.on) zharaTick(); }
   else if (t.id === 'zPrev') zharaPrev();
-  else if (t.id === 'zMore'){ const i = ZH.hist[ZH.cur]; if (i !== undefined){ ZH.fam = WORDS[i][4]; $('zFam').value = String(ZH.fam); zharaRestart(); } }
+  else if (t.id === 'zMore'){ const i = ZH.hist[ZH.cur]; if (i !== undefined){ ZH.fam = WORDS[i][4]; zharaRestart('fam'); } }
   else if (t.id === 'zWorld'){ const w = $('zWord').dataset.w; if (w){ zharaStop(); openPanel('assoc'); openWorld(w, 'bimb'); } }
   else if (t.id === 'zDraft'){ const ws = ZH.hist.slice(-8).map(j => WORDS[j][0]); addToDraft(ws.join(' · ')); $('zSaved').textContent = 'शेवटचे ८ शब्द मसुद्यात गेले.'; }
   else if (t.id === 'zMol'){ ZH.mol = !ZH.mol; LS.set('bk.zmol', ZH.mol ? '' : 'off'); t.setAttribute('aria-pressed', String(ZH.mol)); zharaRestart(); }
-  else if (t.dataset && t.dataset.zm){ ZH.mode = t.dataset.zm; document.querySelectorAll('[data-zm]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); zharaRestart(); }
+  else if (t.dataset && t.dataset.zm){ ZH.mode = t.dataset.zm; zharaRestart('mode'); }
+  else if (t.dataset && t.dataset.zt){ ZH.type = +t.dataset.zt; zharaRestart('type'); }
 }, true);
 document.addEventListener('change', e => {
   if (e.target.id === 'zSec'){ ZH.sec = +e.target.value || 2; $('zSecV').textContent = ZH.sec + ' से.'; if (ZH.on) zharaTick(); }
-  if (e.target.id === 'zFam'){ ZH.fam = +e.target.value; zharaRestart(); }
+  if (e.target.id === 'zFam'){ ZH.fam = +e.target.value; zharaRestart('fam'); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'zSec'){ $('zSecV').textContent = e.target.value + ' से.'; } });
 document.addEventListener('keydown', e => {
@@ -2766,8 +2801,11 @@ document.addEventListener('keydown', e => {
 /* touch: swipe left for next, right for previous */
 (() => { let x0 = null; const el = $('zCard'); el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true}); el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50){ dx < 0 ? $('zNext').click() : zharaPrev(); } }, {passive: true}); })();
 document.addEventListener('visibilitychange', () => { if (document.hidden && ZH.on){ zharaStop(); ZH.resume = true; } });
-$('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
+/* idioms are never a single word, so that family is not offered here */
+function zFamFill(){ $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => f[0] === 'vak' ? '' : `<option value="${k}">${esc(f[2])}</option>`).join(''); $('zFam').value = String(ZH.fam); }
+zFamFill();
 if ($('zMol')) $('zMol').setAttribute('aria-pressed', String(ZH.mol));
+zharaMarks();
 { const _op = openPanel; openPanel = function(name){ if (name !== 'zhara') zharaStop(); _op(name); if (name === 'zhara'){ if (ZH.cur < 0){ ZH.list = zharaPool(); zharaNext(); } zharaPlay(); } }; }
 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && /^k(End|Beg|Ak|Ma)$/.test(e.target.id)){ e.preventDefault(); kafiya(); } });
@@ -2887,7 +2925,9 @@ const KEYS = new Map(), MOLS = new Set();
 const molKeys = w => (KEYS.get(w) || '').split('|').filter(Boolean);
 const ENGQ = /[a-z]/i;
 const dsalU = (q, hw) => 'https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?qs=' + encodeURIComponent(q) + (hw ? '&searchhws=yes' : '') + '&matchtype=default';
-function modernW(w){ return String(w).trim().replace(/ें$/, 'े').replace(/ीं$/, 'ी').replace(/ूं$/, 'ू').replace(/ें(?=\s)/g, 'े'); }
+/* ‘भुर-कन-कर-दिनी-दिशी’ is how Molesworth lists one sound word with its endings; people say भुरकन */
+const sndW = w => { const m = /^([^-\s]+)((?:-(?:कण|कन|कर|दिनी|दिशीं?|दिन))+)$/.exec(w); return m ? m[1] + (m[2].includes('-कन') ? 'कन' : m[2].includes('-दिशी') ? 'दिशी' : 'कर') : ''; };
+function modernW(w){ return sndW(String(w).trim()) || String(w).trim().replace(/ें$/, 'े').replace(/ीं$/, 'ी').replace(/ूं$/, 'ू').replace(/ें(?=\s)/g, 'े'); }
 const MOLIDX_P = fetch('molidx.json').then(r => r.ok ? r.json() : null).catch(() => null);
 let BUILT; const BUILT_P = new Promise(r => BUILT = r);
 if (WORDS.length) BUILT(); else { const _b = build; build = function(){ _b(); BUILT(); }; }
@@ -2901,17 +2941,19 @@ function appendMol(d){
   const s0 = SUBS.length, f0 = FAMS.length;
   for (const f of d.fams){ FK[f[0]] = FAMS.length; FAMS.push([f[0], f[1], f[2], f[3], f[4], f[5].map(r => s0 + r - 1000)]); MEAN[f[0]] = []; }
   for (const sb of d.subs){ SUBS.push([f0 + sb[0], sb[1], sb[2]]); SUBW.push([]); }
-  const hadBY = BY.size > 0;
-  for (const [w, o, pos, fl, ref] of d.w){
+  const hadBY = BY.size > 0, snd = [], had = new Set(WORDS.map(x => x[0]));
+  for (let [w, o, pos, fl, ref] of d.w){
     const si = ref >= 1000 ? s0 + ref - 1000 : ref; if (!SUBS[si]) continue;
+    const s = sndW(w); if (s){ KEYS.set(s, [...new Set([...molKeys(s), ...molKeys(w)])].join('|')); snd.push([w, s]); if (had.has(s)) continue; w = s; pos = 3; }
     const i = WORDS.length; WORDS.push([w, pos, fl, si, SUBS[si][0], -1]); SUBW[si].push(i); MOLW.add(w);
     if (hadBY){ const a = BY.get(w); if (a) a.push(i); else BY.set(w, [i]); }
   }
   if (!hadBY) corpus0();
+  for (const [w, s] of snd) if (!BY.has(w)) BY.set(w, BY.get(s));   /* a notebook may hold the old spelling */
   GL = null; EXS = null; HANDORDER = null;
 }
 function worldOptions(){
-  $('zFam').innerHTML = '<option value="-1">सगळे कप्पे</option>' + FAMS.map((f, k) => `<option value="${k}">${esc(f[2])}</option>`).join('');
+  zFamFill();
   $('tSel').innerHTML = [0, 1, 2, 3, 4].map(k => `<select class="sel" aria-label="जग ${k + 1}"><option value="rand">कोणतंही जग</option>${WORLDS().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select>`).join('');
 }
 function figsUpdate(){
@@ -6901,8 +6943,8 @@ const MAH = {
     s: ['एक नाम लिहून ‘जोड्या पाहा’ दाबा.', '‘आढळलेले’ वाचा: हे सगळ्यांना माहीत आहे.', '‘यंत्राने जुळवलेले’मधली एक विचित्र जोडी निवडा आणि ती खरी ठरेल असा प्रसंग शोधा. ‘↻ आणखी’ने नव्या जोड्या येतात.', 'आवडलेली जोडी जपा; ती खाली राहते.'],
     e: '‘पाऊस · उगाळणे’: पावसाने अंगण उगाळून काढलं, चंदनासारखं.', n: ['oline', 'alank', 'chhata']},
   zhara: {w: 'कधी काही शोधायचं नसतं; फक्त शब्द डोळ्यांसमोरून जायला हवे असतात. इथे दर काही सेकंदांनी एक कामाचा शब्द येतो, अर्थासकट. विसरलेले शब्द पुन्हा ओळखीचे होतात, आणि मध्येच एखादा शब्द असा थांबवतो की त्यातून ओळ निघते.',
-    s: ['खोली उघडताच झरा सुरू होतो; ‘थांबवा’ दाबलं की थांबतो. वेग १ ते ८ सेकंद ठेवता येतो.', 'शब्दाचं कार्ड डावीकडे सरकवलं की पुढचा शब्द.', 'वरून प्रकार निवडा: ठोस वस्तू, क्रिया, इंद्रियं, किंवा फक्त मोल्सवर्थचे जुने शब्द.', 'आवडला की ‘+ वहीत ठेवा’.'],
-    e: 'बसमध्ये पाच मिनिटं झरा सुरू ठेवा; उतरेपर्यंत वहीत तीन शब्द.', n: ['shika', 'takkar', 'lex']},
+    s: ['खोली उघडताच झरा सुरू होतो; ‘थांबवा’ दाबलं की थांबतो. वेग १ ते ८ सेकंद ठेवता येतो.', 'शब्दाचं कार्ड डावीकडे सरकवलं की पुढचा शब्द.', 'कार्डावरच्या पट्टीतून शब्दप्रकार निवडा: नाम, विशेषण, क्रियापद किंवा क्रियाविशेषण. तुमची निवड पुढच्या वेळीही राहते.', 'त्यावरच्या बटणांतून शब्द कुठले ते निवडा: ठोस वस्तू, इंद्रियं, किंवा फक्त मोल्सवर्थचे जुने शब्द. दोन्ही एकत्र चालतात: ‘इंद्रियं’ आणि ‘विशेषण’ निवडलं की रंग, पोत, गंध सांगणारी विशेषणं.', 'आवडला की ‘+ वहीत ठेवा’.'],
+    e: 'बसमध्ये पाच मिनिटं झरा सुरू ठेवा; उतरेपर्यंत वहीत तीन शब्द. किंवा ओळीतली वस्तू ठरलीय, पण ती कशी आहे ते सुचत नाही: ‘विशेषण’ निवडा आणि जुळणारं येईपर्यंत बघत राहा.', n: ['shika', 'takkar', 'lex']},
   shika: {w: 'वाचलेला शब्द ओळखता येतो, पण लिहिताना आठवत नाही. शब्द लक्षात राहायला तो विसरायच्या बेतात पुन्हा भेटावा लागतो. ही खोली रोज थोडे नवे शब्द देते, आणि जुने नेमके त्या वेळी परत विचारते. रोज पाच मिनिटं पुरतात.',
     s: ['शब्द कुठून यायचे ते निवडा: निवडक, तुमची वही, किंवा मोल्सवर्थ. रोज किती नवे तेही.', '‘सराव सुरू करा’: शब्द पाहा, अर्थ मनात आठवा, मग ‘अर्थ दाखवा’.', '‘अवघड, जमले, सोपे’ यांतलं खरं ते दाबा; शब्द पुन्हा कधी येणार ते त्यावरून ठरतं.', 'कंटाळा आला की ‘अर्थ ओळखा’: चार पर्यायांतून एक.'],
     e: 'शब्द पाठ झाला याची खरी खूण: त्या शब्दाने खाली एक ओळ लिहिता आली.', n: ['apar', 'zhara', 'lex']},
@@ -7025,7 +7067,8 @@ const OPTH = {
   bije: {'पाहिलं': 'एकच दृश्य, अर्थ न लावता. उदा. बंद दुकानाच्या शटरला टेकून झोपलेला फुगेवाला.', 'ऐकलं': 'आवाज किंवा त्याची जागा. उदा. वरच्या मजल्यावर रोज अकराला खुर्ची सरकते.', 'स्पर्श-वास-चव': 'शरीराला आधी कळलेलं. उदा. बाबांच्या शर्टाला अजून तंबाखूचा वास.', 'कुणी बोललं': 'वाक्य जसंच्या तसं, चुकांसकट. उदा. ‘पैसे नाहीत म्हणून नाही, सुट्टे नाहीत.’', 'वाचलं-बातमी': 'बातमीतला एकच तपशील. उदा. पुरात वाहून आलेल्या कपाटात घडी घातलेले कपडे.', 'आठवण-स्वप्न': 'आठवणीतला किंवा स्वप्नातला एक तुकडा. उदा. स्वप्नात शाळेचं दप्तर रिकामं होतं.'},
   sher: {'रूपकांचं कुटुंब': 'एकाच जगातले शब्द (दिवा, वात, तेल): दुवा आधीच असतो, तो नव्याने पाहायचा. इथून सुरुवात सोपी.'},
   oli: {'कविता': 'पूर्ण आणि अर्ध्या कविता; टिचकी मारली की लिहायला उघडतात.', 'ओळी': 'वेगवेगळ्या खोल्यांत जपलेल्या सुट्या ओळी; खोलीचं नावही सोबत.', 'पानं': 'भरलेली पानं: निरीक्षण, सात प्रश्न, सात गोष्टी, एक वस्तू.'},
-  zhara: {'सगळे उपयोगी': 'कवितेत कामाला येणारे सगळे शब्द.', 'ठोस वस्तू': 'हाताला लागणारी नामं.', 'क्रिया': 'फक्त क्रियापदं.', 'इंद्रियं': 'दिसणं, ऐकणं, स्पर्श, वास.', 'दूरचे जग': 'व्यापार, विज्ञान, कायदा: रूपकासाठी.', 'वहीत नसलेले': 'तुम्ही अजून न ठेवलेले.', 'फक्त मोल्सवर्थ': '१८५७ च्या कोशातले जुने शब्द.'}
+  zhara: {'सगळे उपयोगी': 'कवितेत कामाला येणारे सगळे शब्द.', 'ठोस वस्तू': 'हाताला लागणाऱ्या गोष्टी: झाडं, भांडी, माती, कपडे.', 'इंद्रियं': 'दिसणं, ऐकणं, स्पर्श, वास यांचे शब्द.', 'दूरचे जग': 'व्यापार, विज्ञान, कायदा यांचे शब्द: रूपकासाठी.', 'वहीत नसलेले': 'तुम्ही अजून न ठेवलेले.', 'फक्त मोल्सवर्थ': '१८५७ च्या कोशातले जुने शब्द.',
+    'नाम': 'वस्तू, माणसं, जागा आणि भावना यांची नावं. ओळीत चित्र उभं राहतं ते यांच्यामुळे.', 'विशेषण': 'नाम कसं आहे ते सांगणारे शब्द: टपोरा, तलम, अजस्र.', 'क्रियापद': 'काय घडतं ते सांगणारे शब्द; ओळीला हालचाल यांच्यामुळे येते: ओसरणे, झाकोळणे.', 'क्रियाविशेषण': 'क्रिया कशी, कधी, कुठे घडते ते सांगणारे शब्द: अलगद, भुरकन, क्षणोक्षणी.'}
 };
 /* one line for each tab and for each group inside it */
 const HUBD = {
@@ -7061,7 +7104,7 @@ const ROOMS = [
   ['jod', 'जोडशब्द', 'घरगल्लीगाव, जवळदूरची: शब्द कसे जोडायचे, आणि तो जोड का चालतो.', 'link', 'shabd', 'एका शब्दातून', 'समास जोड'],
   ['aawaj', 'अनेक आवाज', 'आई, माय, माऊली, अम्मी: एकच गोष्ट वेगवेगळ्या माणसांच्या तोंडून.', 'speech', 'shabd', 'एका शब्दातून', 'बोली भाषास्तर'],
   ['sanyog', 'शब्दसंयोग', 'पाऊस पडतो; आणखी काय करतो? नामाला जोडणारी रुळलेली आणि अनपेक्षित क्रियापदं.', 'layers', 'shabd', 'एका शब्दातून', 'क्रियापद विशेषण'],
-  ['zhara', 'शब्दझरा', 'दर काही सेकंदांनी एक कामाचा शब्द, अर्थासकट; काही शोधायचं नसतं तेव्हा.', 'stream', 'shabd', 'रोजचे शब्द', 'झरा'],
+  ['zhara', 'शब्दझरा', 'दर काही सेकंदांनी एक कामाचा शब्द, अर्थासकट; काही शोधायचं नसतं तेव्हा.', 'stream', 'shabd', 'रोजचे शब्द', 'झरा नाम विशेषण क्रियापद क्रियाविशेषण शब्दप्रकार noun adjective verb adverb'],
   ['shika', 'शब्दसराव', 'रोज थोडे शब्द; विसरायच्या बेतात पुन्हा विचारतो, म्हणून लक्षात राहतात.', 'again', 'shabd', 'रोजचे शब्द', 'उजळणी'],
   ['apar', 'अपरिचित शब्दांचा कोश', 'वाचताना अडलेले शब्द इथे लिहा; अर्थ आपोआप येतो, मग थोडी उजळणी.', 'mark', 'shabd', 'रोजचे शब्द', 'अवघड दुर्मीळ'],
   ['lex', 'शब्दसंग्रह', 'वहीतल्या प्रत्येक शब्दाची गोष्ट: कुठे भेटला, का आवडला.', 'box', 'shabd', 'रोजचे शब्द', 'संग्रह टिपा'],
@@ -7263,14 +7306,16 @@ function navMark(name){
 const fStill = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* ---------- the row of options at the top of a room, and one line on what the chosen option does ---------- */
-const FRW = {assoc: ['#wLens'], sanved: ['#svTabs'], apar: ['#apTabs'], kshan: ['#dkTabs'], vastu: ['#vsTabs'], varsa: ['#vrCats'], tinai: ['#tnTabs'], prayog: ['#pyTabs'], sher: ['#srModes'], vrutta: ['#vtTabs2', '#vtTabs'], bije: ['.kvc'], arakhda: ['#arTabs'], khel: ['#khTabs'], sarav: ['#sr2Tabs'], oli: ['#oliTabs'], vak: ['#vkBody'], zhara: ['[data-zrow]'], sarv: ['#srvTabs']};
-{ const z = document.querySelector('#p-zhara [data-zm]'); if (z) z.parentElement.dataset.zrow = ''; }
+const FRW = {assoc: ['#wLens'], sanved: ['#svTabs'], apar: ['#apTabs'], kshan: ['#dkTabs'], vastu: ['#vsTabs'], varsa: ['#vrCats'], tinai: ['#tnTabs'], prayog: ['#pyTabs'], sher: ['#srModes'], vrutta: ['#vtTabs2', '#vtTabs'], bije: ['.kvc'], arakhda: ['#arTabs'], khel: ['#khTabs'], sarav: ['#sr2Tabs'], oli: ['#oliTabs'], vak: ['#vkBody'], zhara: ['#zTypes'], sarv: ['#srvTabs']};
 const frRow = (k, s) => { const p = $('p-' + k); return p && p.querySelector(s); };
 const frChips = r => [...r.querySelectorAll('button[aria-pressed]')].filter(b => !b.disabled && b.offsetParent && b.id !== 'zMol');
 const frName = b => { const t = b.textContent.trim().replace(/\s+/g, ' '); return b.dataset.olk ? t.replace(/\s\S+$/, '') : t; };   /* ‘कविता ५’ → ‘कविता’ */
 for (const k of Object.keys(OPTH)){ const r = frRow(k, FRW[k][FRW[k].length - 1]); if (r) r.insertAdjacentHTML('afterend', `<p class="opth" data-oph="${k}"></p>`); }
+/* शब्दझरा has two rows that work together: the line is about the one touched last */
+const zhHint = () => { const m = document.querySelector('[data-zm][aria-pressed=true]'); return ZH.say || (ZH.type >= 0 && ZH.by !== 'mode' ? OPTH.zhara[ZT[ZH.type]] : m ? OPTH.zhara[frName(m)] : ''); };
+window.zharaHint = () => frHint('zhara');
 function frHint(k){
-  const o = document.querySelector(`[data-oph="${k}"]`); if (o){ const r = frRow(k, FRW[k][FRW[k].length - 1]), b = r && r.querySelector('[aria-pressed=true]'), x = b && OPTH[k][frName(b)]; if (o.textContent !== (x || '')) o.textContent = x || ''; o.hidden = !x; }
+  const o = document.querySelector(`[data-oph="${k}"]`); if (o){ const r = frRow(k, FRW[k][FRW[k].length - 1]), b = r && r.querySelector('[aria-pressed=true]'), x = k === 'zhara' ? zhHint() : b && OPTH[k][frName(b)]; if (o.textContent !== (x || '')) o.textContent = x || ''; o.hidden = !x; }
 }
 function frMid(k){   /* the chosen option in the middle of its row */
   for (const s of FRW[k] || []){ const r = frRow(k, s), b = r && r.offsetParent && r.querySelector('[aria-pressed=true]'); if (b && r.scrollWidth > r.clientWidth + 4){ const x = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; if (Math.abs(r.scrollLeft - x) > 6) r.scrollTo({left: x, behavior: fStill() ? 'auto' : 'smooth'}); } }
